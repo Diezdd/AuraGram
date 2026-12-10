@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+
+# Internal development/QA tests & local scripts
+tests/
+src/live_test.cpp
+src/main.cpp
+run_live_test.sh
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Sessions, databases & credentials
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+*.db
+*.session
+.env
+.env.*
+
+# Patch / temp / IDE files
+*.patch
+*.orig
+*.rej
+.vscode/
+.idea/
+.DS_Store
