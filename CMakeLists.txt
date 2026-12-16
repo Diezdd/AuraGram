@@ -62,6 +62,7 @@ add_library(auragram_srp ALIAS auragram_core)
 
 # Main library target consumed by downstream applications
 add_library(auragram INTERFACE)
+add_library(auragram::auragram ALIAS auragram)
 target_include_directories(auragram INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
@@ -88,7 +89,15 @@ if(AURAGRAM_SLIM_BOT AND NOT WIN32 AND NOT APPLE)
     )
 endif()
 
-option(AURAGRAM_BUILD_TESTS "Build AuraGram test and example executables" ON)
+if(CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+    set(AURAGRAM_DEFAULT_BUILD_TESTS ON)
+else()
+    set(AURAGRAM_DEFAULT_BUILD_TESTS OFF)
+endif()
+
+option(AURAGRAM_BUILD_TESTS "Build AuraGram test executables" ${AURAGRAM_DEFAULT_BUILD_TESTS})
+option(AURAGRAM_BUILD_EXAMPLES "Build AuraGram example executables" OFF)
+option(AURAGRAM_BUILD_BENCHMARKS "Build AuraGram benchmark executables" OFF)
 
 if(AURAGRAM_BUILD_TESTS)
     add_executable(auragram_srp_test src/srp_test.cpp)
@@ -114,6 +123,26 @@ if(AURAGRAM_BUILD_TESTS)
     add_executable(auragram_bot_dx_test src/bot_dx_test.cpp)
     target_link_libraries(auragram_bot_dx_test PRIVATE auragram pthread)
     target_compile_options(auragram_bot_dx_test PRIVATE -Wall -Wextra)
+endif()
+
+if(AURAGRAM_BUILD_EXAMPLES)
+    add_executable(auragram_example_echo_bot examples/echo_bot.cpp)
+    target_link_libraries(auragram_example_echo_bot PRIVATE auragram pthread)
+    target_compile_options(auragram_example_echo_bot PRIVATE -Wall -Wextra)
+
+    add_executable(auragram_example_userbot examples/userbot_tools.cpp)
+    target_link_libraries(auragram_example_userbot PRIVATE auragram pthread)
+    target_compile_options(auragram_example_userbot PRIVATE -Wall -Wextra)
+
+    add_executable(auragram_example_layer237 examples/layer237_and_builders.cpp)
+    target_link_libraries(auragram_example_layer237 PRIVATE auragram pthread)
+    target_compile_options(auragram_example_layer237 PRIVATE -Wall -Wextra)
+endif()
+
+if(AURAGRAM_BUILD_BENCHMARKS)
+    add_executable(auragram_bench benchmarks/auragram_bench.cpp)
+    target_link_libraries(auragram_bench PRIVATE auragram pthread)
+    target_compile_options(auragram_bench PRIVATE -Wall -Wextra)
 endif()
 
 include(GNUInstallDirs)

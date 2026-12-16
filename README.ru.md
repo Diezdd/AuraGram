@@ -9,6 +9,7 @@
 **Быстрая асинхронная C++20-библиотека для Telegram MTProto 2.0 (Layer 237) — юзерботы и боты**
 
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-111111?style=flat-square&logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/20)
+[![CI](https://github.com/Diezdd/AuraGram/actions/workflows/ci.yml/badge.svg)](https://github.com/Diezdd/AuraGram/actions/workflows/ci.yml)
 [![MTProto](https://img.shields.io/badge/MTProto-2.0%20(Layer%20237)-0088cc?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/mtproto)
 [![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS%20%7C%20Android-2ea44f?style=flat-square)](#зависимости-и-сборка)
 [![Async](https://img.shields.io/badge/Async-Boost.Asio%20Coroutines-6f42c1?style=flat-square)](https://www.boost.org/)
@@ -59,7 +60,7 @@
 | **Холодный старт + БД (10 клиентов)** | **12.02 ms** | **63.05 ms** | В **~5.2x быстрее** |
 | **Память Max RSS (10 клиентов)** | **12.27 MB** *(+0.19 MB/клиент)* | **64.97 MB** *(+3.79 MB/клиент)* | В **~5.3x меньше RAM** |
 
-> **Пропускная способность AuraGram (`-O2`):** TL `serialize` — **147 087 msg/s** (`6.80 µs`), TL `deserialize` — **512 945 msg/s** (`1.95 µs`), MTProto 2.0 `KDF+SHA256+AES-256-IGE` — **78 736 pkt/s** (`12.70 µs`), полный зашифрованный loopback E2E RPC — **2 862 req/s** (`0.35 ms/req`).
+> **Пропускная способность AuraGram (`-O2`):** TL `serialize` — **147 087 msg/s** (`6.80 µs`), TL `deserialize` — **512 945 msg/s** (`1.95 µs`), MTProto 2.0 `KDF+SHA256+AES-256-IGE` — **78 736 pkt/s** (`12.70 µs`), полный зашифрованный loopback E2E RPC — **2 862 req/s** (`0.35 ms/req`). Воспроизвести замеры можно из [benchmarks/](benchmarks/).
 
 ---
 
@@ -115,23 +116,38 @@ cmake --build build -j4
 
 | Опция | По умолчанию | Назначение |
 | :--- | :--- | :--- |
-| `AURAGRAM_BUILD_TESTS` | `ON` | Собирает встроенные юнит- и E2E mock-тесты. |
+| `AURAGRAM_BUILD_TESTS` | `ON` *(верхний проект)* / `OFF` *(подпроект)* | Собирает встроенные юнит- и E2E mock-тесты. |
+| `AURAGRAM_BUILD_EXAMPLES` | `OFF` | Собирает примеры из [examples/](examples/) (`echo_bot`, `userbot`, `layer237`). |
+| `AURAGRAM_BUILD_BENCHMARKS` | `OFF` | Собирает воспроизводимый бенчмарк `auragram_bench` из [benchmarks/](benchmarks/). |
 | `AURAGRAM_GC_SECTIONS` | `ON` | Включает `-ffunction-sections -fdata-sections` и `-Wl,--gc-sections` в `Release`/`MinSizeRel` на ELF для отбрасывания неиспользуемых TL-конструкторов. |
 | `AURAGRAM_SLIM_BOT` | `OFF` | Удаляет таблицу символов (`-Wl,-s`) у исполняемых файлов, слинкованных с `auragram` в `Release`/`MinSizeRel`. |
 
 <details>
 <summary><b>Подключение AuraGram в свой CMake-проект</b></summary>
 
-**Вариант A — через `add_subdirectory`:**
+**Вариант A — через `CMake FetchContent` (рекомендуется):**
 ```cmake
-set(AURAGRAM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+include(FetchContent)
+FetchContent_Declare(
+    auragram
+    GIT_REPOSITORY https://github.com/Diezdd/AuraGram.git
+    GIT_TAG v1.0.0
+)
+FetchContent_MakeAvailable(auragram)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE auragram::auragram)
+```
+
+**Вариант B — через `add_subdirectory`:**
+```cmake
 add_subdirectory(/path/to/AuraGram auragram_build)
 
 add_executable(my_app main.cpp)
-target_link_libraries(my_app PRIVATE auragram)
+target_link_libraries(my_app PRIVATE auragram::auragram)
 ```
 
-**Вариант B — системная установка (`cmake --install`):**
+**Вариант C — системная установка (`cmake --install`):**
 ```bash
 cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DAURAGRAM_BUILD_TESTS=OFF
 cmake --build build -j4

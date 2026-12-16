@@ -9,6 +9,7 @@
 **High-Performance Asynchronous C++20 Telegram MTProto 2.0 Client & Bot Library (Layer 237)**
 
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-111111?style=flat-square&logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/20)
+[![CI](https://github.com/Diezdd/AuraGram/actions/workflows/ci.yml/badge.svg)](https://github.com/Diezdd/AuraGram/actions/workflows/ci.yml)
 [![MTProto](https://img.shields.io/badge/MTProto-2.0%20(Layer%20237)-0088cc?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/mtproto)
 [![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS%20%7C%20Android-2ea44f?style=flat-square)](#requirements--build)
 [![Async](https://img.shields.io/badge/Async-Boost.Asio%20Coroutines-6f42c1?style=flat-square)](https://www.boost.org/)
@@ -59,7 +60,7 @@ Measured side-by-side on the same machine (`4 vCPU`, `14 GiB RAM`, `Release` / `
 | **Cold Start + DB (10 clients)** | **12.02 ms** | **63.05 ms** | **~5.2x faster** |
 | **Max RSS Memory (10 clients)** | **12.27 MB** *(+0.19 MB/client)* | **64.97 MB** *(+3.79 MB/client)* | **~5.3x less RAM** |
 
-> **AuraGram Throughput (`-O2`):** TL serialize **147,087 msg/s** (`6.80 µs`), TL deserialize **512,945 msg/s** (`1.95 µs`), MTProto 2.0 `KDF+SHA256+AES-256-IGE` **78,736 pkt/s** (`12.70 µs`), full encrypted loopback E2E RPC **2,862 req/s** (`0.35 ms/req`).
+> **AuraGram Throughput (`-O2`):** TL serialize **147,087 msg/s** (`6.80 µs`), TL deserialize **512,945 msg/s** (`1.95 µs`), MTProto 2.0 `KDF+SHA256+AES-256-IGE` **78,736 pkt/s** (`12.70 µs`), full encrypted loopback E2E RPC **2,862 req/s** (`0.35 ms/req`). Run it yourself via [benchmarks/](benchmarks/).
 
 ---
 
@@ -115,23 +116,38 @@ cmake --build build -j4
 
 | Option | Default | Effect |
 | :--- | :--- | :--- |
-| `AURAGRAM_BUILD_TESTS` | `ON` | Builds unit and mock MTProto E2E test executables. |
+| `AURAGRAM_BUILD_TESTS` | `ON` *(top-level)* / `OFF` *(subproject)* | Builds unit and mock MTProto E2E test executables. |
+| `AURAGRAM_BUILD_EXAMPLES` | `OFF` | Builds standalone examples in [examples/](examples/) (`echo_bot`, `userbot`, `layer237`). |
+| `AURAGRAM_BUILD_BENCHMARKS` | `OFF` | Builds the reproducible microbenchmark binary (`auragram_bench`) in [benchmarks/](benchmarks/). |
 | `AURAGRAM_GC_SECTIONS` | `ON` | Enables `-ffunction-sections -fdata-sections` and `-Wl,--gc-sections` on ELF `Release`/`MinSizeRel` builds to discard unused TL constructors. |
 | `AURAGRAM_SLIM_BOT` | `OFF` | Strips symbols (`-Wl,-s`) from executables linked against `auragram` in `Release`/`MinSizeRel` builds. |
 
 <details>
 <summary><b>Integrating AuraGram into Your CMake Project</b></summary>
 
-**Option A — `add_subdirectory`:**
+**Option A — `CMake FetchContent` (recommended):**
 ```cmake
-set(AURAGRAM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+include(FetchContent)
+FetchContent_Declare(
+    auragram
+    GIT_REPOSITORY https://github.com/Diezdd/AuraGram.git
+    GIT_TAG v1.0.0
+)
+FetchContent_MakeAvailable(auragram)
+
+add_executable(my_app main.cpp)
+target_link_libraries(my_app PRIVATE auragram::auragram)
+```
+
+**Option B — `add_subdirectory`:**
+```cmake
 add_subdirectory(/path/to/AuraGram auragram_build)
 
 add_executable(my_app main.cpp)
-target_link_libraries(my_app PRIVATE auragram)
+target_link_libraries(my_app PRIVATE auragram::auragram)
 ```
 
-**Option B — System-wide `cmake --install`:**
+**Option C — System-wide `cmake --install`:**
 ```bash
 cmake -B build -S . -DCMAKE_BUILD_TYPE=Release -DAURAGRAM_BUILD_TESTS=OFF
 cmake --build build -j4
