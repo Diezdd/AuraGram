@@ -22,6 +22,7 @@
 #include <sqlite3.h>
 
 #include "auragram/api/types.hpp"
+#include "auragram/tl_builders.hpp"
 #include "auragram/auth/auth_key_exchange.hpp"
 #include "auragram/bot/formatting.hpp"
 #include "auragram/auth/srp.hpp"

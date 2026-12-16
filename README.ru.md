@@ -24,7 +24,7 @@
 **AuraGram** — лёгкая асинхронная библиотека на **C++20** для работы с Telegram MTProto 2.0 без JSON-прослойки, построенная на корутинах `Boost.Asio` (`boost::asio::awaitable`), `OpenSSL 3.0` (EVP), `SQLite3` и `zlib`.
 
 Поддерживает как **юзер-аккаунты (юзерботы)**, так и **Telegram-ботов** (по токену `@BotFather` напрямую через MTProto — без ограничения Bot API в 50 МБ на файлы), объединяя:
-- **200+ высокоуровневых `co_await`-методов** на `TelegramClient` (сообщения, HTML-хелперы, виджеты, медиа, гранулярные права админов/участников, форумы, лента каналов, TON-кошелёк/стейкинг, крипто-onramp и onchain-подарки, истории, опросы, команды и inline-боты).
+- **1 044 высокоуровневых `co_await`-метода** на `TelegramClient` со **100% покрытием Layer 237 (`913 / 913` RPC во всех 29 пространствах имён)** — плюс **билдеры `auragram::tl`** ([tl_builders.hpp](include/auragram/tl_builders.hpp)) для частых входных типов (`stars_amount`, `saved_gift`, `emoji_status`, `reaction`, `filter_*`, `tab_*`, `invoice_slug`, `ai_tone_*`, `call_protocol` и др.).
 - **Набор инструментов для ботов и юзерботов** (`auragram::bot::Router` с middleware, фильтрами админов и SQLite-дедупликацией, `BotContext`, `StateStore<State>`, HTML-парсер/сплиттер и стилизованные inline-кнопки).
 - **Сгенерированный типизированный фасад `client.api()`** ко **всем 913 RPC-методам и 1 793 TL-типам Layer 237** с автоматическим выводом возвращаемого типа.
 - **Встроенную защиту сессии**: кроссплатформенное шифрование `AES-256-GCM`, привязку к устройству (`machine_fingerprint`), тихую маскировку ошибки расшифровки и фильтрацию кодов входа от `777000`.
@@ -42,7 +42,7 @@
   - [Режим бота и inline-клавиатуры](#режим-бота-и-inline-клавиатуры)
   - [Гранулярные права админов и ограничения](#гранулярные-права-админов-и-ограничения)
 - [Справочник высокоуровневого API `TelegramClient`](#справочник-высокоуровневого-api-telegramclient)
-- [Прямой фасад Layer 237 (`client.api()`)](#прямой-фасад-layer-237-clientapi)
+- [Прямой фасад Layer 237 (`client.api()`) и билдеры `auragram::tl`](#прямой-фасад-layer-237-clientapi-и-билдеры-auragramtl)
 - [Тестирование](#тестирование)
 
 ---
@@ -73,7 +73,7 @@ flowchart LR
     Client --> Engine["Движок MTProto 2.0 (AES-IGE, Salt, PFS, SRP)"]
     Engine --> Transport["TcpTransport (Obfuscated2 + Abridged / PaddedIntermediate)"]
     Transport --> Proxy["Direct / SOCKS5 / HTTP CONNECT"]
-    Proxy --> TG["Серверы Telegram (Layer 229)"]
+    Proxy --> TG["Серверы Telegram (Layer 237)"]
 ```
 
 ---
@@ -378,11 +378,18 @@ co_await client.send_message_ex("@my_group", "Объявление в топик
 
 ---
 
-## Прямой фасад Layer 237 (`client.api()`)
+## Прямой фасад Layer 237 (`client.api()`) и билдеры `auragram::tl`
 
-Любой RPC из схемы Telegram Layer 237 ([api.tl](codegen/schema/api.tl)) доступен напрямую в [methods.hpp](include/auragram/api/methods.hpp) с автоматическим выводом возвращаемого типа:
+Любой RPC из схемы Telegram Layer 237 ([api.tl](codegen/schema/api.tl)) доступен напрямую в [methods.hpp](include/auragram/api/methods.hpp) с автоматическим выводом возвращаемого типа, а [tl_builders.hpp](include/auragram/tl_builders.hpp) убирает шаблонный `std::make_shared` для ходовых типов:
 
 ```cpp
+// Лаконичные фабрики TL-типов для высокоуровневых методов
+co_await client.set_default_reaction(auragram::tl::reaction("🔥"));
+co_await client.set_channel_main_profile_tab("@channel", auragram::tl::tab_gifts());
+co_await client.update_star_gift_price(
+    auragram::tl::saved_gift_slug("Rare-1"), auragram::tl::stars_amount(500));
+
+// Прямой вызов сырого RPC при необходимости
 auragram::api::users_getFullUser req;
 req.id = std::make_shared<auragram::api::inputUserSelf>();
 auto full = co_await client.api().users().getFullUser(req);

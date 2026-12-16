@@ -8,6 +8,7 @@
 #include <vector>
 
 #include "auragram/api/types.hpp"
+#include "auragram/tl_builders.hpp"
 #include "auragram/crypto/crypto.hpp"
 #include "auragram/mtproto/binary_reader.hpp"
 #include "auragram/mtproto/binary_writer.hpp"
@@ -253,6 +254,66 @@ static void test_layer_237_types_roundtrip() {
     AURAGRAM_CHECK(d_wgt->public_data.has_value() && *d_wgt->public_data == "{\"k\":1}");
 }
 
+static void test_tl_builders_helpers() {
+    auto doc = std::make_shared<api::document>();
+    doc->id = 424242LL;
+    doc->access_hash = 987654LL;
+    doc->file_reference = {1, 2, 3};
+
+    auto sg = std::dynamic_pointer_cast<api::inputSavedStarGiftSlug>(
+        auragram::tl::saved_gift_slug("Rare-1"));
+    AURAGRAM_CHECK(sg && sg->slug == "Rare-1");
+
+    auto sa = std::dynamic_pointer_cast<api::starsAmount>(auragram::tl::stars_amount(500, 25));
+    AURAGRAM_CHECK(sa && sa->amount == 500 && sa->nanos == 25);
+
+    auto ta = std::dynamic_pointer_cast<api::starsTonAmount>(auragram::tl::ton_amount(1000000000LL));
+    AURAGRAM_CHECK(ta && ta->amount == 1000000000LL);
+
+    auto es = std::dynamic_pointer_cast<api::emojiStatus>(auragram::tl::emoji_status(777LL, 1800000000));
+    AURAGRAM_CHECK(es && es->document_id == 777LL && es->until && *es->until == 1800000000);
+
+    auto rx = std::dynamic_pointer_cast<api::reactionEmoji>(auragram::tl::reaction("🔥"));
+    AURAGRAM_CHECK(rx && rx->emoticon == "🔥");
+
+    auto tab = std::dynamic_pointer_cast<api::profileTabGifts>(auragram::tl::tab_gifts());
+    AURAGRAM_CHECK(tab != nullptr);
+
+    auto flt = std::dynamic_pointer_cast<api::inputMessagesFilterPhoneCalls>(
+        auragram::tl::filter_phone_calls(true));
+    AURAGRAM_CHECK(flt && flt->missed);
+
+    auto tone = std::dynamic_pointer_cast<api::inputAiComposeToneSlug>(
+        auragram::tl::ai_tone_slug("concise"));
+    AURAGRAM_CHECK(tone && tone->slug == "concise");
+
+    auto si = std::dynamic_pointer_cast<api::inputStickerSetItem>(
+        auragram::tl::sticker_item(doc, "😎", "cool"));
+    AURAGRAM_CHECK(si && si->emoji == "😎" && si->keywords && *si->keywords == "cool");
+    auto sid = std::dynamic_pointer_cast<api::inputDocument>(si->document);
+    AURAGRAM_CHECK(sid && sid->id == 424242LL && sid->file_reference == std::vector<uint8_t>({1, 2, 3}));
+
+    auto proto = std::dynamic_pointer_cast<api::phoneCallProtocol>(
+        auragram::tl::call_protocol(65, 92, true, true, {"4.0.0"}));
+    AURAGRAM_CHECK(proto && proto->min_layer == 65 && proto->max_layer == 92 && proto->udp_p2p);
+
+    // Roundtrip a request built solely with auragram::tl helpers
+    api::payments_updateStarGiftPrice req;
+    req.stargift = auragram::tl::saved_gift(123);
+    req.resell_amount = auragram::tl::stars_amount(999);
+    BinaryWriter w;
+    req.serialize(w);
+    BinaryReader r(w.release_buffer());
+    const uint32_t cid = r.read_uint32();
+    AURAGRAM_CHECK(cid == api::payments_updateStarGiftPrice::ID);
+    api::payments_updateStarGiftPrice dec;
+    dec.deserialize_body(r);
+    AURAGRAM_CHECK(r.eof());
+    auto dec_g = std::dynamic_pointer_cast<api::inputSavedStarGiftUser>(dec.stargift);
+    auto dec_a = std::dynamic_pointer_cast<api::starsAmount>(dec.resell_amount);
+    AURAGRAM_CHECK(dec_g && dec_g->msg_id == 123 && dec_a && dec_a->amount == 999);
+}
+
 int main() {
     test_aes_ige_and_hash_crypto();
     test_flags_and_flags2_user_roundtrip();
@@ -260,6 +321,7 @@ int main() {
     test_mtproto_bare_vector_and_int128_roundtrip();
     test_int256_and_invoke_layer_roundtrip();
     test_layer_237_types_roundtrip();
+    test_tl_builders_helpers();
     std::cout << "All TL & Crypto tests passed successfully!\n";
     return 0;
 }

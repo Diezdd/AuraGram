@@ -24,7 +24,7 @@
 **AuraGram** is a lightweight, zero-JSON-overhead **C++20** Telegram MTProto 2.0 library built on `Boost.Asio` coroutines (`boost::asio::awaitable`), `OpenSSL 3.0` (EVP), `SQLite3`, and `zlib`.
 
 It works seamlessly for both **User Accounts (Userbots)** and **Telegram Bots** (`@BotFather` tokens over MTProto — no 50 MB Bot API file limit), combining:
-- **200+ ergonomic high-level `co_await` methods** on `TelegramClient` (messaging, HTML helpers, widgets, media, granular admin/chat permissions, forums, channels feed, TON wallet/staking, crypto onramp & onchain StarGifts, stories, polls, inline & command bots).
+- **1,044 high-level `co_await` methods** on `TelegramClient` covering **100% of Layer 237 (`913 / 913` RPCs across all 29 namespaces)** — plus **`auragram::tl` builders** ([tl_builders.hpp](include/auragram/tl_builders.hpp)) for common input objects (`stars_amount`, `saved_gift`, `emoji_status`, `reaction`, `filter_*`, `tab_*`, `invoice_slug`, `ai_tone_*`, `call_protocol`, etc.).
 - **Bot & Userbot DX Toolkit** (`auragram::bot::Router` with middlewares, admin filters & SQLite deduplication, `BotContext`, `StateStore<State>`, HTML parser/splitter, and styled inline buttons).
 - **Generated typed facade `client.api()`** exposing **all 913 Layer 237 RPCs and 1,793 TL types** with automatic return type deduction.
 - **Built-in session hardening**: cross-platform `AES-256-GCM` session encryption, machine fingerprint binding, stealth decryption failure, and automatic `777000` login-code shielding.
@@ -42,7 +42,7 @@ It works seamlessly for both **User Accounts (Userbots)** and **Telegram Bots** 
   - [Bot Mode & Inline Keyboards](#bot-mode--inline-keyboards)
   - [Granular Admin Rights & Permissions](#granular-admin-rights--permissions)
 - [High-Level `TelegramClient` API Reference](#high-level-telegramclient-api-reference)
-- [Raw Layer 237 Facade (`client.api()`)](#raw-layer-237-facade-clientapi)
+- [Raw Layer 237 Facade (`client.api()`) & `auragram::tl` Builders](#raw-layer-237-facade-clientapi--auragramtl-builders)
 - [Testing](#testing)
 
 ---
@@ -73,7 +73,7 @@ flowchart LR
     Client --> Engine["MTProto 2.0 Engine (AES-IGE, Salt, PFS, SRP)"]
     Engine --> Transport["TcpTransport (Obfuscated2 + Abridged / PaddedIntermediate)"]
     Transport --> Proxy["Direct / SOCKS5 / HTTP CONNECT"]
-    Proxy --> TG["Telegram DCs (Layer 229)"]
+    Proxy --> TG["Telegram DCs (Layer 237)"]
 ```
 
 ---
@@ -373,11 +373,18 @@ All methods accept `peer` as `@username`, `t.me/...` link, numeric string ID, or
 
 ---
 
-## Raw Layer 237 Facade (`client.api()`)
+## Raw Layer 237 Facade (`client.api()`) & `auragram::tl` Builders
 
-Every RPC from Telegram's Layer 237 schema ([api.tl](codegen/schema/api.tl)) is generated in [methods.hpp](include/auragram/api/methods.hpp) with automatic return type deduction:
+Every RPC from Telegram's Layer 237 schema ([api.tl](codegen/schema/api.tl)) is generated in [methods.hpp](include/auragram/api/methods.hpp) with automatic return type deduction, and [tl_builders.hpp](include/auragram/tl_builders.hpp) removes `std::make_shared` boilerplate for common input objects:
 
 ```cpp
+// Concise TL type builders for high-level wrappers
+co_await client.set_default_reaction(auragram::tl::reaction("🔥"));
+co_await client.set_channel_main_profile_tab("@channel", auragram::tl::tab_gifts());
+co_await client.update_star_gift_price(
+    auragram::tl::saved_gift_slug("Rare-1"), auragram::tl::stars_amount(500));
+
+// Direct raw RPC call when needed
 auragram::api::users_getFullUser req;
 req.id = std::make_shared<auragram::api::inputUserSelf>();
 auto full = co_await client.api().users().getFullUser(req);
