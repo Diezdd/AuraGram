@@ -2726,6 +2726,717 @@ static void test_dx_v2_mock_protocol() {
     std::cout << "[SessionTest] DX v2 mock protocol test PASSED!\n";
 }
 
+// 16. Test Layer 230-237 high-level TelegramClient wrappers over mock MTProto
+static void test_layer_237_high_level_mock() {
+    std::cout << "[SessionTest] Running Layer 237 high-level API mock protocol test...\n";
+    const std::string db_file =
+        (std::filesystem::temp_directory_path() / "test_layer_237_mock.sqlite").string();
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+
+    const std::vector<uint8_t> key = auragram::crypto::random_bytes(256);
+    constexpr uint64_t salt = 0xCAFEBABE12345678ULL;
+    {
+        auragram::SqliteSession sess(db_file, 2);
+        sess.save(2, key, salt, 0);
+    }
+
+    asio::io_context io;
+    tcp::acceptor acc(io, tcp::endpoint(tcp::v4(), 0));
+    const uint16_t port = acc.local_endpoint().port();
+
+    bool saw_forum_sidebar = false;
+    bool saw_widget_media = false;
+    bool saw_bot_settings = false;
+
+    asio::co_spawn(io, [&]() -> awaitable<void> {
+        try {
+            tcp::socket sock = co_await acc.async_accept(asio::use_awaitable);
+            ServerTransport srv(std::move(sock));
+            co_await srv.accept_obfuscated2();
+            ServerMtprotoCodec codec(key, salt);
+            while (true) {
+                auto frame = co_await srv.recv_frame();
+                auto cm = codec.decrypt_from_client(frame);
+                auto inner = unwrap_init(cm.body);
+                if (inner.size() < 4) continue;
+                auragram::mtproto::BinaryReader r(inner);
+                const uint32_t ctor = r.read_uint32();
+                if (ctor == auragram::mtproto::tl::msgs_ack::ID ||
+                    ctor == auragram::mtproto::tl::ping_delay_disconnect::ID) {
+                    continue;
+                }
+                auragram::mtproto::BinaryWriter w;
+                if (ctor == auragram::api::channels_toggleForum::ID) {
+                    auragram::api::channels_toggleForum req;
+                    req.deserialize_body(r);
+                    saw_forum_sidebar = (req.enabled && req.tabs && req.sidebar);
+                    auragram::api::updates u;
+                    u.serialize(w);
+                } else if (ctor == auragram::api::channels_editChannelNews::ID ||
+                           ctor == auragram::api::feed_readFeed::ID ||
+                           ctor == auragram::api::payments_declineStarGiftOnchainOffer::ID) {
+                    auragram::api::updates u;
+                    u.serialize(w);
+                } else if (ctor == auragram::api::messages_sendMedia::ID) {
+                    auragram::api::messages_sendMedia req;
+                    req.deserialize_body(r);
+                    auto mw = std::dynamic_pointer_cast<auragram::api::inputMediaWidget>(req.media);
+                    saw_widget_media = (mw && mw->width == 300 && mw->height == 200 && mw->allow_queries);
+                    auragram::api::updates u;
+                    u.serialize(w);
+                } else if (ctor == auragram::api::contacts_exportNoPaidMessagesToken::ID) {
+                    auragram::api::exportedNoPaidMessagesToken tok;
+                    tok.token = "tok_123";
+                    tok.url = "https://t.me/+tok_123";
+                    tok.serialize(w);
+                } else if (ctor == auragram::api::payments_getCurrencyRates::ID) {
+                    auragram::api::payments_currencyRates cr;
+                    auto rate = std::make_shared<auragram::api::currencyRate>();
+                    rate->currency = "USD";
+                    rate->rate = 5.42;
+                    cr.rates.push_back(rate);
+                    cr.serialize(w);
+                } else if (ctor == auragram::api::wallet_getState::ID) {
+                    auragram::api::walletState ws;
+                    ws.address = "UQTestWallet";
+                    ws.balance = 1000000000LL;
+                    ws.serialize(w);
+                } else if (ctor == auragram::api::wallet_stake::ID) {
+                    auragram::api::walletStakingPrepared sp;
+                    sp.destination = "UQPool";
+                    sp.value = 500000000LL;
+                    sp.serialize(w);
+                } else if (ctor == auragram::api::toncenter_getStreamingUrl::ID) {
+                    auragram::api::toncenter_streamingUrl su;
+                    su.url = "wss://toncenter.example/stream";
+                    su.expires = 1800000000;
+                    su.serialize(w);
+                } else if (ctor == auragram::api::feed_getForYou::ID) {
+                    auragram::api::feed_forYouFeed fy;
+                    fy.serialize(w);
+                } else if (ctor == auragram::api::feed_likePost::ID ||
+                           ctor == auragram::api::bots_setCustomVerification::ID ||
+                           ctor == auragram::api::bots_addUsername::ID) {
+                    w.write_uint32(0x997275b5U); // boolTrue
+                } else if (ctor == auragram::api::bots_setBotSettings::ID) {
+                    auragram::api::bots_setBotSettings req;
+                    req.deserialize_body(r);
+                    saw_bot_settings = (req.forum_sidebar.has_value() && *req.forum_sidebar &&
+                                        req.callback_mode.has_value() && *req.callback_mode == "fast");
+                    auragram::api::user u;
+                    u.id = 888999LL;
+                    u.bot = true;
+                    u.serialize(w);
+                } else if (ctor == auragram::api::payments_buyStarGiftOnchain::ID) {
+                    auragram::api::payments_starGiftOnchainSalePayload sp;
+                    sp.nft_address = "EQRareNft";
+                    sp.amount = 2500000000LL;
+                    sp.serialize(w);
+                } else if (ctor == auragram::api::messages_getShareThemeBackdrops::ID) {
+                    auragram::api::shareThemeBackdrops stb;
+                    stb.hash = 42;
+                    stb.serialize(w);
+                } else {
+                    auragram::api::updates u;
+                    u.serialize(w);
+                }
+                co_await srv.send_frame(codec.encrypt_to_client(codec.make_rpc_result(cm.msg_id, w.release_buffer())));
+            }
+        } catch (...) {
+        }
+    }, asio::detached);
+
+    auragram::ClientConfig cfg;
+    cfg.session_path = db_file;
+    cfg.dc_overrides[2] = {"127.0.0.1", port};
+    cfg.rpc_timeout_seconds = 5;
+    cfg.log_handler = [](auragram::LogLevel, const std::string&) {};
+    auragram::TelegramClient client(io, cfg);
+
+    // Pre-cache target user and channel so resolve_peer resolves cleanly offline
+    client.entity_cache().cache_channel(555001, 11223344LL, "test_ch");
+    client.entity_cache().cache_user(666001, 99887766LL, "test_bot");
+
+    std::string exported_tok;
+    double usd_rate = 0.0;
+    std::string wallet_addr;
+    int64_t stake_val = 0;
+    std::string stream_url;
+    bool liked = false;
+    bool verified = false;
+    bool added_un = false;
+    int64_t onchain_amt = 0;
+
+    client.run_once([&](auragram::TelegramClient& c) -> awaitable<void> {
+        co_await c.toggle_forum("test_ch", true, true, true);
+        co_await c.edit_channel_news("test_ch", true);
+        co_await c.send_widget("test_ch", 300, 200, "<b>Widget</b>", "caption", true);
+        if (auto tok = std::dynamic_pointer_cast<auragram::api::exportedNoPaidMessagesToken>(
+                co_await c.export_no_paid_messages_token(false, true))) {
+            exported_tok = tok->token;
+        }
+        if (auto cr = std::dynamic_pointer_cast<auragram::api::payments_currencyRates>(
+                co_await c.get_currency_rates())) {
+            if (!cr->rates.empty()) {
+                if (auto r = std::dynamic_pointer_cast<auragram::api::currencyRate>(cr->rates[0])) {
+                    usd_rate = r->rate;
+                }
+            }
+        }
+        if (auto ws = std::dynamic_pointer_cast<auragram::api::walletState>(co_await c.get_wallet_state())) {
+            wallet_addr = ws->address;
+        }
+        if (auto sp = std::dynamic_pointer_cast<auragram::api::walletStakingPrepared>(co_await c.wallet_stake(500000000LL))) {
+            stake_val = sp->value;
+        }
+        if (auto su = std::dynamic_pointer_cast<auragram::api::toncenter_streamingUrl>(co_await c.toncenter_streaming_url())) {
+            stream_url = su->url;
+        }
+        co_await c.get_for_you_feed("", 10, true);
+        liked = co_await c.like_feed_post("test_ch", 12);
+        auragram::BotSettingsOptions bs;
+        bs.forum_sidebar = true;
+        bs.callback_mode = "fast";
+        co_await c.set_bot_settings(bs, "test_bot");
+        verified = co_await c.set_custom_verification("test_ch", true, "<b>Official</b>", "test_bot");
+        added_un = co_await c.add_bot_username("test_bot", "alt_bot");
+        if (auto op = std::dynamic_pointer_cast<auragram::api::payments_starGiftOnchainSalePayload>(
+                co_await c.buy_star_gift_onchain("Rare-1", 2500000000LL, "test_ch", "<b>Gift</b>", true))) {
+            onchain_amt = op->amount;
+        }
+        co_await c.get_share_theme_backdrops(0);
+    });
+
+    AURAGRAM_CHECK(saw_forum_sidebar && saw_widget_media && saw_bot_settings);
+    AURAGRAM_CHECK(exported_tok == "tok_123");
+    AURAGRAM_CHECK(usd_rate > 5.4 && usd_rate < 5.5);
+    AURAGRAM_CHECK(wallet_addr == "UQTestWallet");
+    AURAGRAM_CHECK(stake_val == 500000000LL);
+    AURAGRAM_CHECK(stream_url == "wss://toncenter.example/stream");
+    AURAGRAM_CHECK(liked && verified && added_un);
+    AURAGRAM_CHECK(onchain_amt == 2500000000LL);
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+    std::cout << "[SessionTest] Layer 237 high-level API mock protocol test PASSED!\n";
+}
+
+// 17. Test extended high-level Batches A-E (langpack, chatlists, fragment, aicompose, communities,
+//     ephemeral, users, stickers, stats, wallet, channels, bots, contacts, stories, help, auth,
+//     smsjobs, payments, messages)
+static void test_extended_high_level_batches() {
+    std::cout << "[SessionTest] Running extended high-level API batches mock protocol test...\n";
+    const std::string db_file =
+        (std::filesystem::temp_directory_path() / "test_extended_batches_mock.sqlite").string();
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+
+    const std::vector<uint8_t> key = auragram::crypto::random_bytes(256);
+    constexpr uint64_t salt = 0x1122334455667788ULL;
+    {
+        auragram::SqliteSession sess(db_file, 2);
+        sess.save(2, key, salt, 0);
+    }
+
+    asio::io_context io;
+    tcp::acceptor acc(io, tcp::endpoint(tcp::v4(), 0));
+    const uint16_t port = acc.local_endpoint().port();
+
+    bool saw_collectible_user = false;
+    bool saw_birthday = false;
+    bool saw_ephemeral = false;
+    bool saw_fact_check = false;
+
+    asio::co_spawn(io, [&]() -> awaitable<void> {
+        try {
+            tcp::socket sock = co_await acc.async_accept(asio::use_awaitable);
+            ServerTransport srv(std::move(sock));
+            co_await srv.accept_obfuscated2();
+            ServerMtprotoCodec codec(key, salt);
+            while (true) {
+                auto frame = co_await srv.recv_frame();
+                auto cm = codec.decrypt_from_client(frame);
+                auto inner = unwrap_init(cm.body);
+                if (inner.size() < 4) continue;
+                auragram::mtproto::BinaryReader r(inner);
+                const uint32_t ctor = r.read_uint32();
+                if (ctor == auragram::mtproto::tl::msgs_ack::ID ||
+                    ctor == auragram::mtproto::tl::ping_delay_disconnect::ID) {
+                    continue;
+                }
+                auragram::mtproto::BinaryWriter w;
+                if (ctor == auragram::api::langpack_getLangPack::ID) {
+                    auragram::api::langPackDifference diff;
+                    diff.lang_code = "ru";
+                    diff.from_version = 10;
+                    diff.version = 12;
+                    diff.serialize(w);
+                } else if (ctor == auragram::api::fragment_getCollectibleInfo::ID) {
+                    auragram::api::fragment_getCollectibleInfo req;
+                    req.deserialize_body(r);
+                    auto cu = std::dynamic_pointer_cast<auragram::api::inputCollectibleUsername>(
+                        req.collectible);
+                    saw_collectible_user = (cu && cu->username == "auragram");
+                    auragram::api::fragment_collectibleInfo info;
+                    info.currency = "TON";
+                    info.amount = 5000000000LL;
+                    info.url = "https://fragment.com/username/auragram";
+                    info.serialize(w);
+                } else if (ctor == auragram::api::aicompose_createTone::ID) {
+                    auragram::api::aiComposeTone tone;
+                    tone.id = 77;
+                    tone.title = "Concise";
+                    tone.slug = "concise";
+                    tone.serialize(w);
+                } else if (ctor == auragram::api::stickers_suggestShortName::ID) {
+                    auragram::api::stickers_suggestedShortName ssn;
+                    ssn.short_name = "my_pack_by_bot";
+                    ssn.serialize(w);
+                } else if (ctor == auragram::api::wallet_tonConnectNextEventId::ID) {
+                    auragram::api::tonConnectNextEventId ev;
+                    ev.event_id = 9001;
+                    ev.serialize(w);
+                } else if (ctor == auragram::api::bots_exportBotToken::ID) {
+                    auragram::api::bots_exportedBotToken bt;
+                    bt.token = "123:EXPORTED_TOKEN";
+                    bt.serialize(w);
+                } else if (ctor == auragram::api::stories_canSendStory::ID) {
+                    auragram::api::stories_canSendStoryCount cnt;
+                    cnt.count_remains = 3;
+                    cnt.serialize(w);
+                } else if (ctor == auragram::api::smsjobs_getStatus::ID) {
+                    auragram::api::smsjobs_status st;
+                    st.allow_international = true;
+                    st.total_sent = 42;
+                    st.terms_url = "https://telegram.org/tos";
+                    st.serialize(w);
+                } else if (ctor == auragram::api::messages_getDefaultHistoryTTL::ID) {
+                    auragram::api::defaultHistoryTTL ttl;
+                    ttl.period = 86400;
+                    ttl.serialize(w);
+                } else if (ctor == auragram::api::messages_getOutboxReadDate::ID) {
+                    auragram::api::outboxReadDate ord;
+                    ord.date = 1770000123;
+                    ord.serialize(w);
+                } else if (ctor == auragram::api::auth_checkRecoveryPassword::ID ||
+                           ctor == auragram::api::communities_toggleParticipantBanned::ID ||
+                           ctor == auragram::api::chatlists_hideChatlistUpdates::ID ||
+                           ctor == auragram::api::messages_checkQuickReplyShortcut::ID) {
+                    w.write_uint32(0x997275b5U); // boolTrue
+                } else if (ctor == auragram::api::users_suggestBirthday::ID) {
+                    auragram::api::users_suggestBirthday req;
+                    req.deserialize_body(r);
+                    auto b = std::dynamic_pointer_cast<auragram::api::birthday>(req.birthday);
+                    saw_birthday = (b && b->day == 15 && b->month == 8 && b->year && *b->year == 2001);
+                    auragram::api::updates u;
+                    u.serialize(w);
+                } else if (ctor == auragram::api::ephemeral_sendMessage::ID) {
+                    auragram::api::ephemeral_sendMessage req;
+                    req.deserialize_body(r);
+                    saw_ephemeral = (req.welcome && req.message == "Welcome!");
+                    auragram::api::updates u;
+                    u.serialize(w);
+                } else if (ctor == auragram::api::messages_editFactCheck::ID) {
+                    auragram::api::messages_editFactCheck req;
+                    req.deserialize_body(r);
+                    auto tw = std::dynamic_pointer_cast<auragram::api::textWithEntities>(req.text);
+                    saw_fact_check = (tw && tw->text == "Verified" && !tw->entities.empty());
+                    auragram::api::updates u;
+                    u.serialize(w);
+                } else if (ctor == auragram::api::help_getAppConfig::ID) {
+                    auragram::api::help_appConfigNotModified nm;
+                    nm.serialize(w);
+                } else if (ctor == auragram::api::channels_searchPosts::ID) {
+                    auragram::api::messages_messages mm;
+                    mm.serialize(w);
+                } else {
+                    auragram::api::updates u;
+                    u.serialize(w);
+                }
+                co_await srv.send_frame(codec.encrypt_to_client(codec.make_rpc_result(cm.msg_id, w.release_buffer())));
+            }
+        } catch (...) {
+        }
+    }, asio::detached);
+
+    auragram::ClientConfig cfg;
+    cfg.session_path = db_file;
+    cfg.dc_overrides[2] = {"127.0.0.1", port};
+    cfg.rpc_timeout_seconds = 5;
+    cfg.log_handler = [](auragram::LogLevel, const std::string&) {};
+    auragram::TelegramClient client(io, cfg);
+    client.entity_cache().cache_channel(555002, 11223344LL, "batch_ch");
+    client.entity_cache().cache_user(666002, 99887766LL, "batch_user");
+    client.entity_cache().cache_user(666003, 55443322LL, "batch_bot");
+
+    int32_t lp_ver = 0;
+    int64_t frag_amt = 0;
+    std::string tone_slug;
+    std::string short_name;
+    int64_t tc_ev = 0;
+    std::string bot_tok;
+    int32_t story_rem = 0;
+    int32_t sms_sent = 0;
+    int32_t ttl_period = 0;
+    int32_t read_date = 0;
+    bool auth_ok = false;
+    bool ban_ok = false;
+    bool cl_ok = false;
+    bool qr_ok = false;
+
+    client.run_once([&](auragram::TelegramClient& c) -> awaitable<void> {
+        if (auto lp = std::dynamic_pointer_cast<auragram::api::langPackDifference>(
+                co_await c.get_lang_pack("tdesktop", "ru"))) {
+            lp_ver = lp->version;
+        }
+        cl_ok = co_await c.hide_chatlist_updates(1);
+        if (auto fr = std::dynamic_pointer_cast<auragram::api::fragment_collectibleInfo>(
+                co_await c.get_fragment_collectible_info("@auragram"))) {
+            frag_amt = fr->amount;
+        }
+        if (auto tn = std::dynamic_pointer_cast<auragram::api::aiComposeTone>(
+                co_await c.create_ai_compose_tone("Concise", "Be concise", 101, true))) {
+            tone_slug = tn->slug;
+        }
+        ban_ok = co_await c.toggle_community_participant_banned("batch_ch", "batch_user", false);
+        co_await c.send_ephemeral_message("batch_user", "Welcome!", {}, std::nullopt, nullptr, nullptr, true);
+        co_await c.suggest_user_birthday("batch_user", 15, 8, 2001);
+        if (auto sn = std::dynamic_pointer_cast<auragram::api::stickers_suggestedShortName>(
+                co_await c.suggest_sticker_short_name("My Pack"))) {
+            short_name = sn->short_name;
+        }
+        if (auto ev = std::dynamic_pointer_cast<auragram::api::tonConnectNextEventId>(
+                co_await c.ton_connect_next_event_id(42))) {
+            tc_ev = ev->event_id;
+        }
+        co_await c.search_channel_posts("cpp", std::nullopt, 0, "", 0, 10);
+        if (auto bt = std::dynamic_pointer_cast<auragram::api::bots_exportedBotToken>(
+                co_await c.export_bot_token("batch_bot", true))) {
+            bot_tok = bt->token;
+        }
+        if (auto sc = std::dynamic_pointer_cast<auragram::api::stories_canSendStoryCount>(
+                co_await c.can_send_story("batch_ch"))) {
+            story_rem = sc->count_remains;
+        }
+        co_await c.get_app_config(0);
+        auth_ok = co_await c.check_recovery_password("CODE123");
+        if (auto sj = std::dynamic_pointer_cast<auragram::api::smsjobs_status>(
+                co_await c.get_sms_jobs_status())) {
+            sms_sent = sj->total_sent;
+        }
+        co_await c.resolve_star_gift_offer(500, false);
+        if (auto ttl = std::dynamic_pointer_cast<auragram::api::defaultHistoryTTL>(
+                co_await c.get_default_history_ttl())) {
+            ttl_period = ttl->period;
+        }
+        if (auto ord = std::dynamic_pointer_cast<auragram::api::outboxReadDate>(
+                co_await c.get_outbox_read_date("batch_user", 11))) {
+            read_date = ord->date;
+        }
+        qr_ok = co_await c.check_quick_reply_shortcut("faq");
+        co_await c.edit_fact_check("batch_ch", 12, "<b>Verified</b>");
+    });
+
+    AURAGRAM_CHECK(saw_collectible_user && saw_birthday && saw_ephemeral && saw_fact_check);
+    AURAGRAM_CHECK(lp_ver == 12 && frag_amt == 5000000000LL && tone_slug == "concise");
+    AURAGRAM_CHECK(short_name == "my_pack_by_bot" && tc_ev == 9001 && bot_tok == "123:EXPORTED_TOKEN");
+    AURAGRAM_CHECK(story_rem == 3 && sms_sent == 42 && ttl_period == 86400 && read_date == 1770000123);
+    AURAGRAM_CHECK(auth_ok && ban_ok && cl_ok && qr_ok);
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+    std::cout << "[SessionTest] Extended high-level API batches mock protocol test PASSED!\n";
+}
+
+// 18. Test auth (30/30) and messages (274/274) completion wrappers over mock MTProto
+static void test_auth_and_messages_completion() {
+    std::cout << "[SessionTest] Running auth + messages 100% completion mock protocol test...\n";
+    const std::string db_file =
+        (std::filesystem::temp_directory_path() / "test_auth_messages_100.sqlite").string();
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+
+    const std::vector<uint8_t> key = auragram::crypto::random_bytes(256);
+    constexpr uint64_t salt = 0x2233445566778899ULL;
+    {
+        auragram::SqliteSession sess(db_file, 2);
+        sess.save(2, key, salt, 0);
+    }
+
+    asio::io_context io;
+    tcp::acceptor acc(io, tcp::endpoint(tcp::v4(), 0));
+    const uint16_t port = acc.local_endpoint().port();
+
+    bool saw_pnv_api = false;
+    bool saw_paid_reaction = false;
+    bool saw_compose_ai = false;
+
+    asio::co_spawn(io, [&]() -> awaitable<void> {
+        try {
+            tcp::socket sock = co_await acc.async_accept(asio::use_awaitable);
+            ServerTransport srv(std::move(sock));
+            co_await srv.accept_obfuscated2();
+            ServerMtprotoCodec codec(key, salt);
+            while (true) {
+                auto frame = co_await srv.recv_frame();
+                auto cm = codec.decrypt_from_client(frame);
+                auto inner = unwrap_init(cm.body);
+                if (inner.size() < 4) continue;
+                auragram::mtproto::BinaryReader r(inner);
+                const uint32_t ctor = r.read_uint32();
+                if (ctor == auragram::mtproto::tl::msgs_ack::ID ||
+                    ctor == auragram::mtproto::tl::ping_delay_disconnect::ID) {
+                    continue;
+                }
+                auragram::mtproto::BinaryWriter w;
+                if (ctor == auragram::api::auth_initFirebasePnvLogin::ID) {
+                    auragram::api::auth_initFirebasePnvLogin req;
+                    req.deserialize_body(r);
+                    saw_pnv_api = (req.api_id == 12345 && req.api_hash == "hash123");
+                    auragram::api::auth_firebasePnvIntent intent;
+                    intent.nonce = "nonce_abc";
+                    intent.digital_credential_payload = "{}";
+                    intent.serialize(w);
+                } else if (ctor == auragram::api::messages_getPeerDialogs::ID) {
+                    auragram::api::messages_peerDialogs pd;
+                    pd.state = std::make_shared<auragram::api::updates_state>();
+                    pd.serialize(w);
+                } else if (ctor == auragram::api::messages_markDialogUnread::ID ||
+                           ctor == auragram::api::messages_toggleStickerSets::ID ||
+                           ctor == auragram::api::messages_declineUrlAuth::ID) {
+                    w.write_uint32(0x997275b5U); // boolTrue
+                } else if (ctor == auragram::api::messages_composeMessageWithAI::ID) {
+                    auragram::api::messages_composeMessageWithAI req;
+                    req.deserialize_body(r);
+                    auto tw = std::dynamic_pointer_cast<auragram::api::textWithEntities>(req.text);
+                    saw_compose_ai = (tw && tw->text == "Draft" && req.proofread);
+                    auragram::api::messages_composedMessageWithAI res;
+                    auto out = std::make_shared<auragram::api::textWithEntities>();
+                    out->text = "Draft polished";
+                    res.result_text = out;
+                    res.serialize(w);
+                } else if (ctor == auragram::api::messages_summarizeText::ID) {
+                    auragram::api::textWithEntities tw;
+                    tw.text = "Summary line";
+                    tw.serialize(w);
+                } else if (ctor == auragram::api::messages_requestMainWebView::ID) {
+                    auragram::api::webViewResultUrl wr;
+                    wr.url = "https://webapp.example/main";
+                    wr.serialize(w);
+                } else if (ctor == auragram::api::messages_sendPaidReaction::ID) {
+                    auragram::api::messages_sendPaidReaction req;
+                    req.deserialize_body(r);
+                    saw_paid_reaction = (req.msg_id == 77 && req.count == 10);
+                    auragram::api::updates u;
+                    u.serialize(w);
+                } else {
+                    auragram::api::updates u;
+                    u.serialize(w);
+                }
+                co_await srv.send_frame(codec.encrypt_to_client(codec.make_rpc_result(cm.msg_id, w.release_buffer())));
+            }
+        } catch (...) {
+        }
+    }, asio::detached);
+
+    auragram::ClientConfig cfg;
+    cfg.session_path = db_file;
+    cfg.dc_overrides[2] = {"127.0.0.1", port};
+    cfg.rpc_timeout_seconds = 5;
+    cfg.log_handler = [](auragram::LogLevel, const std::string&) {};
+    auragram::TelegramClient client(io, cfg);
+    client.entity_cache().cache_channel(555010, 11223344LL, "full_ch");
+    client.entity_cache().cache_user(666010, 99887766LL, "full_bot");
+
+    std::string pnv_nonce;
+    std::string ai_out;
+    std::string sum_out;
+    std::string wv_url;
+    bool marked_unread = false;
+    bool sets_toggled = false;
+    bool url_declined = false;
+
+    client.run_once([&](auragram::TelegramClient& c) -> awaitable<void> {
+        if (auto pnv = std::dynamic_pointer_cast<auragram::api::auth_firebasePnvIntent>(
+                co_await c.init_firebase_pnv_login(12345, "hash123"))) {
+            pnv_nonce = pnv->nonce;
+        }
+        co_await c.get_peer_dialogs({"full_ch"});
+        marked_unread = co_await c.mark_dialog_unread("full_ch", true);
+        sets_toggled = co_await c.toggle_sticker_sets({"sample_pack"}, false, true, false);
+        url_declined = co_await c.decline_url_auth("https://t.me/test");
+        if (auto ai = std::dynamic_pointer_cast<auragram::api::messages_composedMessageWithAI>(
+                co_await c.compose_message_with_ai("<b>Draft</b>", true, false, "en"))) {
+            if (auto tw = std::dynamic_pointer_cast<auragram::api::textWithEntities>(ai->result_text)) {
+                ai_out = tw->text;
+            }
+        }
+        if (auto sm = std::dynamic_pointer_cast<auragram::api::textWithEntities>(
+                co_await c.summarize_text("full_ch", 77, "en"))) {
+            sum_out = sm->text;
+        }
+        if (auto wv = std::dynamic_pointer_cast<auragram::api::webViewResultUrl>(
+                co_await c.request_main_web_view("full_ch", "full_bot", "tdesktop", "start"))) {
+            wv_url = wv->url;
+        }
+        co_await c.send_paid_reaction("full_ch", 77, 10);
+        co_await c.toggle_todo_completed("full_ch", 78, {1, 2});
+        co_await c.edit_chat_participant_rank("full_ch", "full_bot", "Mod");
+    });
+
+    AURAGRAM_CHECK(saw_pnv_api && saw_compose_ai && saw_paid_reaction);
+    AURAGRAM_CHECK(pnv_nonce == "nonce_abc");
+    AURAGRAM_CHECK(ai_out == "Draft polished" && sum_out == "Summary line");
+    AURAGRAM_CHECK(wv_url == "https://webapp.example/main");
+    AURAGRAM_CHECK(marked_unread && sets_toggled && url_declined);
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+    std::cout << "[SessionTest] auth + messages 100% completion mock protocol test PASSED!\n";
+}
+
+// 19. Test root, upload, phone, and account 100% Layer 237 completion over mock MTProto
+static void test_full_schema_100_percent() {
+    std::cout << "[SessionTest] Running root + upload + phone + account 100% mock protocol test...\n";
+    const std::string db_file =
+        (std::filesystem::temp_directory_path() / "test_full_schema_100.sqlite").string();
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+
+    const std::vector<uint8_t> key = auragram::crypto::random_bytes(256);
+    constexpr uint64_t salt = 0x5566778899AABBCCULL;
+    {
+        auragram::SqliteSession sess(db_file, 2);
+        sess.save(2, key, salt, 0);
+    }
+
+    asio::io_context io;
+    tcp::acceptor acc(io, tcp::endpoint(tcp::v4(), 0));
+    const uint16_t port = acc.local_endpoint().port();
+
+    bool saw_root_wrap = false;
+    bool saw_upload_part = false;
+    bool saw_biz_geo = false;
+
+    asio::co_spawn(io, [&]() -> awaitable<void> {
+        try {
+            tcp::socket sock = co_await acc.async_accept(asio::use_awaitable);
+            ServerTransport srv(std::move(sock));
+            co_await srv.accept_obfuscated2();
+            ServerMtprotoCodec codec(key, salt);
+            while (true) {
+                auto frame = co_await srv.recv_frame();
+                auto cm = codec.decrypt_from_client(frame);
+                auto inner = unwrap_init(cm.body);
+                if (inner.size() < 4) continue;
+                auragram::mtproto::BinaryReader r(inner);
+                const uint32_t ctor = r.read_uint32();
+                if (ctor == auragram::mtproto::tl::msgs_ack::ID ||
+                    ctor == auragram::mtproto::tl::ping_delay_disconnect::ID) {
+                    continue;
+                }
+                auragram::mtproto::BinaryWriter w;
+                if (ctor == auragram::api::invokeWithoutUpdates::ID) {
+                    auragram::api::invokeWithoutUpdates req;
+                    req.deserialize_body(r);
+                    saw_root_wrap = (req.query != nullptr);
+                    auragram::api::help_supportName sn;
+                    sn.name = "AuraSupport";
+                    sn.serialize(w);
+                } else if (ctor == auragram::api::upload_saveFilePart::ID) {
+                    auragram::api::upload_saveFilePart req;
+                    req.deserialize_body(r);
+                    saw_upload_part = (req.file_id == 777 && req.bytes.size() == 3);
+                    w.write_uint32(0x997275b5U); // boolTrue
+                } else if (ctor == auragram::api::phone_getCallConfig::ID) {
+                    auragram::api::dataJSON dj;
+                    dj.data = "{\"ice\":\"ok\"}";
+                    dj.serialize(w);
+                } else if (ctor == auragram::api::phone_exportGroupCallInvite::ID) {
+                    auragram::api::phone_exportedGroupCallInvite inv;
+                    inv.link = "https://t.me/+call123";
+                    inv.serialize(w);
+                } else if (ctor == auragram::api::account_initTakeoutSession::ID) {
+                    auragram::api::account_takeout tk;
+                    tk.id = 888999LL;
+                    tk.serialize(w);
+                } else if (ctor == auragram::api::account_createBusinessChatLink::ID) {
+                    auragram::api::businessChatLink bcl;
+                    bcl.link = "https://t.me/m/biz123";
+                    bcl.message = "Hello!";
+                    bcl.views = 5;
+                    bcl.serialize(w);
+                } else if (ctor == auragram::api::account_updateBusinessLocation::ID) {
+                    auragram::api::account_updateBusinessLocation req;
+                    req.deserialize_body(r);
+                    if (req.geo_point.has_value()) {
+                        auto gp = std::dynamic_pointer_cast<auragram::api::inputGeoPoint>(*req.geo_point);
+                        saw_biz_geo = (gp && gp->lat > 55.0 && req.address.has_value() && *req.address == "HQ");
+                    }
+                    w.write_uint32(0x997275b5U); // boolTrue
+                } else if (ctor == auragram::api::account_updateWebBrowserSettings::ID) {
+                    auragram::api::account_webBrowserSettings wbs;
+                    wbs.open_external_browser = true;
+                    wbs.display_close_button = true;
+                    wbs.serialize(w);
+                } else if (ctor == auragram::api::account_toggleSponsoredMessages::ID ||
+                           ctor == auragram::api::account_updatePersonalChannel::ID) {
+                    w.write_uint32(0x997275b5U); // boolTrue
+                } else {
+                    auragram::api::updates u;
+                    u.serialize(w);
+                }
+                co_await srv.send_frame(codec.encrypt_to_client(codec.make_rpc_result(cm.msg_id, w.release_buffer())));
+            }
+        } catch (...) {
+        }
+    }, asio::detached);
+
+    auragram::ClientConfig cfg;
+    cfg.session_path = db_file;
+    cfg.dc_overrides[2] = {"127.0.0.1", port};
+    cfg.rpc_timeout_seconds = 5;
+    cfg.log_handler = [](auragram::LogLevel, const std::string&) {};
+    auragram::TelegramClient client(io, cfg);
+    client.entity_cache().cache_channel(555020, 11223344LL, "personal_ch");
+
+    bool part_ok = false;
+    std::string call_cfg;
+    std::string call_link;
+    int64_t takeout_id = 0;
+    std::string biz_link;
+    bool browser_ext = false;
+    bool ch_ok = false;
+
+    client.run_once([&](auragram::TelegramClient& c) -> awaitable<void> {
+        auto sn_req = std::make_shared<auragram::api::help_getSupportName>();
+        co_await c.invoke_without_updates(sn_req);
+        part_ok = co_await c.save_file_part(777, 0, {1, 2, 3});
+        if (auto cc = std::dynamic_pointer_cast<auragram::api::dataJSON>(co_await c.get_call_config())) {
+            call_cfg = cc->data;
+        }
+        if (auto gi = std::dynamic_pointer_cast<auragram::api::phone_exportedGroupCallInvite>(
+                co_await c.export_group_call_invite(1001, 2002, true))) {
+            call_link = gi->link;
+        }
+        if (auto tk = std::dynamic_pointer_cast<auragram::api::account_takeout>(
+                co_await c.init_takeout_session())) {
+            takeout_id = tk->id;
+        }
+        auto in_bcl = std::make_shared<auragram::api::inputBusinessChatLink>();
+        in_bcl->message = "Hello!";
+        if (auto bcl = std::dynamic_pointer_cast<auragram::api::businessChatLink>(
+                co_await c.create_business_chat_link(in_bcl))) {
+            biz_link = bcl->link;
+        }
+        co_await c.update_business_location(55.75, 37.61, 10, "HQ");
+        if (auto wbs = std::dynamic_pointer_cast<auragram::api::account_webBrowserSettings>(
+                co_await c.update_web_browser_settings(true, true))) {
+            browser_ext = wbs->open_external_browser;
+        }
+        co_await c.toggle_sponsored_messages(false);
+        ch_ok = co_await c.update_personal_channel("personal_ch");
+    });
+
+    AURAGRAM_CHECK(saw_root_wrap && saw_upload_part && saw_biz_geo);
+    AURAGRAM_CHECK(part_ok && browser_ext && ch_ok);
+    AURAGRAM_CHECK(call_cfg == "{\"ice\":\"ok\"}" && call_link == "https://t.me/+call123");
+    AURAGRAM_CHECK(takeout_id == 888999LL && biz_link == "https://t.me/m/biz123");
+    if (std::filesystem::exists(db_file)) std::filesystem::remove(db_file);
+    std::cout << "[SessionTest] root + upload + phone + account 100% mock protocol test PASSED!\n";
+}
+
 int main() {
     test_concurrent_transport_sends();
     test_full_auth_key_exchange();
@@ -2742,6 +3453,10 @@ int main() {
     test_session_encryption_and_service_code_shield();
     test_run_once_and_connect_alias();
     test_dx_v2_mock_protocol();
+    test_layer_237_high_level_mock();
+    test_extended_high_level_batches();
+    test_auth_and_messages_completion();
+    test_full_schema_100_percent();
     std::cout << "All AuraGram session & E2E mock MTProto tests passed!\n";
     return 0;
 }

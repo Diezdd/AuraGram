@@ -98,7 +98,7 @@ static void test_channel_and_message_shared_flags_roundtrip() {
     peer->channel_id = 200300400LL;
     msg.peer_id = peer;
     msg.date = 1795937200;
-    msg.message = "Hello Layer 229!";
+    msg.message = "Hello Layer 237!";
     // views and forwards share flags.10! Setting only views should write forwards=0 cleanly.
     msg.views = 42;
     msg.paid_message_stars = 100LL; // flags2.6
@@ -131,7 +131,7 @@ static void test_channel_and_message_shared_flags_roundtrip() {
     AURAGRAM_CHECK(decoded->id == 100500);
     auto dpeer = std::dynamic_pointer_cast<api::peerChannel>(decoded->peer_id);
     AURAGRAM_CHECK(dpeer && dpeer->channel_id == 200300400LL);
-    AURAGRAM_CHECK(decoded->message == "Hello Layer 229!");
+    AURAGRAM_CHECK(decoded->message == "Hello Layer 237!");
     AURAGRAM_CHECK(decoded->views.has_value() && *decoded->views == 42);
     AURAGRAM_CHECK(decoded->forwards.has_value() && *decoded->forwards == 0);
     AURAGRAM_CHECK(decoded->paid_message_stars.has_value() && *decoded->paid_message_stars == 100LL);
@@ -193,7 +193,7 @@ static void test_int256_and_invoke_layer_roundtrip() {
     req.params = djson;
 
     api::invokeWithLayer wrap;
-    wrap.layer = 229;
+    wrap.layer = 237;
     wrap.query = std::make_shared<api::phone_joinGroupCall>(req);
 
     BinaryWriter w;
@@ -201,10 +201,56 @@ static void test_int256_and_invoke_layer_roundtrip() {
     BinaryReader r(w.release_buffer());
     auto dw = api::deserialize_as<api::invokeWithLayer>(r);
     AURAGRAM_CHECK(r.eof());
-    AURAGRAM_CHECK(dw->layer == 229);
+    AURAGRAM_CHECK(dw->layer == 237);
     auto dcall = std::dynamic_pointer_cast<api::phone_joinGroupCall>(dw->query);
     AURAGRAM_CHECK(dcall && dcall->muted && dcall->public_key.has_value() && (*dcall->public_key)[31] == 0x42);
     AURAGRAM_CHECK(dcall->block.has_value() && dcall->block->size() == 4);
+}
+
+static void test_layer_237_types_roundtrip() {
+    // 1. messageEntityTonAddress & null constructor
+    api::messageEntityTonAddress ton_ent;
+    ton_ent.offset = 3;
+    ton_ent.length = 48;
+    BinaryWriter w1;
+    ton_ent.serialize(w1);
+    BinaryReader r1(w1.release_buffer());
+    auto d_ton = api::deserialize_as<api::messageEntityTonAddress>(r1);
+    AURAGRAM_CHECK(r1.eof() && d_ton->offset == 3 && d_ton->length == 48);
+
+    // 2. botVerification updated with TextWithEntities description
+    api::botVerification bv;
+    bv.bot_id = 777001LL;
+    bv.icon = 999888LL;
+    auto desc = std::make_shared<api::textWithEntities>();
+    desc->text = "Verified by AuraGram";
+    auto bold = std::make_shared<api::messageEntityBold>();
+    bold->offset = 12;
+    bold->length = 8;
+    desc->entities.push_back(bold);
+    bv.description = desc;
+    BinaryWriter w2;
+    bv.serialize(w2);
+    BinaryReader r2(w2.release_buffer());
+    auto d_bv = api::deserialize_as<api::botVerification>(r2);
+    AURAGRAM_CHECK(r2.eof() && d_bv->bot_id == 777001LL && d_bv->icon == 999888LL);
+    auto d_desc = std::dynamic_pointer_cast<api::textWithEntities>(d_bv->description);
+    AURAGRAM_CHECK(d_desc && d_desc->text == "Verified by AuraGram" && d_desc->entities.size() == 1);
+
+    // 3. inputMediaWidget & messageMediaWidget
+    api::inputMediaWidget wgt;
+    wgt.allow_queries = true;
+    wgt.shared_widget = true;
+    wgt.width = 320;
+    wgt.height = 180;
+    wgt.html = "<div>ok</div>";
+    wgt.public_data = "{\"k\":1}";
+    BinaryWriter w3;
+    wgt.serialize(w3);
+    BinaryReader r3(w3.release_buffer());
+    auto d_wgt = api::deserialize_as<api::inputMediaWidget>(r3);
+    AURAGRAM_CHECK(r3.eof() && d_wgt->allow_queries && d_wgt->shared_widget && d_wgt->width == 320);
+    AURAGRAM_CHECK(d_wgt->public_data.has_value() && *d_wgt->public_data == "{\"k\":1}");
 }
 
 int main() {
@@ -213,6 +259,7 @@ int main() {
     test_channel_and_message_shared_flags_roundtrip();
     test_mtproto_bare_vector_and_int128_roundtrip();
     test_int256_and_invoke_layer_roundtrip();
+    test_layer_237_types_roundtrip();
     std::cout << "All TL & Crypto tests passed successfully!\n";
     return 0;
 }

@@ -671,7 +671,7 @@ def generate_client_api_header(api_types, api_funcs, out_path: str):
 
     with open(out_path, "w", encoding="utf-8") as f:
         f.write("#pragma once\n\n")
-        f.write("// Auto-generated typed Telegram Layer 229 RPC facades\n")
+        f.write("// Auto-generated typed Telegram Layer 237 RPC facades\n")
         f.write("#include <cstdint>\n#include <memory>\n#include <stdexcept>\n#include <string>\n#include <vector>\n\n")
         f.write("namespace auragram::api {\n\n")
 

@@ -321,6 +321,7 @@ void test_join_leave_chat() {
 
         auragram::mtproto::BinaryReader r(buf);
         AURAGRAM_CHECK(r.read_uint32() == auragram::api::channels_joinChannel::ID);
+        AURAGRAM_CHECK(r.read_uint32() == 0); // Layer 237 flags (for_news = false)
         AURAGRAM_CHECK(r.read_uint32() == auragram::api::inputChannel::ID);
         AURAGRAM_CHECK(r.read_int64() == 987654321);
         AURAGRAM_CHECK(r.read_int64() == 1234567890123LL);

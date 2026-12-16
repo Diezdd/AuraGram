@@ -49,6 +49,135 @@ void populate_text_and_entities(
     out_message = std::move(msg);
 }
 
+std::shared_ptr<api::ITextWithEntities> make_text_with_entities_from_html(const std::string& html) {
+    auto parsed = parse_html(html);
+    auto tw = std::make_shared<api::textWithEntities>();
+    tw->text = std::move(parsed.text);
+    tw->entities = std::move(parsed.entities);
+    return tw;
+}
+
+std::shared_ptr<api::IInputDocument> make_input_document(
+    const std::shared_ptr<api::IDocument>& doc, const char* caller) {
+    auto d = std::dynamic_pointer_cast<api::document>(doc);
+    if (!d) {
+        throw std::invalid_argument(std::string(caller) + ": expected non-empty document");
+    }
+    auto in_doc = std::make_shared<api::inputDocument>();
+    in_doc->id = d->id;
+    in_doc->access_hash = d->access_hash;
+    in_doc->file_reference = d->file_reference;
+    return in_doc;
+}
+
+std::shared_ptr<api::IInputPhoto> make_input_photo(
+    const std::shared_ptr<api::IPhoto>& ph, const char* caller) {
+    auto p = std::dynamic_pointer_cast<api::photo>(ph);
+    if (!p) {
+        throw std::invalid_argument(std::string(caller) + ": expected non-empty photo");
+    }
+    auto in_photo = std::make_shared<api::inputPhoto>();
+    in_photo->id = p->id;
+    in_photo->access_hash = p->access_hash;
+    in_photo->file_reference = p->file_reference;
+    return in_photo;
+}
+
+std::shared_ptr<api::IInputStickerSet> make_input_sticker_set(const std::string& short_name) {
+    auto ss = std::make_shared<api::inputStickerSetShortName>();
+    ss->short_name = short_name;
+    return ss;
+}
+
+std::shared_ptr<api::IInputChatlist> make_input_chatlist(int32_t filter_id) {
+    auto cl = std::make_shared<api::inputChatlistDialogFilter>();
+    cl->filter_id = filter_id;
+    return cl;
+}
+
+std::shared_ptr<api::IInputCollectible> make_input_collectible(const std::string& value) {
+    std::string trimmed = value;
+    while (!trimmed.empty() && trimmed.front() == '@') {
+        trimmed.erase(trimmed.begin());
+    }
+    const bool looks_like_phone = !trimmed.empty() &&
+        (trimmed.front() == '+' || std::isdigit(static_cast<unsigned char>(trimmed.front())));
+    if (looks_like_phone && value.find('@') == std::string::npos) {
+        auto phone = std::make_shared<api::inputCollectiblePhone>();
+        phone->phone = trimmed;
+        return phone;
+    }
+    auto uname = std::make_shared<api::inputCollectibleUsername>();
+    uname->username = std::move(trimmed);
+    return uname;
+}
+
+std::shared_ptr<api::chatAdminRights> make_chat_admin_rights(const ChatAdminRights& cfg) {
+    auto rights = std::make_shared<api::chatAdminRights>();
+    rights->change_info = cfg.change_info;
+    rights->post_messages = cfg.post_messages;
+    rights->edit_messages = cfg.edit_messages;
+    rights->delete_messages = cfg.delete_messages;
+    rights->ban_users = cfg.ban_users;
+    rights->invite_users = cfg.invite_users;
+    rights->pin_messages = cfg.pin_messages;
+    rights->add_admins = cfg.add_admins;
+    rights->anonymous = cfg.anonymous;
+    rights->manage_call = cfg.manage_call;
+    rights->other = cfg.other;
+    rights->manage_topics = cfg.manage_topics;
+    rights->post_stories = cfg.post_stories;
+    rights->edit_stories = cfg.edit_stories;
+    rights->delete_stories = cfg.delete_stories;
+    rights->manage_direct_messages = cfg.manage_direct_messages;
+    rights->manage_ranks = cfg.manage_ranks;
+    rights->manage_linked_peers = cfg.manage_linked_peers;
+    rights->manage_welcome_messages = cfg.manage_welcome_messages;
+    return rights;
+}
+
+std::shared_ptr<api::IDataJSON> make_data_json(const std::string& json) {
+    auto d = std::make_shared<api::dataJSON>();
+    d->data = json;
+    return d;
+}
+
+std::shared_ptr<api::IInputEncryptedChat> make_input_encrypted_chat(
+    int32_t chat_id, int64_t access_hash) {
+    auto ec = std::make_shared<api::inputEncryptedChat>();
+    ec->chat_id = chat_id;
+    ec->access_hash = access_hash;
+    return ec;
+}
+
+std::shared_ptr<api::IInputDialogPeer> make_input_dialog_peer(
+    std::shared_ptr<api::IInputPeer> peer) {
+    auto dp = std::make_shared<api::inputDialogPeer>();
+    dp->peer = std::move(peer);
+    return dp;
+}
+
+std::shared_ptr<api::IInputGroupCall> make_input_group_call(
+    int64_t call_id, int64_t access_hash) {
+    auto gc = std::make_shared<api::inputGroupCall>();
+    gc->id = call_id;
+    gc->access_hash = access_hash;
+    return gc;
+}
+
+std::shared_ptr<api::IInputPhoneCall> make_input_phone_call(
+    int64_t call_id, int64_t access_hash) {
+    auto pc = std::make_shared<api::inputPhoneCall>();
+    pc->id = call_id;
+    pc->access_hash = access_hash;
+    return pc;
+}
+
+std::shared_ptr<api::ICodeSettings> make_code_settings_or_default(
+    std::shared_ptr<api::ICodeSettings> settings) {
+    return settings ? std::move(settings) : std::make_shared<api::codeSettings>();
+}
+
 std::string event_peer_string(int64_t chat_id, storage::EntityType peer_type) {
     if (peer_type == storage::EntityType::CHANNEL && chat_id > 0) {
         return "-100" + std::to_string(chat_id);
@@ -4007,31 +4136,10 @@ awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::promote_admin(
     auto iu = to_input_user(u_peer);
     if (!iu) throw std::runtime_error("promote_admin: participant is not a user");
 
-    auto rights = std::make_shared<api::chatAdminRights>();
-    rights->change_info = rights_cfg.change_info;
-    rights->post_messages = rights_cfg.post_messages;
-    rights->edit_messages = rights_cfg.edit_messages;
-    rights->delete_messages = rights_cfg.delete_messages;
-    rights->ban_users = rights_cfg.ban_users;
-    rights->invite_users = rights_cfg.invite_users;
-    rights->pin_messages = rights_cfg.pin_messages;
-    rights->add_admins = rights_cfg.add_admins;
-    rights->anonymous = rights_cfg.anonymous;
-    rights->manage_call = rights_cfg.manage_call;
-    rights->other = rights_cfg.other;
-    rights->manage_topics = rights_cfg.manage_topics;
-    rights->post_stories = rights_cfg.post_stories;
-    rights->edit_stories = rights_cfg.edit_stories;
-    rights->delete_stories = rights_cfg.delete_stories;
-    rights->manage_direct_messages = rights_cfg.manage_direct_messages;
-    rights->manage_ranks = rights_cfg.manage_ranks;
-    rights->manage_linked_peers = rights_cfg.manage_linked_peers;
-    rights->manage_welcome_messages = rights_cfg.manage_welcome_messages;
-
     api::channels_editAdmin req;
     req.channel = std::move(ch);
     req.user_id = std::move(iu);
-    req.admin_rights = std::move(rights);
+    req.admin_rights = make_chat_admin_rights(rights_cfg);
     if (!rank.empty()) req.rank = rank;
     co_return co_await api().channels().editAdmin(req);
 }
@@ -5269,10 +5377,16 @@ awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_forum_topic(
 }
 
 awaitable<std::shared_ptr<api::Imessages_ForumTopics>> TelegramClient::get_forum_topics(
-    const std::string& peer, const std::string& query, int32_t limit) {
+    const std::string& peer,
+    const std::string& query,
+    int32_t limit,
+    std::optional<int64_t> icon_emoji_id,
+    std::optional<bool> closed) {
     api::messages_getForumTopics req;
     req.peer = co_await resolve_peer_async(peer);
     if (!query.empty()) req.q = query;
+    req.icon_emoji_id = icon_emoji_id;
+    req.closed = closed;
     req.limit = limit;
     co_return co_await api().messages().getForumTopics(req);
 }
@@ -5904,13 +6018,13 @@ awaitable<bool> TelegramClient::delete_bot_commands(
 // --- Forums, Channels, Boosts, Stars, Rich Media, Folders, Stickers & Config ---
 
 awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_forum(
-    const std::string& channel_peer, bool enabled, bool tabs) {
-    auto ch = to_input_channel(co_await resolve_peer_async(channel_peer));
-    if (!ch) throw std::runtime_error("toggle_forum: peer is not a channel/supergroup");
+    const std::string& channel_peer, bool enabled, bool tabs, bool sidebar) {
+    auto ch = co_await resolve_input_channel_async(channel_peer, "toggle_forum");
     api::channels_toggleForum req;
     req.channel = std::move(ch);
     req.enabled = enabled;
     req.tabs = tabs;
+    req.sidebar = sidebar;
     co_return co_await api().channels().toggleForum(req);
 }
 
@@ -6619,6 +6733,6964 @@ awaitable<bool> TelegramClient::set_bot_info(
     if (!about.empty()) req.about = about;
     if (!description.empty()) req.description = description;
     co_return co_await api().bots().setBotInfo(req);
+}
+
+awaitable<std::shared_ptr<api::IInputUser>> TelegramClient::resolve_input_user_async(
+    const std::string& peer, const char* caller) {
+    auto resolved = co_await resolve_peer_async(peer);
+    auto iu = to_input_user(resolved);
+    if (!iu) {
+        throw std::runtime_error(std::string(caller) + ": peer is not a user/bot");
+    }
+    co_return iu;
+}
+
+awaitable<std::shared_ptr<api::IInputChannel>> TelegramClient::resolve_input_channel_async(
+    const std::string& peer, const char* caller) {
+    auto resolved = co_await resolve_peer_async(peer);
+    auto ch = to_input_channel(resolved);
+    if (!ch) {
+        throw std::runtime_error(std::string(caller) + ": peer is not a channel/supergroup");
+    }
+    co_return ch;
+}
+
+// --- Layer 230-237: Channels news, share themes, AI compose, transcription & no-paid tokens ---
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_channel_news(
+    const std::string& channel_peer, bool news) {
+    api::channels_editChannelNews req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "edit_channel_news");
+    req.news = news;
+    co_return co_await api().channels().editChannelNews(req);
+}
+
+awaitable<std::shared_ptr<api::IExportedNoPaidMessagesToken>> TelegramClient::export_no_paid_messages_token(
+    bool revoke, bool temporary) {
+    api::contacts_exportNoPaidMessagesToken req;
+    req.revoke = revoke;
+    req.temporary = temporary;
+    co_return co_await api().contacts().exportNoPaidMessagesToken(req);
+}
+
+awaitable<std::shared_ptr<api::IUser>> TelegramClient::import_no_paid_messages_token(
+    const std::string& user_peer, const std::string& token) {
+    api::contacts_importNoPaidMessagesToken req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "import_no_paid_messages_token");
+    req.token = token;
+    co_return co_await api().contacts().importNoPaidMessagesToken(req);
+}
+
+awaitable<bool> TelegramClient::set_share_theme(
+    const std::string& peer, std::shared_ptr<api::IShareTheme> theme) {
+    api::messages_setShareTheme req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.theme = theme ? std::move(theme) : std::make_shared<api::shareThemeDefault>();
+    co_return co_await api().messages().setShareTheme(req);
+}
+
+awaitable<std::shared_ptr<api::IShareThemeBackdrops>> TelegramClient::get_share_theme_backdrops(
+    int32_t hash) {
+    api::messages_getShareThemeBackdrops req;
+    req.hash = hash;
+    co_return co_await api().messages().getShareThemeBackdrops(req);
+}
+
+awaitable<bool> TelegramClient::set_ai_compose_chat_style(
+    const std::string& peer, std::shared_ptr<api::IInputAiComposeStyle> style) {
+    api::aicompose_setChatStyle req;
+    req.peer = co_await resolve_peer_async(peer);
+    if (style) req.style = std::move(style);
+    co_return co_await api().aicompose().setChatStyle(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_TranscribedAudio>> TelegramClient::transcribe_audio_file(
+    const std::string& file_path) {
+    api::messages_transcribeAudioFile req;
+    req.file = co_await upload_file(file_path);
+    co_return co_await api().messages().transcribeAudioFile(req);
+}
+
+awaitable<std::vector<std::string>> TelegramClient::get_transcription_langs(const std::string& peer) {
+    api::messages_getTranscriptionLangs req;
+    if (!peer.empty()) req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().getTranscriptionLangs(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::ITranscriptionModel>>> TelegramClient::get_transcription_models(
+    int32_t version) {
+    api::messages_getTranscriptionModels req;
+    req.version = version;
+    co_return co_await api().messages().getTranscriptionModels(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IVoipModel>>> TelegramClient::get_voip_models(
+    int32_t version) {
+    api::messages_getVoipModels req;
+    req.version = version;
+    co_return co_await api().messages().getVoipModels(req);
+}
+
+awaitable<bool> TelegramClient::report_not_spam(const std::string& peer) {
+    api::messages_reportNotSpam req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().reportNotSpam(req);
+}
+
+awaitable<bool> TelegramClient::cancel_web_token_authorization(const std::string& web_auth_token) {
+    api::auth_cancelWebTokenAuthorization req;
+    req.web_auth_token = web_auth_token;
+    co_return co_await api().auth().cancelWebTokenAuthorization(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_sim_bind_state() {
+    api::account_getSimBindState req;
+    co_return co_await api().account().getSimBindState(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::report_sim_state(
+    bool sim_present, bool sim_changed, std::shared_ptr<api::IInputSimInfo> sim) {
+    api::account_reportSimState req;
+    req.sim_present = sim_present;
+    req.sim_changed = sim_changed;
+    if (sim) req.sim = std::move(sim);
+    co_return co_await api().account().reportSimState(req);
+}
+
+// --- Layer 230-237: Bot & message widgets, bot usernames, settings & verification ---
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_widget(
+    const std::string& peer,
+    int32_t width,
+    int32_t height,
+    const std::string& html,
+    const std::string& text,
+    bool allow_queries,
+    bool shared_widget,
+    const std::string& public_data,
+    const std::string& chat_data,
+    const MessageSendOptions& opts) {
+    auto widget = std::make_shared<api::inputMediaWidget>();
+    widget->allow_queries = allow_queries;
+    widget->shared_widget = shared_widget;
+    widget->width = width;
+    widget->height = height;
+    widget->html = html;
+    if (!public_data.empty()) widget->public_data = public_data;
+    if (!chat_data.empty()) widget->chat_data = chat_data;
+
+    api::messages_sendMedia req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.media = std::move(widget);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.silent = opts.silent;
+    req.noforwards = opts.noforwards;
+    req.background = opts.background;
+    req.clear_draft = opts.clear_draft;
+    req.invert_media = opts.invert_media;
+    req.schedule_date = opts.schedule_date;
+    populate_text_and_entities(text, opts, req.message, req.entities);
+    if (auto markup = build_inline_markup(opts.keyboard)) {
+        req.reply_markup = std::move(markup);
+    }
+    if (opts.reply_to_msg_id.has_value() || opts.top_msg_id.has_value()) {
+        auto rt = std::make_shared<api::inputReplyToMessage>();
+        rt->reply_to_msg_id = opts.reply_to_msg_id.value_or(opts.top_msg_id.value_or(0));
+        rt->top_msg_id = opts.top_msg_id;
+        req.reply_to = rt;
+    }
+    co_return co_await api().messages().sendMedia(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_BotWidgetQueryAnswer>> TelegramClient::get_bot_widget_query_answer(
+    const std::string& peer,
+    int32_t msg_id,
+    std::shared_ptr<api::IWidgetQueryType> query_type,
+    const std::vector<uint8_t>& data) {
+    api::messages_getBotWidgetQueryAnswer req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.query_type = query_type ? std::move(query_type) : std::make_shared<api::widgetQueryTypeData>();
+    req.data = data;
+    co_return co_await api().messages().getBotWidgetQueryAnswer(req);
+}
+
+awaitable<bool> TelegramClient::set_bot_widget_query_answer(
+    int64_t query_id, const std::optional<std::string>& result) {
+    api::messages_setBotWidgetQueryAnswer req;
+    req.query_id = query_id;
+    req.result = result;
+    co_return co_await api().messages().setBotWidgetQueryAnswer(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_message_widget_data(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::optional<std::string>& public_data,
+    const std::optional<std::string>& chat_data) {
+    api::messages_editMessageWidgetData req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.public_data = public_data;
+    req.chat_data = chat_data;
+    co_return co_await api().messages().editMessageWidgetData(req);
+}
+
+awaitable<bool> TelegramClient::edit_inline_bot_message_widget_data(
+    std::shared_ptr<api::IInputBotInlineMessageID> id,
+    const std::optional<std::string>& public_data,
+    const std::optional<std::string>& chat_data) {
+    api::messages_editInlineBotMessageWidgetData req;
+    req.id = std::move(id);
+    req.public_data = public_data;
+    req.chat_data = chat_data;
+    co_return co_await api().messages().editInlineBotMessageWidgetData(req);
+}
+
+awaitable<bool> TelegramClient::edit_widget_data(
+    int64_t widget_id, const std::string& public_data, std::optional<int32_t> cache_time) {
+    api::messages_editWidgetData req;
+    req.widget_id = widget_id;
+    req.public_data = public_data;
+    req.cache_time = cache_time;
+    co_return co_await api().messages().editWidgetData(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_WidgetPublicData>> TelegramClient::get_widget_public_data(
+    const std::string& peer, int32_t msg_id, int64_t hash) {
+    api::messages_getWidgetPublicData req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.hash = hash;
+    co_return co_await api().messages().getWidgetPublicData(req);
+}
+
+awaitable<bool> TelegramClient::invite_users_to_bot(
+    const std::string& bot_peer, const std::vector<std::string>& user_peers) {
+    api::messages_inviteUsersToBot req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "invite_users_to_bot");
+    req.users.reserve(user_peers.size());
+    for (const auto& up : user_peers) {
+        req.users.push_back(co_await resolve_input_user_async(up, "invite_users_to_bot"));
+    }
+    co_return co_await api().messages().inviteUsersToBot(req);
+}
+
+awaitable<bool> TelegramClient::add_bot_username(const std::string& bot_peer, const std::string& username) {
+    api::bots_addUsername req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "add_bot_username");
+    req.username = username;
+    co_return co_await api().bots().addUsername(req);
+}
+
+awaitable<bool> TelegramClient::remove_bot_username(const std::string& bot_peer, const std::string& username) {
+    api::bots_removeUsername req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "remove_bot_username");
+    req.username = username;
+    co_return co_await api().bots().removeUsername(req);
+}
+
+awaitable<std::shared_ptr<api::IUser>> TelegramClient::set_bot_settings(
+    const BotSettingsOptions& opts, const std::string& bot_peer) {
+    api::bots_setBotSettings req;
+    if (!bot_peer.empty()) {
+        req.bot = co_await resolve_input_user_async(bot_peer, "set_bot_settings");
+    }
+    req.inline_mode = opts.inline_mode;
+    req.inline_placeholder = opts.inline_placeholder;
+    req.inline_geo = opts.inline_geo;
+    req.inline_feedback = opts.inline_feedback;
+    req.nochats = opts.nochats;
+    req.chat_history = opts.chat_history;
+    req.business = opts.business;
+    req.can_manage_bots = opts.can_manage_bots;
+    req.guestchat = opts.guestchat;
+    req.guard = opts.guard;
+    req.forum_view = opts.forum_view;
+    req.forum_can_manage_topics = opts.forum_can_manage_topics;
+    req.forum_sidebar = opts.forum_sidebar;
+    req.bot_to_bot_communication_mode = opts.bot_to_bot_communication_mode;
+    req.callback_mode = opts.callback_mode;
+    co_return co_await api().bots().setBotSettings(req);
+}
+
+awaitable<bool> TelegramClient::set_custom_verification(
+    const std::string& peer,
+    bool enabled,
+    const std::string& custom_description_html,
+    const std::string& bot_peer) {
+    api::bots_setCustomVerification req;
+    req.enabled = enabled;
+    if (!bot_peer.empty()) {
+        req.bot = co_await resolve_input_user_async(bot_peer, "set_custom_verification");
+    }
+    req.peer = co_await resolve_peer_async(peer);
+    if (!custom_description_html.empty()) {
+        req.custom_description = make_text_with_entities_from_html(custom_description_html);
+    }
+    co_return co_await api().bots().setCustomVerification(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_BotWidgetQueryAnswer>> TelegramClient::get_profile_widget_query_answer(
+    const std::string& bot_peer,
+    std::shared_ptr<api::IWidgetQueryType> query_type,
+    const std::vector<uint8_t>& data) {
+    api::bots_getProfileWidgetQueryAnswer req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_profile_widget_query_answer");
+    req.query_type = query_type ? std::move(query_type) : std::make_shared<api::widgetQueryTypeData>();
+    req.data = data;
+    co_return co_await api().bots().getProfileWidgetQueryAnswer(req);
+}
+
+awaitable<bool> TelegramClient::edit_profile_widget_data(
+    const std::string& public_data, std::optional<int32_t> cache_time) {
+    api::bots_editProfileWidgetData req;
+    req.public_data = public_data;
+    req.cache_time = cache_time;
+    co_return co_await api().bots().editProfileWidgetData(req);
+}
+
+awaitable<bool> TelegramClient::edit_profile_widget_chat_data(
+    const std::string& user_peer, const std::string& chat_data) {
+    api::bots_editProfileWidgetChatData req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "edit_profile_widget_chat_data");
+    req.chat_data = chat_data;
+    co_return co_await api().bots().editProfileWidgetChatData(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_WidgetPublicData>> TelegramClient::get_profile_widget_public_data(
+    const std::string& bot_peer, int64_t hash) {
+    api::bots_getProfileWidgetPublicData req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_profile_widget_public_data");
+    req.hash = hash;
+    co_return co_await api().bots().getProfileWidgetPublicData(req);
+}
+
+// --- Layer 230-237: Currency rates, crypto onramp & onchain StarGifts ---
+
+awaitable<std::shared_ptr<api::Ipayments_CurrencyRates>> TelegramClient::get_currency_rates() {
+    api::payments_getCurrencyRates req;
+    co_return co_await api().payments().getCurrencyRates(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IOnrampProviderInfo>>> TelegramClient::get_onramp_providers(
+    const std::string& crypto_currency) {
+    api::payments_getOnrampProviders req;
+    if (!crypto_currency.empty()) req.crypto_currency = crypto_currency;
+    co_return co_await api().payments().getOnrampProviders(req);
+}
+
+awaitable<std::vector<std::string>> TelegramClient::get_onramp_base_currencies(
+    const std::string& provider, const std::string& crypto_currency) {
+    api::payments_getOnrampBaseCurrencies req;
+    req.provider = provider;
+    req.crypto_currency = crypto_currency;
+    co_return co_await api().payments().getOnrampBaseCurrencies(req);
+}
+
+awaitable<std::shared_ptr<api::IOnrampAvailability>> TelegramClient::get_onramp_availability(
+    const std::string& provider,
+    const std::string& crypto_currency,
+    const std::string& base_currency) {
+    api::payments_getOnrampAvailability req;
+    req.provider = provider;
+    req.crypto_currency = crypto_currency;
+    if (!base_currency.empty()) req.base_currency = base_currency;
+    co_return co_await api().payments().getOnrampAvailability(req);
+}
+
+awaitable<std::shared_ptr<api::IOnrampLimits>> TelegramClient::get_onramp_limits(
+    const std::string& provider,
+    const std::string& crypto_currency,
+    const std::string& base_currency,
+    const std::string& payment_method) {
+    api::payments_getOnrampLimits req;
+    req.provider = provider;
+    req.crypto_currency = crypto_currency;
+    req.base_currency = base_currency;
+    if (!payment_method.empty()) req.payment_method = payment_method;
+    co_return co_await api().payments().getOnrampLimits(req);
+}
+
+awaitable<std::shared_ptr<api::IOnrampQuote>> TelegramClient::get_onramp_quote(
+    const api::payments_getOnrampQuote& req) {
+    co_return co_await api().payments().getOnrampQuote(req);
+}
+
+awaitable<std::shared_ptr<api::IOnrampSession>> TelegramClient::create_onramp_session(
+    const api::payments_createOnrampSession& req) {
+    co_return co_await api().payments().createOnrampSession(req);
+}
+
+awaitable<bool> TelegramClient::withdraw_star_gift(
+    std::shared_ptr<api::IInputSavedStarGift> stargift,
+    const std::vector<uint8_t>& tmp_password,
+    bool keep_on_profile) {
+    api::payments_withdrawStarGift req;
+    req.keep_on_profile = keep_on_profile;
+    req.stargift = std::move(stargift);
+    req.tmp_password = tmp_password;
+    co_return co_await api().payments().withdrawStarGift(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftDepositPayload>> TelegramClient::deposit_star_gift(
+    const std::string& peer, const std::string& slug, bool hide_sender) {
+    api::payments_depositStarGift req;
+    req.hide_sender = hide_sender;
+    req.peer = co_await resolve_peer_async(peer);
+    req.slug = slug;
+    co_return co_await api().payments().depositStarGift(req);
+}
+
+awaitable<bool> TelegramClient::display_star_gift(
+    const std::string& slug, const std::string& peer) {
+    api::payments_displayStarGift req;
+    if (!peer.empty()) req.peer = co_await resolve_peer_async(peer);
+    req.slug = slug;
+    co_return co_await api().payments().displayStarGift(req);
+}
+
+awaitable<bool> TelegramClient::delete_star_gift(std::shared_ptr<api::IInputSavedStarGift> stargift) {
+    api::payments_deleteStarGift req;
+    req.stargift = std::move(stargift);
+    co_return co_await api().payments().deleteStarGift(req);
+}
+
+awaitable<bool> TelegramClient::withdraw_stars_revenue_to_wallet(
+    const std::string& peer,
+    const std::vector<uint8_t>& tmp_password,
+    std::optional<int64_t> amount,
+    bool ton) {
+    api::payments_withdrawStarsRevenueToWallet req;
+    req.ton = ton;
+    req.peer = co_await resolve_peer_async(peer);
+    req.amount = amount;
+    req.tmp_password = tmp_password;
+    co_return co_await api().payments().withdrawStarsRevenueToWallet(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftOnchainSalePayload>> TelegramClient::buy_star_gift_onchain(
+    const std::string& slug,
+    int64_t expected_amount,
+    const std::string& peer,
+    const std::string& message_html,
+    bool show_name) {
+    api::payments_buyStarGiftOnchain req;
+    req.show_name = show_name;
+    req.slug = slug;
+    req.expected_amount = expected_amount;
+    if (!peer.empty()) req.peer = co_await resolve_peer_async(peer);
+    if (!message_html.empty()) req.message = make_text_with_entities_from_html(message_html);
+    co_return co_await api().payments().buyStarGiftOnchain(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftOnchainSalePayload>> TelegramClient::update_star_gift_onchain_price(
+    const std::string& slug, int64_t amount) {
+    api::payments_updateStarGiftOnchainPrice req;
+    req.slug = slug;
+    req.amount = amount;
+    co_return co_await api().payments().updateStarGiftOnchainPrice(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftOnchainSalePayload>> TelegramClient::cancel_star_gift_onchain_sale(
+    const std::string& slug) {
+    api::payments_cancelStarGiftOnchainSale req;
+    req.slug = slug;
+    co_return co_await api().payments().cancelStarGiftOnchainSale(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftOnchainOfferTx>> TelegramClient::send_star_gift_onchain_offer(
+    const std::string& slug, int64_t amount, int32_t duration) {
+    api::payments_sendStarGiftOnchainOffer req;
+    req.slug = slug;
+    req.amount = amount;
+    req.duration = duration;
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    co_return co_await api().payments().sendStarGiftOnchainOffer(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftOnchainOfferTx>> TelegramClient::accept_star_gift_onchain_offer(
+    int32_t offer_msg_id) {
+    api::payments_acceptStarGiftOnchainOffer req;
+    req.offer_msg_id = offer_msg_id;
+    co_return co_await api().payments().acceptStarGiftOnchainOffer(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::decline_star_gift_onchain_offer(
+    int32_t offer_msg_id) {
+    api::payments_declineStarGiftOnchainOffer req;
+    req.offer_msg_id = offer_msg_id;
+    co_return co_await api().payments().declineStarGiftOnchainOffer(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftOnchainOfferTx>> TelegramClient::cancel_star_gift_onchain_offer(
+    int32_t offer_msg_id) {
+    api::payments_cancelStarGiftOnchainOffer req;
+    req.offer_msg_id = offer_msg_id;
+    co_return co_await api().payments().cancelStarGiftOnchainOffer(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_ResaleStarGifts>> TelegramClient::get_resale_star_gifts_merged(
+    const std::vector<int64_t>& gift_ids,
+    const std::string& query,
+    const std::string& offset,
+    int32_t limit,
+    bool sort_by_price,
+    bool sort_by_num,
+    bool sort_desc,
+    bool stars_only,
+    bool ton_only) {
+    api::payments_getResaleStarGiftsMerged req;
+    req.sort_by_price = sort_by_price;
+    req.sort_by_num = sort_by_num;
+    req.sort_desc = sort_desc;
+    req.stars_only = stars_only;
+    req.ton_only = ton_only;
+    req.gift_ids = gift_ids;
+    if (!query.empty()) req.query = query;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().payments().getResaleStarGiftsMerged(req);
+}
+
+// --- Layer 230-237: TON Wallet, TON Connect, Staking & Toncenter ---
+
+awaitable<std::shared_ptr<api::Itoncenter_ApiResponse>> TelegramClient::toncenter_request(
+    const std::string& endpoint,
+    bool post,
+    const std::string& query,
+    const std::string& payload) {
+    api::toncenter_performApiRequest req;
+    req.post = post;
+    req.endpoint = endpoint;
+    if (!query.empty()) req.query = query;
+    if (!payload.empty()) req.payload = payload;
+    co_return co_await api().toncenter().performApiRequest(req);
+}
+
+awaitable<std::shared_ptr<api::Itoncenter_StreamingUrl>> TelegramClient::toncenter_streaming_url() {
+    api::toncenter_getStreamingUrl req;
+    co_return co_await api().toncenter().getStreamingUrl(req);
+}
+
+awaitable<std::shared_ptr<api::IWalletState>> TelegramClient::get_wallet_state() {
+    api::wallet_getState req;
+    co_return co_await api().wallet().getState(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_UserAddresses>> TelegramClient::get_wallet_user_addresses(
+    const std::vector<std::string>& user_peers,
+    const std::vector<std::string>& addresses,
+    bool force) {
+    api::wallet_getUserAddresses req;
+    req.force = force;
+    req.id.reserve(user_peers.size());
+    for (const auto& up : user_peers) {
+        req.id.push_back(co_await resolve_input_user_async(up, "get_wallet_user_addresses"));
+    }
+    req.addresses = addresses;
+    co_return co_await api().wallet().getUserAddresses(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_Transactions>> TelegramClient::get_wallet_transactions(
+    const std::string& offset, int32_t limit, bool inbound, bool outbound) {
+    api::wallet_getTransactions req;
+    req.inbound = inbound;
+    req.outbound = outbound;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().wallet().getTransactions(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_Transactions>> TelegramClient::get_wallet_transactions_by_ids(
+    const std::vector<std::string>& ids) {
+    api::wallet_getTransactionsByIDs req;
+    req.id = ids;
+    co_return co_await api().wallet().getTransactionsByIDs(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_Transactions>> TelegramClient::get_wallet_transactions_by_msg_hash(
+    const std::vector<std::string>& msg_hashes) {
+    api::wallet_getTransactionsByMsgHash req;
+    req.msg_hash = msg_hashes;
+    co_return co_await api().wallet().getTransactionsByMsgHash(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_ExistingBalance>> TelegramClient::get_wallet_existing_balance() {
+    api::wallet_getExistingWaltBalance req;
+    co_return co_await api().wallet().getExistingWaltBalance(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_NftItems>> TelegramClient::get_wallet_nfts(
+    const std::string& offset, int32_t limit) {
+    api::wallet_getNfts req;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().wallet().getNfts(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::wallet_send_transfer(
+    const std::string& to_user_peer,
+    const std::vector<uint8_t>& data_normal,
+    const std::optional<std::vector<uint8_t>>& data_gasless) {
+    api::wallet_sendTransfer req;
+    req.user_id = co_await resolve_input_user_async(to_user_peer, "wallet_send_transfer");
+    req.data_normal = data_normal;
+    req.data_gasless = data_gasless;
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    co_return co_await api().wallet().sendTransfer(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_wallet_gasless_info() {
+    api::wallet_getGaslessInfo req;
+    co_return co_await api().wallet().getGaslessInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_StakingInfo>> TelegramClient::get_wallet_staking_info() {
+    api::wallet_getStakingInfo req;
+    co_return co_await api().wallet().getStakingInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_StakingPrepared>> TelegramClient::wallet_stake(
+    int64_t amount, bool stake_all) {
+    api::wallet_stake req;
+    req.stake_all = stake_all;
+    req.amount = amount;
+    co_return co_await api().wallet().stake(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_StakingPrepared>> TelegramClient::wallet_unstake(
+    int64_t amount, bool withdraw_all) {
+    api::wallet_unstake req;
+    req.withdraw_all = withdraw_all;
+    req.amount = amount;
+    co_return co_await api().wallet().unstake(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_Card>> TelegramClient::wallet_set_card_stickers(
+    const std::vector<std::shared_ptr<api::IInputWalletCardSticker>>& stickers,
+    const std::string& bg_nft_address) {
+    api::wallet_setCardStickers req;
+    req.stickers = stickers;
+    if (!bg_nft_address.empty()) req.bg_nft_address = bg_nft_address;
+    co_return co_await api().wallet().setCardStickers(req);
+}
+
+awaitable<std::shared_ptr<api::ITonConnectSession>> TelegramClient::ton_connect_create_session(
+    const std::string& dapp_client_id, const std::string& manifest_url) {
+    api::wallet_tonConnectCreateSession req;
+    req.dapp_client_id = dapp_client_id;
+    req.manifest_url = manifest_url;
+    co_return co_await api().wallet().tonConnectCreateSession(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_TonConnectSessions>> TelegramClient::ton_connect_get_sessions() {
+    api::wallet_tonConnectGetSessions req;
+    co_return co_await api().wallet().tonConnectGetSessions(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_TonConnectPending>> TelegramClient::ton_connect_get_pending(
+    const std::string& dapp_client_id, std::optional<int64_t> session_id) {
+    api::wallet_tonConnectGetPending req;
+    if (!dapp_client_id.empty()) req.dapp_client_id = dapp_client_id;
+    req.session_id = session_id;
+    co_return co_await api().wallet().tonConnectGetPending(req);
+}
+
+awaitable<bool> TelegramClient::ton_connect_close_session(
+    int64_t session_id, const std::optional<std::vector<uint8_t>>& body) {
+    api::wallet_tonConnectCloseSession req;
+    req.session_id = session_id;
+    req.body = body;
+    co_return co_await api().wallet().tonConnectCloseSession(req);
+}
+
+// --- Layer 230-237: Channels Feed & For You Feed ---
+
+awaitable<std::shared_ptr<api::Ifeed_FeedMessages>> TelegramClient::get_feed(
+    int32_t filter_id,
+    int32_t limit,
+    int32_t add_offset,
+    int64_t hash,
+    std::shared_ptr<api::IFeedPosition> offset_position) {
+    api::feed_getFeed req;
+    req.filter_id = filter_id;
+    req.limit = limit;
+    req.add_offset = add_offset;
+    req.hash = hash;
+    if (offset_position) req.offset_position = std::move(offset_position);
+    co_return co_await api().feed().getFeed(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::read_feed(
+    int32_t filter_id, std::shared_ptr<api::IFeedPosition> max_position) {
+    api::feed_readFeed req;
+    req.filter_id = filter_id;
+    req.max_position = std::move(max_position);
+    co_return co_await api().feed().readFeed(req);
+}
+
+awaitable<std::shared_ptr<api::Ifeed_ForYouFeed>> TelegramClient::get_for_you_feed(
+    const std::string& query, int32_t limit, bool refresh) {
+    api::feed_getForYou req;
+    req.refresh = refresh;
+    if (!query.empty()) req.query = query;
+    req.limit = limit;
+    co_return co_await api().feed().getForYou(req);
+}
+
+awaitable<std::shared_ptr<api::Ifeed_InterestCategories>> TelegramClient::get_feed_interest_categories(
+    int64_t hash) {
+    api::feed_getInterestCategories req;
+    req.hash = hash;
+    co_return co_await api().feed().getInterestCategories(req);
+}
+
+awaitable<bool> TelegramClient::set_feed_interest_categories(const std::vector<int32_t>& category_ids) {
+    api::feed_setInterestCategories req;
+    req.category_ids = category_ids;
+    co_return co_await api().feed().setInterestCategories(req);
+}
+
+awaitable<bool> TelegramClient::like_feed_post(const std::string& peer, int32_t msg_id) {
+    api::feed_likePost req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().feed().likePost(req);
+}
+
+awaitable<bool> TelegramClient::dislike_feed_post(const std::string& peer, int32_t msg_id) {
+    api::feed_dislikePost req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().feed().dislikePost(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SponsoredMessages>> TelegramClient::get_feed_sponsored_messages(
+    bool for_you) {
+    api::feed_getSponsoredMessages req;
+    req.for_you = for_you;
+    co_return co_await api().feed().getSponsoredMessages(req);
+}
+
+awaitable<std::shared_ptr<api::IFeedSettings>> TelegramClient::get_feed_settings() {
+    api::feed_getSettings req;
+    co_return co_await api().feed().getSettings(req);
+}
+
+awaitable<std::shared_ptr<api::IFeedSettings>> TelegramClient::set_feed_selected_tab(bool open_added) {
+    api::feed_setSelectedTab req;
+    req.open_added = open_added;
+    co_return co_await api().feed().setSelectedTab(req);
+}
+
+awaitable<std::shared_ptr<api::IFeedSettings>> TelegramClient::set_feed_expanded_view(bool expanded_view) {
+    api::feed_setExpandedView req;
+    req.expanded_view = expanded_view;
+    co_return co_await api().feed().setExpandedView(req);
+}
+
+awaitable<std::shared_ptr<api::IFeedSettings>> TelegramClient::set_feed_for_you_settings(
+    const std::optional<std::string>& translate_to_lang,
+    const std::optional<std::vector<std::string>>& do_not_translate_langs) {
+    api::feed_setForYouSettings req;
+    req.translate_to_lang = translate_to_lang;
+    req.do_not_translate_langs = do_not_translate_langs;
+    co_return co_await api().feed().setForYouSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_TranslatedText>> TelegramClient::feed_translate_posts(
+    const std::vector<std::shared_ptr<api::IInputFeedPost>>& posts,
+    const std::string& to_lang) {
+    api::feed_translatePosts req;
+    req.posts = posts;
+    req.to_lang = to_lang;
+    co_return co_await api().feed().translatePosts(req);
+}
+
+awaitable<std::shared_ptr<api::Ifeed_HiddenChannels>> TelegramClient::get_feed_hidden_channels(
+    const std::string& query, const std::string& offset, int32_t limit) {
+    api::feed_getHiddenChannels req;
+    if (!query.empty()) req.query = query;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().feed().getHiddenChannels(req);
+}
+
+awaitable<bool> TelegramClient::set_feed_channel_hidden(
+    const std::string& channel_peer, bool hidden) {
+    api::feed_setChannelHidden req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "set_feed_channel_hidden");
+    req.hidden = hidden;
+    co_return co_await api().feed().setChannelHidden(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IInputPeer>>> TelegramClient::resolve_peers_async(
+    const std::vector<std::string>& peers) {
+    std::vector<std::shared_ptr<api::IInputPeer>> out;
+    out.reserve(peers.size());
+    for (const auto& p : peers) {
+        out.push_back(co_await resolve_peer_async(p));
+    }
+    co_return out;
+}
+
+awaitable<std::vector<std::shared_ptr<api::IInputUser>>> TelegramClient::resolve_input_users_async(
+    const std::vector<std::string>& peers, const char* caller) {
+    std::vector<std::shared_ptr<api::IInputUser>> out;
+    out.reserve(peers.size());
+    for (const auto& p : peers) {
+        out.push_back(co_await resolve_input_user_async(p, caller));
+    }
+    co_return out;
+}
+
+awaitable<std::shared_ptr<api::IInputCheckPasswordSRP>> TelegramClient::build_srp_password_async(
+    const std::string& password) {
+    api::account_getPassword pw_req;
+    auto acc_pw = std::dynamic_pointer_cast<api::account_password>(
+        co_await api().account().getPassword(pw_req));
+    if (!acc_pw || !acc_pw->current_algo.has_value() || !acc_pw->srp_B.has_value() ||
+        !acc_pw->srp_id.has_value()) {
+        throw std::runtime_error("account.password missing SRP parameters");
+    }
+    auto kdf = std::dynamic_pointer_cast<
+        api::passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow>(*acc_pw->current_algo);
+    if (!kdf) {
+        throw std::runtime_error("Unsupported Telegram password KDF algorithm");
+    }
+    auth::SrpInput srp_in;
+    srp_in.algo.salt1 = kdf->salt1;
+    srp_in.algo.salt2 = kdf->salt2;
+    srp_in.algo.g = kdf->g;
+    srp_in.algo.p = kdf->p;
+    srp_in.srp_B = *acc_pw->srp_B;
+    srp_in.srp_id = *acc_pw->srp_id;
+    auto srp_res = auth::SrpCalculator::calculate(srp_in, password);
+
+    auto input_srp = std::make_shared<api::inputCheckPasswordSRP>();
+    input_srp->srp_id = srp_res.srp_id;
+    input_srp->A = std::move(srp_res.A);
+    input_srp->M1 = std::move(srp_res.M1);
+    co_return input_srp;
+}
+
+awaitable<std::shared_ptr<api::ILangPackDifference>> TelegramClient::get_lang_pack(
+    const std::string& lang_pack, const std::string& lang_code) {
+    api::langpack_getLangPack req;
+    req.lang_pack = lang_pack;
+    req.lang_code = lang_code;
+    co_return co_await api().langpack().getLangPack(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::ILangPackString>>> TelegramClient::get_lang_pack_strings(
+    const std::string& lang_pack,
+    const std::string& lang_code,
+    const std::vector<std::string>& keys) {
+    api::langpack_getStrings req;
+    req.lang_pack = lang_pack;
+    req.lang_code = lang_code;
+    req.keys = keys;
+    co_return co_await api().langpack().getStrings(req);
+}
+
+awaitable<std::shared_ptr<api::ILangPackDifference>> TelegramClient::get_lang_pack_difference(
+    const std::string& lang_pack, const std::string& lang_code, int32_t from_version) {
+    api::langpack_getDifference req;
+    req.lang_pack = lang_pack;
+    req.lang_code = lang_code;
+    req.from_version = from_version;
+    co_return co_await api().langpack().getDifference(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::ILangPackLanguage>>>
+TelegramClient::get_lang_pack_languages(const std::string& lang_pack) {
+    api::langpack_getLanguages req;
+    req.lang_pack = lang_pack;
+    co_return co_await api().langpack().getLanguages(req);
+}
+
+awaitable<std::shared_ptr<api::ILangPackLanguage>> TelegramClient::get_lang_pack_language(
+    const std::string& lang_pack, const std::string& lang_code) {
+    api::langpack_getLanguage req;
+    req.lang_pack = lang_pack;
+    req.lang_code = lang_code;
+    co_return co_await api().langpack().getLanguage(req);
+}
+
+awaitable<std::shared_ptr<api::Ichatlists_ExportedChatlistInvite>>
+TelegramClient::export_chatlist_invite(
+    int32_t filter_id, const std::string& title, const std::vector<std::string>& peers) {
+    api::chatlists_exportChatlistInvite req;
+    req.chatlist = make_input_chatlist(filter_id);
+    req.title = title;
+    req.peers = co_await resolve_peers_async(peers);
+    co_return co_await api().chatlists().exportChatlistInvite(req);
+}
+
+awaitable<bool> TelegramClient::delete_exported_chatlist_invite(
+    int32_t filter_id, const std::string& slug) {
+    api::chatlists_deleteExportedInvite req;
+    req.chatlist = make_input_chatlist(filter_id);
+    req.slug = slug;
+    co_return co_await api().chatlists().deleteExportedInvite(req);
+}
+
+awaitable<std::shared_ptr<api::IExportedChatlistInvite>>
+TelegramClient::edit_exported_chatlist_invite(
+    int32_t filter_id,
+    const std::string& slug,
+    const std::optional<std::string>& title,
+    const std::optional<std::vector<std::string>>& peers) {
+    api::chatlists_editExportedInvite req;
+    req.chatlist = make_input_chatlist(filter_id);
+    req.slug = slug;
+    req.title = title;
+    if (peers.has_value()) {
+        req.peers = co_await resolve_peers_async(*peers);
+    }
+    co_return co_await api().chatlists().editExportedInvite(req);
+}
+
+awaitable<std::shared_ptr<api::Ichatlists_ExportedInvites>>
+TelegramClient::get_exported_chatlist_invites(int32_t filter_id) {
+    api::chatlists_getExportedInvites req;
+    req.chatlist = make_input_chatlist(filter_id);
+    co_return co_await api().chatlists().getExportedInvites(req);
+}
+
+awaitable<std::shared_ptr<api::Ichatlists_ChatlistInvite>> TelegramClient::check_chatlist_invite(
+    const std::string& slug) {
+    api::chatlists_checkChatlistInvite req;
+    req.slug = slug;
+    co_return co_await api().chatlists().checkChatlistInvite(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::join_chatlist_invite(
+    const std::string& slug, const std::vector<std::string>& peers) {
+    api::chatlists_joinChatlistInvite req;
+    req.slug = slug;
+    req.peers = co_await resolve_peers_async(peers);
+    co_return co_await api().chatlists().joinChatlistInvite(req);
+}
+
+awaitable<std::shared_ptr<api::Ichatlists_ChatlistUpdates>> TelegramClient::get_chatlist_updates(
+    int32_t filter_id) {
+    api::chatlists_getChatlistUpdates req;
+    req.chatlist = make_input_chatlist(filter_id);
+    co_return co_await api().chatlists().getChatlistUpdates(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::join_chatlist_updates(
+    int32_t filter_id, const std::vector<std::string>& peers) {
+    api::chatlists_joinChatlistUpdates req;
+    req.chatlist = make_input_chatlist(filter_id);
+    req.peers = co_await resolve_peers_async(peers);
+    co_return co_await api().chatlists().joinChatlistUpdates(req);
+}
+
+awaitable<bool> TelegramClient::hide_chatlist_updates(int32_t filter_id) {
+    api::chatlists_hideChatlistUpdates req;
+    req.chatlist = make_input_chatlist(filter_id);
+    co_return co_await api().chatlists().hideChatlistUpdates(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IPeer>>> TelegramClient::get_leave_chatlist_suggestions(
+    int32_t filter_id) {
+    api::chatlists_getLeaveChatlistSuggestions req;
+    req.chatlist = make_input_chatlist(filter_id);
+    co_return co_await api().chatlists().getLeaveChatlistSuggestions(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::leave_chatlist(
+    int32_t filter_id, const std::vector<std::string>& peers) {
+    api::chatlists_leaveChatlist req;
+    req.chatlist = make_input_chatlist(filter_id);
+    req.peers = co_await resolve_peers_async(peers);
+    co_return co_await api().chatlists().leaveChatlist(req);
+}
+
+awaitable<std::shared_ptr<api::Ifragment_CollectibleInfo>>
+TelegramClient::get_fragment_collectible_info(const std::string& username_or_phone) {
+    api::fragment_getCollectibleInfo req;
+    req.collectible = make_input_collectible(username_or_phone);
+    co_return co_await api().fragment().getCollectibleInfo(req);
+}
+
+awaitable<std::shared_ptr<api::IAiComposeTone>> TelegramClient::create_ai_compose_tone(
+    const std::string& title,
+    const std::string& prompt,
+    int64_t emoji_id,
+    bool display_author) {
+    api::aicompose_createTone req;
+    req.display_author = display_author;
+    req.emoji_id = emoji_id;
+    req.title = title;
+    req.prompt = prompt;
+    co_return co_await api().aicompose().createTone(req);
+}
+
+awaitable<std::shared_ptr<api::IAiComposeTone>> TelegramClient::update_ai_compose_tone(
+    const std::shared_ptr<api::IInputAiComposeTone>& tone,
+    const std::optional<bool>& display_author,
+    const std::optional<int64_t>& emoji_id,
+    const std::optional<std::string>& title,
+    const std::optional<std::string>& prompt) {
+    api::aicompose_updateTone req;
+    req.tone = tone;
+    req.display_author = display_author;
+    req.emoji_id = emoji_id;
+    req.title = title;
+    req.prompt = prompt;
+    co_return co_await api().aicompose().updateTone(req);
+}
+
+awaitable<bool> TelegramClient::save_ai_compose_tone(
+    const std::shared_ptr<api::IInputAiComposeTone>& tone, bool unsave) {
+    api::aicompose_saveTone req;
+    req.tone = tone;
+    req.unsave = unsave;
+    co_return co_await api().aicompose().saveTone(req);
+}
+
+awaitable<bool> TelegramClient::delete_ai_compose_tone(
+    const std::shared_ptr<api::IInputAiComposeTone>& tone) {
+    api::aicompose_deleteTone req;
+    req.tone = tone;
+    co_return co_await api().aicompose().deleteTone(req);
+}
+
+awaitable<std::shared_ptr<api::Iaicompose_Tones>> TelegramClient::get_ai_compose_tone(
+    const std::shared_ptr<api::IInputAiComposeTone>& tone) {
+    api::aicompose_getTone req;
+    req.tone = tone;
+    co_return co_await api().aicompose().getTone(req);
+}
+
+awaitable<std::shared_ptr<api::Iaicompose_Tones>> TelegramClient::get_ai_compose_tones(int64_t hash) {
+    api::aicompose_getTones req;
+    req.hash = hash;
+    co_return co_await api().aicompose().getTones(req);
+}
+
+awaitable<std::shared_ptr<api::IAiComposeToneExample>> TelegramClient::get_ai_compose_tone_example(
+    const std::shared_ptr<api::IInputAiComposeTone>& tone, int32_t num) {
+    api::aicompose_getToneExample req;
+    req.tone = tone;
+    req.num = num;
+    co_return co_await api().aicompose().getToneExample(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::create_community(
+    const std::string& title,
+    const std::string& peer,
+    const std::optional<std::string>& about,
+    bool hidden) {
+    api::communities_create req;
+    req.hidden = hidden;
+    req.title = title;
+    req.about = about;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().communities().create(req);
+}
+
+awaitable<bool> TelegramClient::toggle_community_peer_link(
+    const std::string& community_peer,
+    const std::string& peer,
+    bool visible,
+    bool hidden,
+    bool deleted) {
+    api::communities_togglePeerLink req;
+    req.visible = visible;
+    req.hidden = hidden;
+    req.deleted = deleted;
+    req.community = co_await resolve_input_channel_async(community_peer, "toggle_community_peer_link");
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().communities().togglePeerLink(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Chats>> TelegramClient::get_joined_communities() {
+    api::communities_getJoinedCommunities req;
+    co_return co_await api().communities().getJoinedCommunities(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_community_collapsed_in_dialogs(
+    const std::string& community_peer, bool collapsed) {
+    api::communities_toggleCommunityCollapsedInDialogs req;
+    req.collapsed = collapsed;
+    req.community = co_await resolve_input_channel_async(
+        community_peer, "toggle_community_collapsed_in_dialogs");
+    co_return co_await api().communities().toggleCommunityCollapsedInDialogs(req);
+}
+
+awaitable<std::shared_ptr<api::Icommunities_PeerLinkRequests>>
+TelegramClient::get_community_peer_link_requests(
+    const std::string& community_peer, const std::string& offset, int32_t limit) {
+    api::communities_getPeerLinkRequests req;
+    req.community = co_await resolve_input_channel_async(
+        community_peer, "get_community_peer_link_requests");
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().communities().getPeerLinkRequests(req);
+}
+
+awaitable<bool> TelegramClient::toggle_community_peer_link_request_approval(
+    const std::string& community_peer, const std::string& peer, bool reject) {
+    api::communities_togglePeerLinkRequestApproval req;
+    req.reject = reject;
+    req.community = co_await resolve_input_channel_async(
+        community_peer, "toggle_community_peer_link_request_approval");
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().communities().togglePeerLinkRequestApproval(req);
+}
+
+awaitable<bool> TelegramClient::toggle_all_community_peer_link_request_approval(
+    const std::string& community_peer, bool reject) {
+    api::communities_toggleAllPeerLinkRequestApproval req;
+    req.reject = reject;
+    req.community = co_await resolve_input_channel_async(
+        community_peer, "toggle_all_community_peer_link_request_approval");
+    co_return co_await api().communities().toggleAllPeerLinkRequestApproval(req);
+}
+
+awaitable<bool> TelegramClient::toggle_community_participant_banned(
+    const std::string& community_peer, const std::string& participant_peer, bool unban) {
+    api::communities_toggleParticipantBanned req;
+    req.unban = unban;
+    req.community = co_await resolve_input_channel_async(
+        community_peer, "toggle_community_participant_banned");
+    req.participant = co_await resolve_peer_async(participant_peer);
+    co_return co_await api().communities().toggleParticipantBanned(req);
+}
+
+awaitable<std::shared_ptr<api::Icommunities_ParticipantJoinedChats>>
+TelegramClient::get_community_participant_joined_chats(
+    const std::string& community_peer, const std::string& participant_peer) {
+    api::communities_getParticipantJoinedChats req;
+    req.community = co_await resolve_input_channel_async(
+        community_peer, "get_community_participant_joined_chats");
+    req.participant = co_await resolve_peer_async(participant_peer);
+    co_return co_await api().communities().getParticipantJoinedChats(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_ephemeral_message(
+    const std::string& receiver_peer,
+    const std::string& message,
+    const MessageSendOptions& opts,
+    const std::optional<std::string>& chat_peer,
+    std::shared_ptr<api::IInputMedia> media,
+    std::shared_ptr<api::IInputRichMessage> rich_message,
+    bool welcome,
+    bool anchor,
+    std::optional<int64_t> query_id,
+    std::shared_ptr<api::IInputReplyTo> reply_to) {
+    api::ephemeral_sendMessage req;
+    req.invert_media = opts.invert_media;
+    req.welcome = welcome;
+    req.anchor = anchor;
+    req.noforwards = opts.noforwards;
+    if (chat_peer.has_value() && !chat_peer->empty()) {
+        req.peer = co_await resolve_peer_async(*chat_peer);
+    }
+    req.receiver_id = co_await resolve_input_user_async(receiver_peer, "send_ephemeral_message");
+    req.query_id = query_id;
+    populate_text_and_entities(message, opts, req.message, req.entities);
+    if (media) req.media = std::move(media);
+    if (auto markup = build_inline_markup(opts.keyboard)) {
+        req.reply_markup = std::move(markup);
+    }
+    if (rich_message) req.rich_message = std::move(rich_message);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    if (reply_to) req.reply_to = std::move(reply_to);
+    co_return co_await api().ephemeral().sendMessage(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_ephemeral_message(
+    const std::string& receiver_peer,
+    int32_t msg_id,
+    const std::optional<std::string>& message,
+    const MessageSendOptions& opts,
+    const std::optional<std::string>& chat_peer,
+    std::shared_ptr<api::IInputMedia> media,
+    std::shared_ptr<api::IInputRichMessage> rich_message,
+    bool welcome) {
+    api::ephemeral_editMessage req;
+    req.invert_media = opts.invert_media;
+    req.welcome = welcome;
+    if (chat_peer.has_value() && !chat_peer->empty()) {
+        req.peer = co_await resolve_peer_async(*chat_peer);
+    }
+    req.receiver_id = co_await resolve_input_user_async(receiver_peer, "edit_ephemeral_message");
+    req.id = msg_id;
+    if (message.has_value()) {
+        populate_text_and_entities(*message, opts, req.message, req.entities);
+    }
+    if (media) req.media = std::move(media);
+    if (auto markup = build_inline_markup(opts.keyboard)) {
+        req.reply_markup = std::move(markup);
+    }
+    if (rich_message) req.rich_message = std::move(rich_message);
+    co_return co_await api().ephemeral().editMessage(req);
+}
+
+awaitable<bool> TelegramClient::delete_ephemeral_message(
+    const std::string& receiver_peer, int32_t msg_id, const std::optional<std::string>& chat_peer) {
+    api::ephemeral_deleteMessage req;
+    if (chat_peer.has_value() && !chat_peer->empty()) {
+        req.peer = co_await resolve_peer_async(*chat_peer);
+    }
+    req.receiver_id = co_await resolve_input_user_async(receiver_peer, "delete_ephemeral_message");
+    req.id = msg_id;
+    co_return co_await api().ephemeral().deleteMessage(req);
+}
+
+awaitable<std::shared_ptr<api::IReportResult>> TelegramClient::report_ephemeral_message(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::vector<uint8_t>& option,
+    const std::string& message) {
+    api::ephemeral_reportMessage req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.option = option;
+    req.message = message;
+    co_return co_await api().ephemeral().reportMessage(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_BotCallbackAnswer>>
+TelegramClient::get_ephemeral_callback_answer(
+    const std::string& peer, int32_t msg_id, const std::optional<std::vector<uint8_t>>& data) {
+    api::ephemeral_getCallbackAnswer req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.data = data;
+    co_return co_await api().ephemeral().getCallbackAnswer(req);
+}
+
+awaitable<bool> TelegramClient::delete_ephemeral_welcome_message(
+    const std::string& peer, int32_t msg_id) {
+    api::ephemeral_deleteWelcomeMessage req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    co_return co_await api().ephemeral().deleteWelcomeMessage(req);
+}
+
+awaitable<bool> TelegramClient::delete_all_ephemeral_welcome_messages(const std::string& peer) {
+    api::ephemeral_deleteAllWelcomeMessages req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().ephemeral().deleteAllWelcomeMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Iephemeral_WelcomeMessages>>
+TelegramClient::get_ephemeral_welcome_messages(const std::string& peer, int64_t hash) {
+    api::ephemeral_getWelcomeMessages req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.hash = hash;
+    co_return co_await api().ephemeral().getWelcomeMessages(req);
+}
+
+awaitable<bool> TelegramClient::set_user_secure_value_errors(
+    const std::string& user_peer,
+    const std::vector<std::shared_ptr<api::ISecureValueError>>& errors) {
+    api::users_setSecureValueErrors req;
+    req.id = co_await resolve_input_user_async(user_peer, "set_user_secure_value_errors");
+    req.errors = errors;
+    co_return co_await api().users().setSecureValueErrors(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IRequirementToContact>>>
+TelegramClient::get_requirements_to_contact(const std::vector<std::string>& user_peers) {
+    api::users_getRequirementsToContact req;
+    req.id = co_await resolve_input_users_async(user_peers, "get_requirements_to_contact");
+    co_return co_await api().users().getRequirementsToContact(req);
+}
+
+awaitable<std::shared_ptr<api::Iusers_SavedMusic>> TelegramClient::get_user_saved_music(
+    const std::string& user_peer, int32_t offset, int32_t limit, int64_t hash) {
+    api::users_getSavedMusic req;
+    req.id = co_await resolve_input_user_async(user_peer, "get_user_saved_music");
+    req.offset = offset;
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().users().getSavedMusic(req);
+}
+
+awaitable<std::shared_ptr<api::Iusers_SavedMusic>> TelegramClient::get_user_saved_music_by_id(
+    const std::string& user_peer,
+    const std::vector<std::shared_ptr<api::IDocument>>& documents) {
+    api::users_getSavedMusicByID req;
+    req.id = co_await resolve_input_user_async(user_peer, "get_user_saved_music_by_id");
+    req.documents.reserve(documents.size());
+    for (const auto& doc : documents) {
+        req.documents.push_back(make_input_document(doc, "get_user_saved_music_by_id"));
+    }
+    co_return co_await api().users().getSavedMusicByID(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::suggest_user_birthday(
+    const std::string& user_peer, int32_t day, int32_t month, std::optional<int32_t> year) {
+    api::users_suggestBirthday req;
+    req.id = co_await resolve_input_user_async(user_peer, "suggest_user_birthday");
+    auto bday = std::make_shared<api::birthday>();
+    bday->day = day;
+    bday->month = month;
+    bday->year = year;
+    req.birthday = std::move(bday);
+    co_return co_await api().users().suggestBirthday(req);
+}
+
+awaitable<std::shared_ptr<api::Iphotos_Photo>> TelegramClient::update_profile_photo(
+    const std::shared_ptr<api::IPhoto>& photo,
+    bool fallback,
+    const std::optional<std::string>& bot_peer) {
+    api::photos_updateProfilePhoto req;
+    req.fallback = fallback;
+    if (bot_peer.has_value() && !bot_peer->empty()) {
+        req.bot = co_await resolve_input_user_async(*bot_peer, "update_profile_photo");
+    }
+    req.id = make_input_photo(photo, "update_profile_photo");
+    co_return co_await api().photos().updateProfilePhoto(req);
+}
+
+awaitable<std::shared_ptr<api::Iphotos_Photo>> TelegramClient::upload_contact_profile_photo(
+    const std::string& user_peer, const std::string& file_path, bool suggest, bool save) {
+    api::photos_uploadContactProfilePhoto req;
+    req.suggest = suggest;
+    req.save = save;
+    req.user_id = co_await resolve_input_user_async(user_peer, "upload_contact_profile_photo");
+    req.file = co_await upload_file(file_path);
+    co_return co_await api().photos().uploadContactProfilePhoto(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::create_sticker_set(
+    const std::string& user_peer,
+    const std::string& title,
+    const std::string& short_name,
+    const std::vector<std::shared_ptr<api::IInputStickerSetItem>>& stickers,
+    bool masks,
+    bool emojis,
+    bool text_color,
+    const std::shared_ptr<api::IDocument>& thumb,
+    const std::optional<std::string>& software) {
+    api::stickers_createStickerSet req;
+    req.masks = masks;
+    req.emojis = emojis;
+    req.text_color = text_color;
+    req.user_id = co_await resolve_input_user_async(user_peer, "create_sticker_set");
+    req.title = title;
+    req.short_name = short_name;
+    if (thumb) {
+        req.thumb = make_input_document(thumb, "create_sticker_set");
+    }
+    req.stickers = stickers;
+    req.software = software;
+    co_return co_await api().stickers().createStickerSet(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::add_sticker_to_set(
+    const std::string& short_name, const std::shared_ptr<api::IInputStickerSetItem>& sticker) {
+    api::stickers_addStickerToSet req;
+    req.stickerset = make_input_sticker_set(short_name);
+    req.sticker = sticker;
+    co_return co_await api().stickers().addStickerToSet(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::remove_sticker_from_set(
+    const std::shared_ptr<api::IDocument>& sticker) {
+    api::stickers_removeStickerFromSet req;
+    req.sticker = make_input_document(sticker, "remove_sticker_from_set");
+    co_return co_await api().stickers().removeStickerFromSet(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::change_sticker_position(
+    const std::shared_ptr<api::IDocument>& sticker, int32_t position) {
+    api::stickers_changeStickerPosition req;
+    req.sticker = make_input_document(sticker, "change_sticker_position");
+    req.position = position;
+    co_return co_await api().stickers().changeStickerPosition(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::set_sticker_set_thumb(
+    const std::string& short_name,
+    const std::shared_ptr<api::IDocument>& thumb,
+    std::optional<int64_t> thumb_document_id) {
+    api::stickers_setStickerSetThumb req;
+    req.stickerset = make_input_sticker_set(short_name);
+    if (thumb) {
+        req.thumb = make_input_document(thumb, "set_sticker_set_thumb");
+    }
+    req.thumb_document_id = thumb_document_id;
+    co_return co_await api().stickers().setStickerSetThumb(req);
+}
+
+awaitable<bool> TelegramClient::check_sticker_short_name(const std::string& short_name) {
+    api::stickers_checkShortName req;
+    req.short_name = short_name;
+    co_return co_await api().stickers().checkShortName(req);
+}
+
+awaitable<std::shared_ptr<api::Istickers_SuggestedShortName>>
+TelegramClient::suggest_sticker_short_name(const std::string& title) {
+    api::stickers_suggestShortName req;
+    req.title = title;
+    co_return co_await api().stickers().suggestShortName(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::change_sticker(
+    const std::shared_ptr<api::IDocument>& sticker,
+    const std::optional<std::string>& emoji,
+    std::shared_ptr<api::IMaskCoords> mask_coords,
+    const std::optional<std::string>& keywords) {
+    api::stickers_changeSticker req;
+    req.sticker = make_input_document(sticker, "change_sticker");
+    req.emoji = emoji;
+    if (mask_coords) req.mask_coords = std::move(mask_coords);
+    req.keywords = keywords;
+    co_return co_await api().stickers().changeSticker(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::rename_sticker_set(
+    const std::string& short_name, const std::string& title) {
+    api::stickers_renameStickerSet req;
+    req.stickerset = make_input_sticker_set(short_name);
+    req.title = title;
+    co_return co_await api().stickers().renameStickerSet(req);
+}
+
+awaitable<bool> TelegramClient::delete_sticker_set(const std::string& short_name) {
+    api::stickers_deleteStickerSet req;
+    req.stickerset = make_input_sticker_set(short_name);
+    co_return co_await api().stickers().deleteStickerSet(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSet>> TelegramClient::replace_sticker(
+    const std::shared_ptr<api::IDocument>& sticker,
+    const std::shared_ptr<api::IInputStickerSetItem>& new_sticker) {
+    api::stickers_replaceSticker req;
+    req.sticker = make_input_document(sticker, "replace_sticker");
+    req.new_sticker = new_sticker;
+    co_return co_await api().stickers().replaceSticker(req);
+}
+
+awaitable<std::shared_ptr<api::Istats_BroadcastStats>> TelegramClient::get_broadcast_stats(
+    const std::string& channel_peer, bool dark) {
+    api::stats_getBroadcastStats req;
+    req.dark = dark;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "get_broadcast_stats");
+    co_return co_await api().stats().getBroadcastStats(req);
+}
+
+awaitable<std::shared_ptr<api::IStatsGraph>> TelegramClient::load_async_stats_graph(
+    const std::string& token, std::optional<int64_t> x) {
+    api::stats_loadAsyncGraph req;
+    req.token = token;
+    req.x = x;
+    co_return co_await api().stats().loadAsyncGraph(req);
+}
+
+awaitable<std::shared_ptr<api::Istats_MegagroupStats>> TelegramClient::get_megagroup_stats(
+    const std::string& channel_peer, bool dark) {
+    api::stats_getMegagroupStats req;
+    req.dark = dark;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "get_megagroup_stats");
+    co_return co_await api().stats().getMegagroupStats(req);
+}
+
+awaitable<std::shared_ptr<api::Istats_MessageStats>> TelegramClient::get_message_stats(
+    const std::string& channel_peer, int32_t msg_id, bool dark) {
+    api::stats_getMessageStats req;
+    req.dark = dark;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "get_message_stats");
+    req.msg_id = msg_id;
+    co_return co_await api().stats().getMessageStats(req);
+}
+
+awaitable<std::shared_ptr<api::Istats_PublicForwards>> TelegramClient::get_message_public_forwards(
+    const std::string& channel_peer, int32_t msg_id, const std::string& offset, int32_t limit) {
+    api::stats_getMessagePublicForwards req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "get_message_public_forwards");
+    req.msg_id = msg_id;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().stats().getMessagePublicForwards(req);
+}
+
+awaitable<std::shared_ptr<api::Istats_StoryStats>> TelegramClient::get_story_stats(
+    const std::string& peer, int32_t story_id, bool dark) {
+    api::stats_getStoryStats req;
+    req.dark = dark;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_id;
+    co_return co_await api().stats().getStoryStats(req);
+}
+
+awaitable<std::shared_ptr<api::Istats_PublicForwards>> TelegramClient::get_story_public_forwards(
+    const std::string& peer, int32_t story_id, const std::string& offset, int32_t limit) {
+    api::stats_getStoryPublicForwards req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_id;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().stats().getStoryPublicForwards(req);
+}
+
+awaitable<std::shared_ptr<api::Istats_PollStats>> TelegramClient::get_poll_stats(
+    const std::string& peer, int32_t msg_id, bool dark) {
+    api::stats_getPollStats req;
+    req.dark = dark;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().stats().getPollStats(req);
+}
+
+awaitable<std::shared_ptr<api::Ipremium_BoostsList>> TelegramClient::get_boosts_list(
+    const std::string& peer, bool gifts, const std::string& offset, int32_t limit) {
+    api::premium_getBoostsList req;
+    req.gifts = gifts;
+    req.peer = co_await resolve_peer_async(peer);
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().premium().getBoostsList(req);
+}
+
+awaitable<std::shared_ptr<api::Ipremium_BoostsList>> TelegramClient::get_user_boosts(
+    const std::string& peer, const std::string& user_peer) {
+    api::premium_getUserBoosts req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.user_id = co_await resolve_input_user_async(user_peer, "get_user_boosts");
+    co_return co_await api().premium().getUserBoosts(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_SecretPhraseParts>>
+TelegramClient::export_wallet_secret_phrase(const std::string& password) {
+    api::wallet_exportSecretPhrase req;
+    if (!password.empty()) {
+        req.password = co_await build_srp_password_async(password);
+    }
+    co_return co_await api().wallet().exportSecretPhrase(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_EncryptedSecretPhrasePart>>
+TelegramClient::fetch_wallet_encrypted_secret_phrase_part(
+    const std::string& token, const std::vector<uint8_t>& public_key) {
+    api::wallet_fetchEncryptedSecretPhrasePart req;
+    req.token = token;
+    req.public_key = public_key;
+    co_return co_await api().wallet().fetchEncryptedSecretPhrasePart(req);
+}
+
+awaitable<std::shared_ptr<api::IWalletState>> TelegramClient::replace_wallet(
+    const std::shared_ptr<api::IInputWalletReplacement>& wallet, const std::string& password) {
+    api::wallet_replaceWallet req;
+    req.wallet = wallet;
+    if (!password.empty()) {
+        req.password = co_await build_srp_password_async(password);
+    }
+    co_return co_await api().wallet().replaceWallet(req);
+}
+
+awaitable<std::shared_ptr<api::IWalletState>> TelegramClient::disable_wallet_backup(
+    const std::string& password,
+    const std::optional<std::vector<uint8_t>>& new_public_key,
+    std::shared_ptr<api::IWalletOwnershipProof> proof) {
+    api::wallet_disableBackup req;
+    if (!password.empty()) {
+        req.password = co_await build_srp_password_async(password);
+    }
+    req.new_public_key = new_public_key;
+    if (proof) req.proof = std::move(proof);
+    co_return co_await api().wallet().disableBackup(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::Iwallet_HolderDc>>>
+TelegramClient::get_wallet_backup_holder_dcs() {
+    api::wallet_getBackupHolderDcs req;
+    co_return co_await api().wallet().getBackupHolderDcs(req);
+}
+
+awaitable<std::shared_ptr<api::IWalletState>> TelegramClient::enable_wallet_backup(
+    const std::vector<std::vector<uint8_t>>& parts,
+    const std::optional<std::vector<uint8_t>>& new_public_key,
+    std::shared_ptr<api::IWalletOwnershipProof> proof) {
+    api::wallet_enableBackup req;
+    req.parts = parts;
+    req.new_public_key = new_public_key;
+    if (proof) req.proof = std::move(proof);
+    co_return co_await api().wallet().enableBackup(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_ProofChallenge>>
+TelegramClient::get_wallet_proof_challenge() {
+    api::wallet_getProofChallenge req;
+    co_return co_await api().wallet().getProofChallenge(req);
+}
+
+awaitable<std::shared_ptr<api::Iwallet_TonConnectChallenge>>
+TelegramClient::ton_connect_register_key(int64_t session_id, const std::string& client_id) {
+    api::wallet_tonConnectRegisterKey req;
+    req.session_id = session_id;
+    req.client_id = client_id;
+    co_return co_await api().wallet().tonConnectRegisterKey(req);
+}
+
+awaitable<bool> TelegramClient::ton_connect_submit_connect_result(
+    int64_t session_id,
+    const std::vector<uint8_t>& challenge_answer,
+    const std::vector<uint8_t>& body,
+    bool error,
+    const std::optional<std::string>& trace_id) {
+    api::wallet_tonConnectSubmitConnectResult req;
+    req.error = error;
+    req.session_id = session_id;
+    req.challenge_answer = challenge_answer;
+    req.body = body;
+    req.trace_id = trace_id;
+    co_return co_await api().wallet().tonConnectSubmitConnectResult(req);
+}
+
+awaitable<bool> TelegramClient::ton_connect_claim_request(
+    int64_t session_id,
+    int32_t msg_id,
+    const std::string& app_request_id,
+    bool declined,
+    const std::optional<std::vector<uint8_t>>& challenge_answer) {
+    api::wallet_tonConnectClaimRequest req;
+    req.declined = declined;
+    req.session_id = session_id;
+    req.msg_id = msg_id;
+    req.app_request_id = app_request_id;
+    req.challenge_answer = challenge_answer;
+    co_return co_await api().wallet().tonConnectClaimRequest(req);
+}
+
+awaitable<bool> TelegramClient::ton_connect_submit_response(
+    int64_t session_id,
+    int32_t msg_id,
+    const std::vector<uint8_t>& body,
+    const std::optional<std::string>& trace_id) {
+    api::wallet_tonConnectSubmitResponse req;
+    req.session_id = session_id;
+    req.msg_id = msg_id;
+    req.body = body;
+    req.trace_id = trace_id;
+    co_return co_await api().wallet().tonConnectSubmitResponse(req);
+}
+
+awaitable<std::shared_ptr<api::ITonConnectNextEventId>> TelegramClient::ton_connect_next_event_id(
+    int64_t session_id) {
+    api::wallet_tonConnectNextEventId req;
+    req.session_id = session_id;
+    co_return co_await api().wallet().tonConnectNextEventId(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IInputChannel>>>
+TelegramClient::resolve_input_channels_async(
+    const std::vector<std::string>& peers, const char* caller) {
+    std::vector<std::shared_ptr<api::IInputChannel>> out;
+    out.reserve(peers.size());
+    for (const auto& p : peers) {
+        out.push_back(co_await resolve_input_channel_async(p, caller));
+    }
+    co_return out;
+}
+
+awaitable<bool> TelegramClient::report_channel_spam(
+    const std::string& channel_peer,
+    const std::string& participant_peer,
+    const std::vector<int32_t>& msg_ids) {
+    api::channels_reportSpam req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "report_channel_spam");
+    req.participant = co_await resolve_peer_async(participant_peer);
+    req.id = msg_ids;
+    co_return co_await api().channels().reportSpam(req);
+}
+
+awaitable<std::shared_ptr<api::Ichannels_ChannelParticipant>>
+TelegramClient::get_channel_participant(
+    const std::string& channel_peer, const std::string& participant_peer) {
+    api::channels_getParticipant req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "get_channel_participant");
+    req.participant = co_await resolve_peer_async(participant_peer);
+    co_return co_await api().channels().getParticipant(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Chats>> TelegramClient::get_channels(
+    const std::vector<std::string>& channel_peers) {
+    api::channels_getChannels req;
+    req.id = co_await resolve_input_channels_async(channel_peers, "get_channels");
+    co_return co_await api().channels().getChannels(req);
+}
+
+awaitable<bool> TelegramClient::check_channel_username(
+    const std::string& channel_peer, const std::string& username) {
+    api::channels_checkUsername req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "check_channel_username");
+    req.username = username;
+    co_return co_await api().channels().checkUsername(req);
+}
+
+awaitable<std::shared_ptr<api::IExportedMessageLink>> TelegramClient::export_channel_message_link(
+    const std::string& channel_peer, int32_t msg_id, bool grouped, bool thread) {
+    api::channels_exportMessageLink req;
+    req.grouped = grouped;
+    req.thread = thread;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "export_channel_message_link");
+    req.id = msg_id;
+    co_return co_await api().channels().exportMessageLink(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Chats>> TelegramClient::get_admined_public_channels(
+    bool by_location, bool check_limit, bool for_personal, bool for_community_peer) {
+    api::channels_getAdminedPublicChannels req;
+    req.by_location = by_location;
+    req.check_limit = check_limit;
+    req.for_personal = for_personal;
+    req.for_community_peer = for_community_peer;
+    co_return co_await api().channels().getAdminedPublicChannels(req);
+}
+
+awaitable<bool> TelegramClient::read_channel_message_contents(
+    const std::string& channel_peer, const std::vector<int32_t>& msg_ids) {
+    api::channels_readMessageContents req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "read_channel_message_contents");
+    req.id = msg_ids;
+    co_return co_await api().channels().readMessageContents(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_channel_history(
+    const std::string& channel_peer, int32_t max_id, bool for_everyone) {
+    api::channels_deleteHistory req;
+    req.for_everyone = for_everyone;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "delete_channel_history");
+    req.max_id = max_id;
+    co_return co_await api().channels().deleteHistory(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Chats>> TelegramClient::get_groups_for_discussion() {
+    api::channels_getGroupsForDiscussion req;
+    co_return co_await api().channels().getGroupsForDiscussion(req);
+}
+
+awaitable<bool> TelegramClient::edit_channel_location(
+    const std::string& channel_peer,
+    double lat,
+    double lng,
+    const std::string& address,
+    std::optional<int32_t> accuracy_radius) {
+    api::channels_editLocation req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "edit_channel_location");
+    auto geo = std::make_shared<api::inputGeoPoint>();
+    geo->lat = lat;
+    geo->long_ = lng;
+    geo->accuracy_radius = accuracy_radius;
+    req.geo_point = std::move(geo);
+    req.address = address;
+    co_return co_await api().channels().editLocation(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::convert_to_gigagroup(
+    const std::string& channel_peer) {
+    api::channels_convertToGigagroup req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "convert_to_gigagroup");
+    co_return co_await api().channels().convertToGigagroup(req);
+}
+
+awaitable<bool> TelegramClient::reorder_channel_usernames(
+    const std::string& channel_peer, const std::vector<std::string>& order) {
+    api::channels_reorderUsernames req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "reorder_channel_usernames");
+    req.order = order;
+    co_return co_await api().channels().reorderUsernames(req);
+}
+
+awaitable<bool> TelegramClient::toggle_channel_username(
+    const std::string& channel_peer, const std::string& username, bool active) {
+    api::channels_toggleUsername req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "toggle_channel_username");
+    req.username = username;
+    req.active = active;
+    co_return co_await api().channels().toggleUsername(req);
+}
+
+awaitable<bool> TelegramClient::deactivate_all_channel_usernames(
+    const std::string& channel_peer) {
+    api::channels_deactivateAllUsernames req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "deactivate_all_channel_usernames");
+    co_return co_await api().channels().deactivateAllUsernames(req);
+}
+
+awaitable<bool> TelegramClient::report_anti_spam_false_positive(
+    const std::string& channel_peer, int32_t msg_id) {
+    api::channels_reportAntiSpamFalsePositive req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "report_anti_spam_false_positive");
+    req.msg_id = msg_id;
+    co_return co_await api().channels().reportAntiSpamFalsePositive(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_channel_participants_hidden(
+    const std::string& channel_peer, bool enabled) {
+    api::channels_toggleParticipantsHidden req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "toggle_channel_participants_hidden");
+    req.enabled = enabled;
+    co_return co_await api().channels().toggleParticipantsHidden(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::update_channel_color(
+    const std::string& channel_peer,
+    std::optional<int32_t> color,
+    std::optional<int64_t> background_emoji_id,
+    bool for_profile) {
+    api::channels_updateColor req;
+    req.for_profile = for_profile;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "update_channel_color");
+    req.color = color;
+    req.background_emoji_id = background_emoji_id;
+    co_return co_await api().channels().updateColor(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_view_forum_as_messages(
+    const std::string& channel_peer, bool enabled) {
+    api::channels_toggleViewForumAsMessages req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "toggle_view_forum_as_messages");
+    req.enabled = enabled;
+    co_return co_await api().channels().toggleViewForumAsMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Chats>> TelegramClient::get_channel_recommendations(
+    const std::optional<std::string>& channel_peer) {
+    api::channels_getChannelRecommendations req;
+    if (channel_peer.has_value() && !channel_peer->empty()) {
+        req.channel = co_await resolve_input_channel_async(
+            *channel_peer, "get_channel_recommendations");
+    }
+    co_return co_await api().channels().getChannelRecommendations(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::update_channel_emoji_status(
+    const std::string& channel_peer, std::shared_ptr<api::IEmojiStatus> emoji_status) {
+    api::channels_updateEmojiStatus req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "update_channel_emoji_status");
+    req.emoji_status = std::move(emoji_status);
+    co_return co_await api().channels().updateEmojiStatus(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::set_boosts_to_unblock_restrictions(
+    const std::string& channel_peer, int32_t boosts) {
+    api::channels_setBoostsToUnblockRestrictions req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "set_boosts_to_unblock_restrictions");
+    req.boosts = boosts;
+    co_return co_await api().channels().setBoostsToUnblockRestrictions(req);
+}
+
+awaitable<bool> TelegramClient::set_channel_emoji_stickers(
+    const std::string& channel_peer, const std::string& short_name) {
+    api::channels_setEmojiStickers req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "set_channel_emoji_stickers");
+    req.stickerset = make_input_sticker_set(short_name);
+    co_return co_await api().channels().setEmojiStickers(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::restrict_sponsored_messages(
+    const std::string& channel_peer, bool restricted) {
+    api::channels_restrictSponsoredMessages req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "restrict_sponsored_messages");
+    req.restricted = restricted;
+    co_return co_await api().channels().restrictSponsoredMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::search_channel_posts(
+    const std::optional<std::string>& hashtag,
+    const std::optional<std::string>& query,
+    int32_t offset_rate,
+    const std::string& offset_peer,
+    int32_t offset_id,
+    int32_t limit,
+    std::optional<int64_t> allow_paid_stars) {
+    api::channels_searchPosts req;
+    req.hashtag = hashtag;
+    req.query = query;
+    req.offset_rate = offset_rate;
+    req.offset_peer = offset_peer.empty()
+        ? std::static_pointer_cast<api::IInputPeer>(std::make_shared<api::inputPeerEmpty>())
+        : co_await resolve_peer_async(offset_peer);
+    req.offset_id = offset_id;
+    req.limit = limit;
+    req.allow_paid_stars = allow_paid_stars;
+    co_return co_await api().channels().searchPosts(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::update_channel_paid_messages_price(
+    const std::string& channel_peer,
+    int64_t send_paid_messages_stars,
+    bool broadcast_messages_allowed) {
+    api::channels_updatePaidMessagesPrice req;
+    req.broadcast_messages_allowed = broadcast_messages_allowed;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "update_channel_paid_messages_price");
+    req.send_paid_messages_stars = send_paid_messages_stars;
+    co_return co_await api().channels().updatePaidMessagesPrice(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_channel_autotranslation(
+    const std::string& channel_peer, bool enabled) {
+    api::channels_toggleAutotranslation req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "toggle_channel_autotranslation");
+    req.enabled = enabled;
+    co_return co_await api().channels().toggleAutotranslation(req);
+}
+
+awaitable<std::shared_ptr<api::IUser>> TelegramClient::get_channel_message_author(
+    const std::string& channel_peer, int32_t msg_id) {
+    api::channels_getMessageAuthor req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "get_channel_message_author");
+    req.id = msg_id;
+    co_return co_await api().channels().getMessageAuthor(req);
+}
+
+awaitable<std::shared_ptr<api::ISearchPostsFlood>> TelegramClient::check_search_posts_flood(
+    const std::optional<std::string>& query) {
+    api::channels_checkSearchPostsFlood req;
+    req.query = query;
+    co_return co_await api().channels().checkSearchPostsFlood(req);
+}
+
+awaitable<bool> TelegramClient::set_channel_main_profile_tab(
+    const std::string& channel_peer, std::shared_ptr<api::IProfileTab> tab) {
+    api::channels_setMainProfileTab req;
+    req.channel = co_await resolve_input_channel_async(
+        channel_peer, "set_channel_main_profile_tab");
+    req.tab = std::move(tab);
+    co_return co_await api().channels().setMainProfileTab(req);
+}
+
+awaitable<std::shared_ptr<api::IDataJSON>> TelegramClient::send_bot_custom_request(
+    const std::string& custom_method, const std::string& params_json) {
+    api::bots_sendCustomRequest req;
+    req.custom_method = custom_method;
+    req.params = make_data_json(params_json);
+    co_return co_await api().bots().sendCustomRequest(req);
+}
+
+awaitable<bool> TelegramClient::answer_bot_webhook_json_query(
+    int64_t query_id, const std::string& data_json) {
+    api::bots_answerWebhookJSONQuery req;
+    req.query_id = query_id;
+    req.data = make_data_json(data_json);
+    co_return co_await api().bots().answerWebhookJSONQuery(req);
+}
+
+awaitable<std::shared_ptr<api::IBotMenuButton>> TelegramClient::get_bot_menu_button(
+    const std::string& user_peer) {
+    api::bots_getBotMenuButton req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "get_bot_menu_button");
+    co_return co_await api().bots().getBotMenuButton(req);
+}
+
+awaitable<bool> TelegramClient::set_bot_broadcast_default_admin_rights(
+    const ChatAdminRights& rights) {
+    api::bots_setBotBroadcastDefaultAdminRights req;
+    req.admin_rights = make_chat_admin_rights(rights);
+    co_return co_await api().bots().setBotBroadcastDefaultAdminRights(req);
+}
+
+awaitable<bool> TelegramClient::set_bot_group_default_admin_rights(
+    const ChatAdminRights& rights) {
+    api::bots_setBotGroupDefaultAdminRights req;
+    req.admin_rights = make_chat_admin_rights(rights);
+    co_return co_await api().bots().setBotGroupDefaultAdminRights(req);
+}
+
+awaitable<bool> TelegramClient::reorder_bot_usernames(
+    const std::string& bot_peer, const std::vector<std::string>& order) {
+    api::bots_reorderUsernames req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "reorder_bot_usernames");
+    req.order = order;
+    co_return co_await api().bots().reorderUsernames(req);
+}
+
+awaitable<bool> TelegramClient::toggle_bot_username(
+    const std::string& bot_peer, const std::string& username, bool active) {
+    api::bots_toggleUsername req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "toggle_bot_username");
+    req.username = username;
+    req.active = active;
+    co_return co_await api().bots().toggleUsername(req);
+}
+
+awaitable<bool> TelegramClient::can_bot_send_message(const std::string& bot_peer) {
+    api::bots_canSendMessage req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "can_bot_send_message");
+    co_return co_await api().bots().canSendMessage(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::allow_bot_send_message(
+    const std::string& bot_peer) {
+    api::bots_allowSendMessage req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "allow_bot_send_message");
+    co_return co_await api().bots().allowSendMessage(req);
+}
+
+awaitable<std::shared_ptr<api::IDataJSON>> TelegramClient::invoke_webview_custom_method(
+    const std::string& bot_peer,
+    const std::string& custom_method,
+    const std::string& params_json) {
+    api::bots_invokeWebViewCustomMethod req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "invoke_webview_custom_method");
+    req.custom_method = custom_method;
+    req.params = make_data_json(params_json);
+    co_return co_await api().bots().invokeWebViewCustomMethod(req);
+}
+
+awaitable<std::shared_ptr<api::Ibots_PopularAppBots>> TelegramClient::get_popular_app_bots(
+    const std::string& offset, int32_t limit) {
+    api::bots_getPopularAppBots req;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().bots().getPopularAppBots(req);
+}
+
+awaitable<std::shared_ptr<api::IBotPreviewMedia>> TelegramClient::add_bot_preview_media(
+    const std::string& bot_peer,
+    const std::string& lang_code,
+    std::shared_ptr<api::IInputMedia> media) {
+    api::bots_addPreviewMedia req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "add_bot_preview_media");
+    req.lang_code = lang_code;
+    req.media = std::move(media);
+    co_return co_await api().bots().addPreviewMedia(req);
+}
+
+awaitable<std::shared_ptr<api::IBotPreviewMedia>> TelegramClient::edit_bot_preview_media(
+    const std::string& bot_peer,
+    const std::string& lang_code,
+    std::shared_ptr<api::IInputMedia> media,
+    std::shared_ptr<api::IInputMedia> new_media) {
+    api::bots_editPreviewMedia req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "edit_bot_preview_media");
+    req.lang_code = lang_code;
+    req.media = std::move(media);
+    req.new_media = std::move(new_media);
+    co_return co_await api().bots().editPreviewMedia(req);
+}
+
+awaitable<bool> TelegramClient::delete_bot_preview_media(
+    const std::string& bot_peer,
+    const std::string& lang_code,
+    const std::vector<std::shared_ptr<api::IInputMedia>>& media) {
+    api::bots_deletePreviewMedia req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "delete_bot_preview_media");
+    req.lang_code = lang_code;
+    req.media = media;
+    co_return co_await api().bots().deletePreviewMedia(req);
+}
+
+awaitable<bool> TelegramClient::reorder_bot_preview_medias(
+    const std::string& bot_peer,
+    const std::string& lang_code,
+    const std::vector<std::shared_ptr<api::IInputMedia>>& order) {
+    api::bots_reorderPreviewMedias req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "reorder_bot_preview_medias");
+    req.lang_code = lang_code;
+    req.order = order;
+    co_return co_await api().bots().reorderPreviewMedias(req);
+}
+
+awaitable<std::shared_ptr<api::Ibots_PreviewInfo>> TelegramClient::get_bot_preview_info(
+    const std::string& bot_peer, const std::string& lang_code) {
+    api::bots_getPreviewInfo req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_bot_preview_info");
+    req.lang_code = lang_code;
+    co_return co_await api().bots().getPreviewInfo(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IBotPreviewMedia>>>
+TelegramClient::get_bot_preview_medias(const std::string& bot_peer) {
+    api::bots_getPreviewMedias req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_bot_preview_medias");
+    co_return co_await api().bots().getPreviewMedias(req);
+}
+
+awaitable<bool> TelegramClient::update_user_emoji_status_from_bot(
+    const std::string& user_peer, std::shared_ptr<api::IEmojiStatus> emoji_status) {
+    api::bots_updateUserEmojiStatus req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "update_user_emoji_status_from_bot");
+    req.emoji_status = std::move(emoji_status);
+    co_return co_await api().bots().updateUserEmojiStatus(req);
+}
+
+awaitable<bool> TelegramClient::toggle_user_emoji_status_permission(
+    const std::string& bot_peer, bool enabled) {
+    api::bots_toggleUserEmojiStatusPermission req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "toggle_user_emoji_status_permission");
+    req.enabled = enabled;
+    co_return co_await api().bots().toggleUserEmojiStatusPermission(req);
+}
+
+awaitable<bool> TelegramClient::check_bot_download_file_params(
+    const std::string& bot_peer, const std::string& file_name, const std::string& url) {
+    api::bots_checkDownloadFileParams req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "check_bot_download_file_params");
+    req.file_name = file_name;
+    req.url = url;
+    co_return co_await api().bots().checkDownloadFileParams(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IUser>>> TelegramClient::get_admined_bots() {
+    api::bots_getAdminedBots req;
+    co_return co_await api().bots().getAdminedBots(req);
+}
+
+awaitable<std::shared_ptr<api::IStarRefProgram>> TelegramClient::update_bot_star_ref_program(
+    const std::string& bot_peer,
+    int32_t commission_permille,
+    std::optional<int32_t> duration_months) {
+    api::bots_updateStarRefProgram req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "update_bot_star_ref_program");
+    req.commission_permille = commission_permille;
+    req.duration_months = duration_months;
+    co_return co_await api().bots().updateStarRefProgram(req);
+}
+
+awaitable<std::shared_ptr<api::Iusers_Users>> TelegramClient::get_bot_recommendations(
+    const std::string& bot_peer) {
+    api::bots_getBotRecommendations req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_bot_recommendations");
+    co_return co_await api().bots().getBotRecommendations(req);
+}
+
+awaitable<bool> TelegramClient::check_bot_username(const std::string& username, bool additional) {
+    api::bots_checkUsername req;
+    req.additional = additional;
+    req.username = username;
+    co_return co_await api().bots().checkUsername(req);
+}
+
+awaitable<std::shared_ptr<api::IUser>> TelegramClient::create_bot(
+    const std::string& name,
+    const std::string& username,
+    const std::string& manager_peer,
+    bool via_deeplink) {
+    api::bots_createBot req;
+    req.via_deeplink = via_deeplink;
+    req.name = name;
+    req.username = username;
+    req.manager_id = co_await resolve_input_user_async(manager_peer, "create_bot");
+    co_return co_await api().bots().createBot(req);
+}
+
+awaitable<std::shared_ptr<api::Ibots_ExportedBotToken>> TelegramClient::export_bot_token(
+    const std::string& bot_peer, bool revoke) {
+    api::bots_exportBotToken req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "export_bot_token");
+    req.revoke = revoke;
+    co_return co_await api().bots().exportBotToken(req);
+}
+
+awaitable<std::shared_ptr<api::Ibots_RequestedButton>> TelegramClient::request_webview_button(
+    const std::string& user_peer, std::shared_ptr<api::IKeyboardButton> button) {
+    api::bots_requestWebViewButton req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "request_webview_button");
+    req.button = std::move(button);
+    co_return co_await api().bots().requestWebViewButton(req);
+}
+
+awaitable<std::shared_ptr<api::IKeyboardButton>> TelegramClient::get_requested_webview_button(
+    const std::string& bot_peer, const std::string& webapp_req_id) {
+    api::bots_getRequestedWebViewButton req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_requested_webview_button");
+    req.webapp_req_id = webapp_req_id;
+    co_return co_await api().bots().getRequestedWebViewButton(req);
+}
+
+awaitable<std::shared_ptr<api::Ibots_AccessSettings>> TelegramClient::get_bot_access_settings(
+    const std::string& bot_peer) {
+    api::bots_getAccessSettings req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_bot_access_settings");
+    co_return co_await api().bots().getAccessSettings(req);
+}
+
+awaitable<bool> TelegramClient::edit_bot_access_settings(
+    const std::string& bot_peer,
+    bool restricted,
+    const std::optional<std::vector<std::string>>& add_users) {
+    api::bots_editAccessSettings req;
+    req.restricted = restricted;
+    req.bot = co_await resolve_input_user_async(bot_peer, "edit_bot_access_settings");
+    if (add_users.has_value()) {
+        req.add_users = co_await resolve_input_users_async(*add_users, "edit_bot_access_settings");
+    }
+    co_return co_await api().bots().editAccessSettings(req);
+}
+
+awaitable<bool> TelegramClient::set_join_chat_bot_results(
+    int64_t query_id, std::shared_ptr<api::IJoinChatBotResult> result) {
+    api::bots_setJoinChatResults req;
+    req.query_id = query_id;
+    req.result = std::move(result);
+    co_return co_await api().bots().setJoinChatResults(req);
+}
+
+awaitable<std::vector<int32_t>> TelegramClient::get_contact_ids(int64_t hash) {
+    api::contacts_getContactIDs req;
+    req.hash = hash;
+    co_return co_await api().contacts().getContactIDs(req);
+}
+
+awaitable<bool> TelegramClient::delete_contacts_by_phones(
+    const std::vector<std::string>& phones) {
+    api::contacts_deleteByPhones req;
+    req.phones = phones;
+    co_return co_await api().contacts().deleteByPhones(req);
+}
+
+awaitable<std::shared_ptr<api::Icontacts_TopPeers>> TelegramClient::get_top_peers(
+    bool correspondents,
+    bool bots_pm,
+    bool bots_inline,
+    bool phone_calls,
+    bool forward_users,
+    bool forward_chats,
+    bool groups,
+    bool channels,
+    bool bots_app,
+    bool bots_guestchat,
+    int32_t offset,
+    int32_t limit,
+    int64_t hash) {
+    api::contacts_getTopPeers req;
+    req.correspondents = correspondents;
+    req.bots_pm = bots_pm;
+    req.bots_inline = bots_inline;
+    req.phone_calls = phone_calls;
+    req.forward_users = forward_users;
+    req.forward_chats = forward_chats;
+    req.groups = groups;
+    req.channels = channels;
+    req.bots_app = bots_app;
+    req.bots_guestchat = bots_guestchat;
+    req.offset = offset;
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().contacts().getTopPeers(req);
+}
+
+awaitable<bool> TelegramClient::reset_top_peer_rating(
+    std::shared_ptr<api::ITopPeerCategory> category, const std::string& peer) {
+    api::contacts_resetTopPeerRating req;
+    req.category = std::move(category);
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().contacts().resetTopPeerRating(req);
+}
+
+awaitable<bool> TelegramClient::reset_saved_contacts() {
+    api::contacts_resetSaved req;
+    co_return co_await api().contacts().resetSaved(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::ISavedContact>>> TelegramClient::get_saved_contacts() {
+    api::contacts_getSaved req;
+    co_return co_await api().contacts().getSaved(req);
+}
+
+awaitable<bool> TelegramClient::toggle_top_peers(bool enabled) {
+    api::contacts_toggleTopPeers req;
+    req.enabled = enabled;
+    co_return co_await api().contacts().toggleTopPeers(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::add_user_contact(
+    const std::string& user_peer,
+    const std::string& first_name,
+    const std::string& last_name,
+    const std::string& phone,
+    bool add_phone_privacy_exception,
+    const std::string& note_html) {
+    api::contacts_addContact req;
+    req.add_phone_privacy_exception = add_phone_privacy_exception;
+    req.id = co_await resolve_input_user_async(user_peer, "add_user_contact");
+    req.first_name = first_name;
+    req.last_name = last_name;
+    req.phone = phone;
+    if (!note_html.empty()) {
+        req.note = make_text_with_entities_from_html(note_html);
+    }
+    co_return co_await api().contacts().addContact(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::accept_contact(
+    const std::string& user_peer) {
+    api::contacts_acceptContact req;
+    req.id = co_await resolve_input_user_async(user_peer, "accept_contact");
+    co_return co_await api().contacts().acceptContact(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_located_contacts(
+    double lat,
+    double lng,
+    std::optional<int32_t> accuracy_radius,
+    std::optional<int32_t> self_expires,
+    bool background) {
+    api::contacts_getLocated req;
+    req.background = background;
+    auto geo = std::make_shared<api::inputGeoPoint>();
+    geo->lat = lat;
+    geo->long_ = lng;
+    geo->accuracy_radius = accuracy_radius;
+    req.geo_point = std::move(geo);
+    req.self_expires = self_expires;
+    co_return co_await api().contacts().getLocated(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::block_from_replies(
+    int32_t msg_id, bool delete_message, bool delete_history, bool report_spam) {
+    api::contacts_blockFromReplies req;
+    req.delete_message = delete_message;
+    req.delete_history = delete_history;
+    req.report_spam = report_spam;
+    req.msg_id = msg_id;
+    co_return co_await api().contacts().blockFromReplies(req);
+}
+
+awaitable<std::shared_ptr<api::Icontacts_ResolvedPeer>> TelegramClient::resolve_phone(
+    const std::string& phone) {
+    api::contacts_resolvePhone req;
+    req.phone = phone;
+    co_return co_await api().contacts().resolvePhone(req);
+}
+
+awaitable<std::shared_ptr<api::IExportedContactToken>> TelegramClient::export_contact_token() {
+    api::contacts_exportContactToken req;
+    co_return co_await api().contacts().exportContactToken(req);
+}
+
+awaitable<std::shared_ptr<api::IUser>> TelegramClient::import_contact_token(
+    const std::string& token) {
+    api::contacts_importContactToken req;
+    req.token = token;
+    co_return co_await api().contacts().importContactToken(req);
+}
+
+awaitable<bool> TelegramClient::edit_close_friends(const std::vector<int64_t>& user_ids) {
+    api::contacts_editCloseFriends req;
+    req.id = user_ids;
+    co_return co_await api().contacts().editCloseFriends(req);
+}
+
+awaitable<bool> TelegramClient::set_blocked_peers(
+    const std::vector<std::string>& peers, int32_t limit, bool my_stories_from) {
+    api::contacts_setBlocked req;
+    req.my_stories_from = my_stories_from;
+    req.id = co_await resolve_peers_async(peers);
+    req.limit = limit;
+    co_return co_await api().contacts().setBlocked(req);
+}
+
+awaitable<std::shared_ptr<api::Icontacts_ContactBirthdays>>
+TelegramClient::get_contact_birthdays() {
+    api::contacts_getBirthdays req;
+    co_return co_await api().contacts().getBirthdays(req);
+}
+
+awaitable<std::shared_ptr<api::Icontacts_SponsoredPeers>> TelegramClient::get_sponsored_peers(
+    const std::string& query) {
+    api::contacts_getSponsoredPeers req;
+    req.q = query;
+    co_return co_await api().contacts().getSponsoredPeers(req);
+}
+
+awaitable<bool> TelegramClient::update_contact_note(
+    const std::string& user_peer, const std::string& note_html) {
+    api::contacts_updateContactNote req;
+    req.id = co_await resolve_input_user_async(user_peer, "update_contact_note");
+    req.note = make_text_with_entities_from_html(note_html);
+    co_return co_await api().contacts().updateContactNote(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_CanSendStoryCount>> TelegramClient::can_send_story(
+    const std::string& peer) {
+    api::stories_canSendStory req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().stories().canSendStory(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_story(
+    const std::string& peer,
+    int32_t story_id,
+    std::shared_ptr<api::IInputMedia> media,
+    const std::optional<std::string>& caption,
+    const MessageSendOptions& opts,
+    const std::optional<std::vector<std::shared_ptr<api::IMediaArea>>>& media_areas,
+    const std::optional<std::vector<std::shared_ptr<api::IInputPrivacyRule>>>& privacy_rules,
+    const std::shared_ptr<api::IDocument>& music) {
+    api::stories_editStory req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_id;
+    if (media) req.media = std::move(media);
+    req.media_areas = media_areas;
+    if (caption.has_value()) {
+        populate_text_and_entities(*caption, opts, req.caption, req.entities);
+    }
+    req.privacy_rules = privacy_rules;
+    if (music) req.music = make_input_document(music, "edit_story");
+    co_return co_await api().stories().editStory(req);
+}
+
+awaitable<std::vector<int32_t>> TelegramClient::toggle_stories_pinned(
+    const std::string& peer, const std::vector<int32_t>& story_ids, bool pinned) {
+    api::stories_togglePinned req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_ids;
+    req.pinned = pinned;
+    co_return co_await api().stories().togglePinned(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_AllStories>> TelegramClient::get_all_stories(
+    bool next, bool hidden, const std::optional<std::string>& state) {
+    api::stories_getAllStories req;
+    req.next = next;
+    req.hidden = hidden;
+    req.state = state;
+    co_return co_await api().stories().getAllStories(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_Stories>> TelegramClient::get_pinned_stories(
+    const std::string& peer, int32_t offset_id, int32_t limit) {
+    api::stories_getPinnedStories req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.offset_id = offset_id;
+    req.limit = limit;
+    co_return co_await api().stories().getPinnedStories(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_Stories>> TelegramClient::get_stories_archive(
+    const std::string& peer, int32_t offset_id, int32_t limit) {
+    api::stories_getStoriesArchive req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.offset_id = offset_id;
+    req.limit = limit;
+    co_return co_await api().stories().getStoriesArchive(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_Stories>> TelegramClient::get_stories_by_id(
+    const std::string& peer, const std::vector<int32_t>& story_ids) {
+    api::stories_getStoriesByID req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_ids;
+    co_return co_await api().stories().getStoriesByID(req);
+}
+
+awaitable<bool> TelegramClient::toggle_all_stories_hidden(bool hidden) {
+    api::stories_toggleAllStoriesHidden req;
+    req.hidden = hidden;
+    co_return co_await api().stories().toggleAllStoriesHidden(req);
+}
+
+awaitable<bool> TelegramClient::increment_story_views(
+    const std::string& peer, const std::vector<int32_t>& story_ids) {
+    api::stories_incrementStoryViews req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_ids;
+    co_return co_await api().stories().incrementStoryViews(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_StoryViewsList>> TelegramClient::get_story_views_list(
+    const std::string& peer,
+    int32_t story_id,
+    const std::string& offset,
+    int32_t limit,
+    const std::optional<std::string>& query,
+    bool just_contacts,
+    bool reactions_first,
+    bool forwards_first) {
+    api::stories_getStoryViewsList req;
+    req.just_contacts = just_contacts;
+    req.reactions_first = reactions_first;
+    req.forwards_first = forwards_first;
+    req.peer = co_await resolve_peer_async(peer);
+    req.q = query;
+    req.id = story_id;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().stories().getStoryViewsList(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_StoryViews>> TelegramClient::get_stories_views(
+    const std::string& peer, const std::vector<int32_t>& story_ids) {
+    api::stories_getStoriesViews req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_ids;
+    co_return co_await api().stories().getStoriesViews(req);
+}
+
+awaitable<std::shared_ptr<api::IExportedStoryLink>> TelegramClient::export_story_link(
+    const std::string& peer, int32_t story_id) {
+    api::stories_exportStoryLink req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_id;
+    co_return co_await api().stories().exportStoryLink(req);
+}
+
+awaitable<std::shared_ptr<api::IReportResult>> TelegramClient::report_stories(
+    const std::string& peer,
+    const std::vector<int32_t>& story_ids,
+    const std::vector<uint8_t>& option,
+    const std::string& message) {
+    api::stories_report req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_ids;
+    req.option = option;
+    req.message = message;
+    co_return co_await api().stories().report(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::activate_stories_stealth_mode(
+    bool past, bool future) {
+    api::stories_activateStealthMode req;
+    req.past = past;
+    req.future = future;
+    co_return co_await api().stories().activateStealthMode(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_all_read_peer_stories() {
+    api::stories_getAllReadPeerStories req;
+    co_return co_await api().stories().getAllReadPeerStories(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IRecentStory>>>
+TelegramClient::get_peer_stories_max_ids(const std::vector<std::string>& peers) {
+    api::stories_getPeerMaxIDs req;
+    req.id = co_await resolve_peers_async(peers);
+    co_return co_await api().stories().getPeerMaxIDs(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Chats>> TelegramClient::get_chats_to_send_stories() {
+    api::stories_getChatsToSend req;
+    co_return co_await api().stories().getChatsToSend(req);
+}
+
+awaitable<bool> TelegramClient::toggle_peer_stories_hidden(
+    const std::string& peer, bool hidden) {
+    api::stories_togglePeerStoriesHidden req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.hidden = hidden;
+    co_return co_await api().stories().togglePeerStoriesHidden(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_StoryReactionsList>>
+TelegramClient::get_story_reactions_list(
+    const std::string& peer,
+    int32_t story_id,
+    std::shared_ptr<api::IReaction> reaction,
+    const std::optional<std::string>& offset,
+    int32_t limit,
+    bool forwards_first) {
+    api::stories_getStoryReactionsList req;
+    req.forwards_first = forwards_first;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_id;
+    if (reaction) req.reaction = std::move(reaction);
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().stories().getStoryReactionsList(req);
+}
+
+awaitable<bool> TelegramClient::toggle_stories_pinned_to_top(
+    const std::string& peer, const std::vector<int32_t>& story_ids) {
+    api::stories_togglePinnedToTop req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = story_ids;
+    co_return co_await api().stories().togglePinnedToTop(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_FoundStories>> TelegramClient::search_story_posts(
+    const std::optional<std::string>& hashtag,
+    std::shared_ptr<api::IMediaArea> area,
+    const std::optional<std::string>& peer,
+    const std::string& offset,
+    int32_t limit) {
+    api::stories_searchPosts req;
+    req.hashtag = hashtag;
+    if (area) req.area = std::move(area);
+    if (peer.has_value() && !peer->empty()) {
+        req.peer = co_await resolve_peer_async(*peer);
+    }
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().stories().searchPosts(req);
+}
+
+awaitable<std::shared_ptr<api::IStoryAlbum>> TelegramClient::create_story_album(
+    const std::string& peer, const std::string& title, const std::vector<int32_t>& stories) {
+    api::stories_createAlbum req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.title = title;
+    req.stories = stories;
+    co_return co_await api().stories().createAlbum(req);
+}
+
+awaitable<std::shared_ptr<api::IStoryAlbum>> TelegramClient::update_story_album(
+    const std::string& peer,
+    int32_t album_id,
+    const std::optional<std::string>& title,
+    const std::optional<std::vector<int32_t>>& delete_stories,
+    const std::optional<std::vector<int32_t>>& add_stories,
+    const std::optional<std::vector<int32_t>>& order) {
+    api::stories_updateAlbum req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.album_id = album_id;
+    req.title = title;
+    req.delete_stories = delete_stories;
+    req.add_stories = add_stories;
+    req.order = order;
+    co_return co_await api().stories().updateAlbum(req);
+}
+
+awaitable<bool> TelegramClient::reorder_story_albums(
+    const std::string& peer, const std::vector<int32_t>& order) {
+    api::stories_reorderAlbums req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.order = order;
+    co_return co_await api().stories().reorderAlbums(req);
+}
+
+awaitable<bool> TelegramClient::delete_story_album(
+    const std::string& peer, int32_t album_id) {
+    api::stories_deleteAlbum req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.album_id = album_id;
+    co_return co_await api().stories().deleteAlbum(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_Albums>> TelegramClient::get_story_albums(
+    const std::string& peer, int64_t hash) {
+    api::stories_getAlbums req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.hash = hash;
+    co_return co_await api().stories().getAlbums(req);
+}
+
+awaitable<std::shared_ptr<api::Istories_Stories>> TelegramClient::get_story_album_stories(
+    const std::string& peer, int32_t album_id, int32_t offset, int32_t limit) {
+    api::stories_getAlbumStories req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.album_id = album_id;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().stories().getAlbumStories(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::start_live_story(
+    const std::string& peer,
+    const std::optional<std::string>& caption,
+    const MessageSendOptions& opts,
+    std::vector<std::shared_ptr<api::IInputPrivacyRule>> privacy_rules,
+    bool pinned,
+    bool noforwards,
+    bool rtmp_stream,
+    std::optional<bool> messages_enabled,
+    std::optional<int64_t> send_paid_messages_stars) {
+    api::stories_startLive req;
+    req.pinned = pinned;
+    req.noforwards = noforwards;
+    req.rtmp_stream = rtmp_stream;
+    req.peer = co_await resolve_peer_async(peer);
+    if (caption.has_value()) {
+        populate_text_and_entities(*caption, opts, req.caption, req.entities);
+    }
+    if (privacy_rules.empty()) {
+        privacy_rules.push_back(std::make_shared<api::inputPrivacyValueAllowAll>());
+    }
+    req.privacy_rules = std::move(privacy_rules);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.messages_enabled = messages_enabled;
+    req.send_paid_messages_stars = send_paid_messages_stars;
+    co_return co_await api().stories().startLive(req);
+}
+
+awaitable<std::shared_ptr<api::INearestDc>> TelegramClient::get_nearest_dc() {
+    api::help_getNearestDc req;
+    co_return co_await api().help().getNearestDc(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_AppUpdate>> TelegramClient::get_app_update(
+    const std::string& source) {
+    api::help_getAppUpdate req;
+    req.source = source;
+    co_return co_await api().help().getAppUpdate(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_InviteText>> TelegramClient::get_invite_text() {
+    api::help_getInviteText req;
+    co_return co_await api().help().getInviteText(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_Support>> TelegramClient::get_support() {
+    api::help_getSupport req;
+    co_return co_await api().help().getSupport(req);
+}
+
+awaitable<bool> TelegramClient::set_bot_updates_status(
+    int32_t pending_updates_count, const std::string& message) {
+    api::help_setBotUpdatesStatus req;
+    req.pending_updates_count = pending_updates_count;
+    req.message = message;
+    co_return co_await api().help().setBotUpdatesStatus(req);
+}
+
+awaitable<std::shared_ptr<api::ICdnConfig>> TelegramClient::get_cdn_config() {
+    api::help_getCdnConfig req;
+    co_return co_await api().help().getCdnConfig(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_RecentMeUrls>> TelegramClient::get_recent_me_urls(
+    const std::string& referer) {
+    api::help_getRecentMeUrls req;
+    req.referer = referer;
+    co_return co_await api().help().getRecentMeUrls(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_TermsOfServiceUpdate>>
+TelegramClient::get_terms_of_service_update() {
+    api::help_getTermsOfServiceUpdate req;
+    co_return co_await api().help().getTermsOfServiceUpdate(req);
+}
+
+awaitable<bool> TelegramClient::accept_terms_of_service(const std::string& id_json) {
+    api::help_acceptTermsOfService req;
+    req.id = make_data_json(id_json);
+    co_return co_await api().help().acceptTermsOfService(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_DeepLinkInfo>> TelegramClient::get_deep_link_info(
+    const std::string& path) {
+    api::help_getDeepLinkInfo req;
+    req.path = path;
+    co_return co_await api().help().getDeepLinkInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_AppConfig>> TelegramClient::get_app_config(int32_t hash) {
+    api::help_getAppConfig req;
+    req.hash = hash;
+    co_return co_await api().help().getAppConfig(req);
+}
+
+awaitable<bool> TelegramClient::save_app_log(
+    const std::vector<std::shared_ptr<api::IInputAppEvent>>& events) {
+    api::help_saveAppLog req;
+    req.events = events;
+    co_return co_await api().help().saveAppLog(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_PassportConfig>> TelegramClient::get_passport_config(
+    int32_t hash) {
+    api::help_getPassportConfig req;
+    req.hash = hash;
+    co_return co_await api().help().getPassportConfig(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_SupportName>> TelegramClient::get_support_name() {
+    api::help_getSupportName req;
+    co_return co_await api().help().getSupportName(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_UserInfo>> TelegramClient::get_help_user_info(
+    const std::string& user_peer) {
+    api::help_getUserInfo req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "get_help_user_info");
+    co_return co_await api().help().getUserInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_UserInfo>> TelegramClient::edit_help_user_info(
+    const std::string& user_peer, const std::string& message, const MessageSendOptions& opts) {
+    api::help_editUserInfo req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "edit_help_user_info");
+    std::optional<std::vector<std::shared_ptr<api::IMessageEntity>>> entities;
+    populate_text_and_entities(message, opts, req.message, entities);
+    if (entities.has_value()) {
+        req.entities = std::move(*entities);
+    }
+    co_return co_await api().help().editUserInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_PromoData>> TelegramClient::get_promo_data() {
+    api::help_getPromoData req;
+    co_return co_await api().help().getPromoData(req);
+}
+
+awaitable<bool> TelegramClient::hide_promo_data(const std::string& peer) {
+    api::help_hidePromoData req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().help().hidePromoData(req);
+}
+
+awaitable<bool> TelegramClient::dismiss_suggestion(
+    const std::string& peer, const std::string& suggestion) {
+    api::help_dismissSuggestion req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.suggestion = suggestion;
+    co_return co_await api().help().dismissSuggestion(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_CountriesList>> TelegramClient::get_countries_list(
+    const std::string& lang_code, int32_t hash) {
+    api::help_getCountriesList req;
+    req.lang_code = lang_code;
+    req.hash = hash;
+    co_return co_await api().help().getCountriesList(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_PremiumPromo>> TelegramClient::get_premium_promo() {
+    api::help_getPremiumPromo req;
+    co_return co_await api().help().getPremiumPromo(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_PeerColors>> TelegramClient::get_peer_colors(int32_t hash) {
+    api::help_getPeerColors req;
+    req.hash = hash;
+    co_return co_await api().help().getPeerColors(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_PeerColors>> TelegramClient::get_peer_profile_colors(
+    int32_t hash) {
+    api::help_getPeerProfileColors req;
+    req.hash = hash;
+    co_return co_await api().help().getPeerProfileColors(req);
+}
+
+awaitable<std::shared_ptr<api::Ihelp_TimezonesList>> TelegramClient::get_timezones_list(
+    int32_t hash) {
+    api::help_getTimezonesList req;
+    req.hash = hash;
+    co_return co_await api().help().getTimezonesList(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_PasswordRecovery>>
+TelegramClient::request_password_recovery() {
+    api::auth_requestPasswordRecovery req;
+    co_return co_await api().auth().requestPasswordRecovery(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_Authorization>> TelegramClient::recover_password(
+    const std::string& code, std::shared_ptr<api::Iaccount_PasswordInputSettings> new_settings) {
+    api::auth_recoverPassword req;
+    req.code = code;
+    if (new_settings) req.new_settings = std::move(new_settings);
+    co_return co_await api().auth().recoverPassword(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_SentCode>> TelegramClient::resend_auth_code(
+    const std::string& phone_number,
+    const std::string& phone_code_hash,
+    const std::optional<std::string>& reason) {
+    api::auth_resendCode req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    req.reason = reason;
+    co_return co_await api().auth().resendCode(req);
+}
+
+awaitable<bool> TelegramClient::cancel_auth_code(
+    const std::string& phone_number, const std::string& phone_code_hash) {
+    api::auth_cancelCode req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    co_return co_await api().auth().cancelCode(req);
+}
+
+awaitable<bool> TelegramClient::drop_temp_auth_keys(
+    const std::vector<int64_t>& except_auth_keys) {
+    api::auth_dropTempAuthKeys req;
+    req.except_auth_keys = except_auth_keys;
+    co_return co_await api().auth().dropTempAuthKeys(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_LoginToken>> TelegramClient::import_login_token(
+    const std::vector<uint8_t>& token) {
+    api::auth_importLoginToken req;
+    req.token = token;
+    co_return co_await api().auth().importLoginToken(req);
+}
+
+awaitable<bool> TelegramClient::check_recovery_password(const std::string& code) {
+    api::auth_checkRecoveryPassword req;
+    req.code = code;
+    co_return co_await api().auth().checkRecoveryPassword(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_Authorization>>
+TelegramClient::import_web_token_authorization(
+    int32_t api_id, const std::string& api_hash, const std::string& web_auth_token) {
+    api::auth_importWebTokenAuthorization req;
+    req.api_id = api_id;
+    req.api_hash = api_hash;
+    req.web_auth_token = web_auth_token;
+    co_return co_await api().auth().importWebTokenAuthorization(req);
+}
+
+awaitable<bool> TelegramClient::request_firebase_sms(
+    const std::string& phone_number,
+    const std::string& phone_code_hash,
+    const std::optional<std::string>& safety_net_token,
+    const std::optional<std::string>& play_integrity_token,
+    const std::optional<std::string>& ios_push_secret) {
+    api::auth_requestFirebaseSms req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    req.safety_net_token = safety_net_token;
+    req.play_integrity_token = play_integrity_token;
+    req.ios_push_secret = ios_push_secret;
+    co_return co_await api().auth().requestFirebaseSms(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_SentCode>> TelegramClient::reset_login_email(
+    const std::string& phone_number, const std::string& phone_code_hash) {
+    api::auth_resetLoginEmail req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    co_return co_await api().auth().resetLoginEmail(req);
+}
+
+awaitable<bool> TelegramClient::report_missing_auth_code(
+    const std::string& phone_number,
+    const std::string& phone_code_hash,
+    const std::string& mnc) {
+    api::auth_reportMissingCode req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    req.mnc = mnc;
+    co_return co_await api().auth().reportMissingCode(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_SentCode>> TelegramClient::check_paid_auth(
+    const std::string& phone_number, const std::string& phone_code_hash, int64_t form_id) {
+    api::auth_checkPaidAuth req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    req.form_id = form_id;
+    co_return co_await api().auth().checkPaidAuth(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_PasskeyLoginOptions>> TelegramClient::init_passkey_login(
+    int32_t api_id, const std::string& api_hash) {
+    api::auth_initPasskeyLogin req;
+    req.api_id = api_id;
+    req.api_hash = api_hash;
+    co_return co_await api().auth().initPasskeyLogin(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_Authorization>> TelegramClient::finish_passkey_login(
+    std::shared_ptr<api::IInputPasskeyCredential> credential,
+    std::optional<int32_t> from_dc_id,
+    std::optional<int64_t> from_auth_key_id) {
+    api::auth_finishPasskeyLogin req;
+    req.credential = std::move(credential);
+    req.from_dc_id = from_dc_id;
+    req.from_auth_key_id = from_auth_key_id;
+    co_return co_await api().auth().finishPasskeyLogin(req);
+}
+
+awaitable<std::shared_ptr<api::Ismsjobs_EligibilityToJoin>>
+TelegramClient::is_eligible_for_sms_jobs() {
+    api::smsjobs_isEligibleToJoin req;
+    co_return co_await api().smsjobs().isEligibleToJoin(req);
+}
+
+awaitable<bool> TelegramClient::join_sms_jobs() {
+    api::smsjobs_join req;
+    co_return co_await api().smsjobs().join(req);
+}
+
+awaitable<bool> TelegramClient::leave_sms_jobs() {
+    api::smsjobs_leave req;
+    co_return co_await api().smsjobs().leave(req);
+}
+
+awaitable<bool> TelegramClient::update_sms_jobs_settings(bool allow_international) {
+    api::smsjobs_updateSettings req;
+    req.allow_international = allow_international;
+    co_return co_await api().smsjobs().updateSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Ismsjobs_Status>> TelegramClient::get_sms_jobs_status() {
+    api::smsjobs_getStatus req;
+    co_return co_await api().smsjobs().getStatus(req);
+}
+
+awaitable<std::shared_ptr<api::ISmsJob>> TelegramClient::get_sms_job(const std::string& job_id) {
+    api::smsjobs_getSmsJob req;
+    req.job_id = job_id;
+    co_return co_await api().smsjobs().getSmsJob(req);
+}
+
+awaitable<bool> TelegramClient::finish_sms_job(
+    const std::string& job_id, const std::optional<std::string>& error) {
+    api::smsjobs_finishJob req;
+    req.job_id = job_id;
+    req.error = error;
+    co_return co_await api().smsjobs().finishJob(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_PaymentForm>> TelegramClient::get_payment_form(
+    std::shared_ptr<api::IInputInvoice> invoice,
+    const std::optional<std::string>& theme_params_json) {
+    api::payments_getPaymentForm req;
+    req.invoice = std::move(invoice);
+    if (theme_params_json.has_value()) {
+        req.theme_params = make_data_json(*theme_params_json);
+    }
+    co_return co_await api().payments().getPaymentForm(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_PaymentReceipt>> TelegramClient::get_payment_receipt(
+    const std::string& peer, int32_t msg_id) {
+    api::payments_getPaymentReceipt req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().payments().getPaymentReceipt(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_ValidatedRequestedInfo>>
+TelegramClient::validate_requested_info(
+    std::shared_ptr<api::IInputInvoice> invoice,
+    std::shared_ptr<api::IPaymentRequestedInfo> info,
+    bool save) {
+    api::payments_validateRequestedInfo req;
+    req.save = save;
+    req.invoice = std::move(invoice);
+    req.info = std::move(info);
+    co_return co_await api().payments().validateRequestedInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_PaymentResult>> TelegramClient::send_payment_form(
+    int64_t form_id,
+    std::shared_ptr<api::IInputInvoice> invoice,
+    std::shared_ptr<api::IInputPaymentCredentials> credentials,
+    const std::optional<std::string>& requested_info_id,
+    const std::optional<std::string>& shipping_option_id,
+    std::optional<int64_t> tip_amount) {
+    api::payments_sendPaymentForm req;
+    req.form_id = form_id;
+    req.invoice = std::move(invoice);
+    req.requested_info_id = requested_info_id;
+    req.shipping_option_id = shipping_option_id;
+    req.credentials = std::move(credentials);
+    req.tip_amount = tip_amount;
+    co_return co_await api().payments().sendPaymentForm(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_SavedInfo>> TelegramClient::get_saved_payment_info() {
+    api::payments_getSavedInfo req;
+    co_return co_await api().payments().getSavedInfo(req);
+}
+
+awaitable<bool> TelegramClient::clear_saved_payment_info(bool credentials, bool info) {
+    api::payments_clearSavedInfo req;
+    req.credentials = credentials;
+    req.info = info;
+    co_return co_await api().payments().clearSavedInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_BankCardData>> TelegramClient::get_bank_card_data(
+    const std::string& card_number) {
+    api::payments_getBankCardData req;
+    req.number = card_number;
+    co_return co_await api().payments().getBankCardData(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_ExportedInvoice>> TelegramClient::export_invoice(
+    std::shared_ptr<api::IInputMedia> invoice_media) {
+    api::payments_exportInvoice req;
+    req.invoice_media = std::move(invoice_media);
+    co_return co_await api().payments().exportInvoice(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::assign_app_store_transaction(
+    const std::vector<uint8_t>& receipt,
+    std::shared_ptr<api::IInputStorePaymentPurpose> purpose) {
+    api::payments_assignAppStoreTransaction req;
+    req.receipt = receipt;
+    req.purpose = std::move(purpose);
+    co_return co_await api().payments().assignAppStoreTransaction(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::assign_play_market_transaction(
+    const std::string& receipt_json,
+    std::shared_ptr<api::IInputStorePaymentPurpose> purpose) {
+    api::payments_assignPlayMarketTransaction req;
+    req.receipt = make_data_json(receipt_json);
+    req.purpose = std::move(purpose);
+    co_return co_await api().payments().assignPlayMarketTransaction(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IPremiumGiftCodeOption>>>
+TelegramClient::get_premium_gift_code_options(const std::optional<std::string>& boost_peer) {
+    api::payments_getPremiumGiftCodeOptions req;
+    if (boost_peer.has_value() && !boost_peer->empty()) {
+        req.boost_peer = co_await resolve_peer_async(*boost_peer);
+    }
+    co_return co_await api().payments().getPremiumGiftCodeOptions(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_CheckedGiftCode>> TelegramClient::check_gift_code(
+    const std::string& slug) {
+    api::payments_checkGiftCode req;
+    req.slug = slug;
+    co_return co_await api().payments().checkGiftCode(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::apply_gift_code(
+    const std::string& slug) {
+    api::payments_applyGiftCode req;
+    req.slug = slug;
+    co_return co_await api().payments().applyGiftCode(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_GiveawayInfo>> TelegramClient::get_giveaway_info(
+    const std::string& peer, int32_t msg_id) {
+    api::payments_getGiveawayInfo req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().payments().getGiveawayInfo(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::launch_prepaid_giveaway(
+    const std::string& peer,
+    int64_t giveaway_id,
+    std::shared_ptr<api::IInputStorePaymentPurpose> purpose) {
+    api::payments_launchPrepaidGiveaway req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.giveaway_id = giveaway_id;
+    req.purpose = std::move(purpose);
+    co_return co_await api().payments().launchPrepaidGiveaway(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IStarsTopupOption>>>
+TelegramClient::get_stars_topup_options() {
+    api::payments_getStarsTopupOptions req;
+    co_return co_await api().payments().getStarsTopupOptions(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarsStatus>> TelegramClient::get_stars_transactions(
+    const std::string& peer,
+    const std::string& offset,
+    int32_t limit,
+    bool inbound,
+    bool outbound,
+    bool ascending,
+    bool ton,
+    const std::optional<std::string>& subscription_id) {
+    api::payments_getStarsTransactions req;
+    req.inbound = inbound;
+    req.outbound = outbound;
+    req.ascending = ascending;
+    req.ton = ton;
+    req.subscription_id = subscription_id;
+    req.peer = co_await resolve_peer_async(peer);
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().payments().getStarsTransactions(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_PaymentResult>> TelegramClient::send_stars_form(
+    int64_t form_id, std::shared_ptr<api::IInputInvoice> invoice) {
+    api::payments_sendStarsForm req;
+    req.form_id = form_id;
+    req.invoice = std::move(invoice);
+    co_return co_await api().payments().sendStarsForm(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::refund_stars_charge(
+    const std::string& user_peer, const std::string& charge_id) {
+    api::payments_refundStarsCharge req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "refund_stars_charge");
+    req.charge_id = charge_id;
+    co_return co_await api().payments().refundStarsCharge(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarsRevenueStats>>
+TelegramClient::get_stars_revenue_stats(const std::string& peer, bool dark, bool ton) {
+    api::payments_getStarsRevenueStats req;
+    req.dark = dark;
+    req.ton = ton;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().payments().getStarsRevenueStats(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarsRevenueWithdrawalUrl>>
+TelegramClient::get_stars_revenue_withdrawal_url(
+    const std::string& peer,
+    const std::string& password,
+    std::optional<int64_t> amount,
+    bool ton) {
+    api::payments_getStarsRevenueWithdrawalUrl req;
+    req.ton = ton;
+    req.peer = co_await resolve_peer_async(peer);
+    req.amount = amount;
+    req.password = co_await build_srp_password_async(password);
+    co_return co_await api().payments().getStarsRevenueWithdrawalUrl(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarsRevenueAdsAccountUrl>>
+TelegramClient::get_stars_revenue_ads_account_url(const std::string& peer) {
+    api::payments_getStarsRevenueAdsAccountUrl req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().payments().getStarsRevenueAdsAccountUrl(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarsStatus>> TelegramClient::get_stars_transactions_by_id(
+    const std::string& peer,
+    const std::vector<std::shared_ptr<api::IInputStarsTransaction>>& ids,
+    bool ton) {
+    api::payments_getStarsTransactionsByID req;
+    req.ton = ton;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = ids;
+    co_return co_await api().payments().getStarsTransactionsByID(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IStarsGiftOption>>>
+TelegramClient::get_stars_gift_options(const std::optional<std::string>& user_peer) {
+    api::payments_getStarsGiftOptions req;
+    if (user_peer.has_value() && !user_peer->empty()) {
+        req.user_id = co_await resolve_input_user_async(*user_peer, "get_stars_gift_options");
+    }
+    co_return co_await api().payments().getStarsGiftOptions(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarsStatus>> TelegramClient::get_stars_subscriptions(
+    const std::string& peer, const std::string& offset, bool missing_balance) {
+    api::payments_getStarsSubscriptions req;
+    req.missing_balance = missing_balance;
+    req.peer = co_await resolve_peer_async(peer);
+    req.offset = offset;
+    co_return co_await api().payments().getStarsSubscriptions(req);
+}
+
+awaitable<bool> TelegramClient::change_stars_subscription(
+    const std::string& peer, const std::string& subscription_id, std::optional<bool> canceled) {
+    api::payments_changeStarsSubscription req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.subscription_id = subscription_id;
+    req.canceled = canceled;
+    co_return co_await api().payments().changeStarsSubscription(req);
+}
+
+awaitable<bool> TelegramClient::fulfill_stars_subscription(
+    const std::string& peer, const std::string& subscription_id) {
+    api::payments_fulfillStarsSubscription req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.subscription_id = subscription_id;
+    co_return co_await api().payments().fulfillStarsSubscription(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IStarsGiveawayOption>>>
+TelegramClient::get_stars_giveaway_options() {
+    api::payments_getStarsGiveawayOptions req;
+    co_return co_await api().payments().getStarsGiveawayOptions(req);
+}
+
+awaitable<bool> TelegramClient::save_star_gift(
+    std::shared_ptr<api::IInputSavedStarGift> stargift, bool unsave) {
+    api::payments_saveStarGift req;
+    req.unsave = unsave;
+    req.stargift = std::move(stargift);
+    co_return co_await api().payments().saveStarGift(req);
+}
+
+awaitable<bool> TelegramClient::convert_star_gift(
+    std::shared_ptr<api::IInputSavedStarGift> stargift) {
+    api::payments_convertStarGift req;
+    req.stargift = std::move(stargift);
+    co_return co_await api().payments().convertStarGift(req);
+}
+
+awaitable<bool> TelegramClient::bot_cancel_stars_subscription(
+    const std::string& user_peer, const std::string& charge_id, bool restore) {
+    api::payments_botCancelStarsSubscription req;
+    req.restore = restore;
+    req.user_id = co_await resolve_input_user_async(user_peer, "bot_cancel_stars_subscription");
+    req.charge_id = charge_id;
+    co_return co_await api().payments().botCancelStarsSubscription(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_ConnectedStarRefBots>>
+TelegramClient::get_connected_star_ref_bots(
+    const std::string& peer,
+    std::optional<int32_t> offset_date,
+    const std::optional<std::string>& offset_link,
+    int32_t limit) {
+    api::payments_getConnectedStarRefBots req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.offset_date = offset_date;
+    req.offset_link = offset_link;
+    req.limit = limit;
+    co_return co_await api().payments().getConnectedStarRefBots(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_ConnectedStarRefBots>>
+TelegramClient::get_connected_star_ref_bot(
+    const std::string& peer, const std::string& bot_peer) {
+    api::payments_getConnectedStarRefBot req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_connected_star_ref_bot");
+    co_return co_await api().payments().getConnectedStarRefBot(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_SuggestedStarRefBots>>
+TelegramClient::get_suggested_star_ref_bots(
+    const std::string& peer,
+    const std::string& offset,
+    int32_t limit,
+    bool order_by_revenue,
+    bool order_by_date) {
+    api::payments_getSuggestedStarRefBots req;
+    req.order_by_revenue = order_by_revenue;
+    req.order_by_date = order_by_date;
+    req.peer = co_await resolve_peer_async(peer);
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().payments().getSuggestedStarRefBots(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_ConnectedStarRefBots>>
+TelegramClient::connect_star_ref_bot(const std::string& peer, const std::string& bot_peer) {
+    api::payments_connectStarRefBot req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.bot = co_await resolve_input_user_async(bot_peer, "connect_star_ref_bot");
+    co_return co_await api().payments().connectStarRefBot(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_ConnectedStarRefBots>>
+TelegramClient::edit_connected_star_ref_bot(
+    const std::string& peer, const std::string& link, bool revoked) {
+    api::payments_editConnectedStarRefBot req;
+    req.revoked = revoked;
+    req.peer = co_await resolve_peer_async(peer);
+    req.link = link;
+    co_return co_await api().payments().editConnectedStarRefBot(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftUpgradePreview>>
+TelegramClient::get_star_gift_upgrade_preview(int64_t gift_id) {
+    api::payments_getStarGiftUpgradePreview req;
+    req.gift_id = gift_id;
+    co_return co_await api().payments().getStarGiftUpgradePreview(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::upgrade_star_gift(
+    std::shared_ptr<api::IInputSavedStarGift> stargift, bool keep_original_details) {
+    api::payments_upgradeStarGift req;
+    req.keep_original_details = keep_original_details;
+    req.stargift = std::move(stargift);
+    co_return co_await api().payments().upgradeStarGift(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::transfer_star_gift(
+    std::shared_ptr<api::IInputSavedStarGift> stargift, const std::string& to_peer) {
+    api::payments_transferStarGift req;
+    req.stargift = std::move(stargift);
+    req.to_id = co_await resolve_peer_async(to_peer);
+    co_return co_await api().payments().transferStarGift(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_UniqueStarGift>> TelegramClient::get_unique_star_gift(
+    const std::string& slug) {
+    api::payments_getUniqueStarGift req;
+    req.slug = slug;
+    co_return co_await api().payments().getUniqueStarGift(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_SavedStarGifts>> TelegramClient::get_saved_star_gifts(
+    const std::string& peer,
+    const std::string& offset,
+    int32_t limit,
+    std::optional<int32_t> collection_id,
+    bool exclude_unsaved,
+    bool exclude_saved,
+    bool exclude_unlimited,
+    bool exclude_unique,
+    bool sort_by_value,
+    bool exclude_upgradable,
+    bool exclude_unupgradable,
+    bool peer_color_available,
+    bool exclude_hosted) {
+    api::payments_getSavedStarGifts req;
+    req.exclude_unsaved = exclude_unsaved;
+    req.exclude_saved = exclude_saved;
+    req.exclude_unlimited = exclude_unlimited;
+    req.exclude_unique = exclude_unique;
+    req.sort_by_value = sort_by_value;
+    req.exclude_upgradable = exclude_upgradable;
+    req.exclude_unupgradable = exclude_unupgradable;
+    req.peer_color_available = peer_color_available;
+    req.exclude_hosted = exclude_hosted;
+    req.peer = co_await resolve_peer_async(peer);
+    req.collection_id = collection_id;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().payments().getSavedStarGifts(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_SavedStarGifts>> TelegramClient::get_saved_star_gift(
+    const std::vector<std::shared_ptr<api::IInputSavedStarGift>>& stargifts) {
+    api::payments_getSavedStarGift req;
+    req.stargift = stargifts;
+    co_return co_await api().payments().getSavedStarGift(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftWithdrawalUrl>>
+TelegramClient::get_star_gift_withdrawal_url(
+    std::shared_ptr<api::IInputSavedStarGift> stargift, const std::vector<uint8_t>& tmp_password) {
+    api::payments_getStarGiftWithdrawalUrl req;
+    req.stargift = std::move(stargift);
+    req.tmp_password = tmp_password;
+    co_return co_await api().payments().getStarGiftWithdrawalUrl(req);
+}
+
+awaitable<bool> TelegramClient::toggle_chat_star_gift_notifications(
+    const std::string& peer, bool enabled) {
+    api::payments_toggleChatStarGiftNotifications req;
+    req.enabled = enabled;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().payments().toggleChatStarGiftNotifications(req);
+}
+
+awaitable<bool> TelegramClient::toggle_star_gifts_pinned_to_top(
+    const std::string& peer,
+    const std::vector<std::shared_ptr<api::IInputSavedStarGift>>& stargifts) {
+    api::payments_toggleStarGiftsPinnedToTop req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.stargift = stargifts;
+    co_return co_await api().payments().toggleStarGiftsPinnedToTop(req);
+}
+
+awaitable<bool> TelegramClient::can_purchase_store(
+    std::shared_ptr<api::IInputStorePaymentPurpose> purpose) {
+    api::payments_canPurchaseStore req;
+    req.purpose = std::move(purpose);
+    co_return co_await api().payments().canPurchaseStore(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::update_star_gift_price(
+    std::shared_ptr<api::IInputSavedStarGift> stargift,
+    std::shared_ptr<api::IStarsAmount> resell_amount) {
+    api::payments_updateStarGiftPrice req;
+    req.stargift = std::move(stargift);
+    req.resell_amount = std::move(resell_amount);
+    co_return co_await api().payments().updateStarGiftPrice(req);
+}
+
+awaitable<std::shared_ptr<api::IStarGiftCollection>> TelegramClient::create_star_gift_collection(
+    const std::string& peer,
+    const std::string& title,
+    const std::vector<std::shared_ptr<api::IInputSavedStarGift>>& stargifts) {
+    api::payments_createStarGiftCollection req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.title = title;
+    req.stargift = stargifts;
+    co_return co_await api().payments().createStarGiftCollection(req);
+}
+
+awaitable<std::shared_ptr<api::IStarGiftCollection>> TelegramClient::update_star_gift_collection(
+    const std::string& peer,
+    int32_t collection_id,
+    const std::optional<std::string>& title,
+    const std::optional<std::vector<std::shared_ptr<api::IInputSavedStarGift>>>& delete_stargift,
+    const std::optional<std::vector<std::shared_ptr<api::IInputSavedStarGift>>>& add_stargift,
+    const std::optional<std::vector<std::shared_ptr<api::IInputSavedStarGift>>>& order) {
+    api::payments_updateStarGiftCollection req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.collection_id = collection_id;
+    req.title = title;
+    req.delete_stargift = delete_stargift;
+    req.add_stargift = add_stargift;
+    req.order = order;
+    co_return co_await api().payments().updateStarGiftCollection(req);
+}
+
+awaitable<bool> TelegramClient::reorder_star_gift_collections(
+    const std::string& peer, const std::vector<int32_t>& order) {
+    api::payments_reorderStarGiftCollections req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.order = order;
+    co_return co_await api().payments().reorderStarGiftCollections(req);
+}
+
+awaitable<bool> TelegramClient::delete_star_gift_collection(
+    const std::string& peer, int32_t collection_id) {
+    api::payments_deleteStarGiftCollection req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.collection_id = collection_id;
+    co_return co_await api().payments().deleteStarGiftCollection(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftCollections>>
+TelegramClient::get_star_gift_collections(const std::string& peer, int64_t hash) {
+    api::payments_getStarGiftCollections req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.hash = hash;
+    co_return co_await api().payments().getStarGiftCollections(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_UniqueStarGiftValueInfo>>
+TelegramClient::get_unique_star_gift_value_info(const std::string& slug) {
+    api::payments_getUniqueStarGiftValueInfo req;
+    req.slug = slug;
+    co_return co_await api().payments().getUniqueStarGiftValueInfo(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_CheckCanSendGiftResult>>
+TelegramClient::check_can_send_gift(int64_t gift_id) {
+    api::payments_checkCanSendGift req;
+    req.gift_id = gift_id;
+    co_return co_await api().payments().checkCanSendGift(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftAuctionState>>
+TelegramClient::get_star_gift_auction_state(
+    std::shared_ptr<api::IInputStarGiftAuction> auction, int32_t version) {
+    api::payments_getStarGiftAuctionState req;
+    req.auction = std::move(auction);
+    req.version = version;
+    co_return co_await api().payments().getStarGiftAuctionState(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftAuctionAcquiredGifts>>
+TelegramClient::get_star_gift_auction_acquired_gifts(int64_t gift_id) {
+    api::payments_getStarGiftAuctionAcquiredGifts req;
+    req.gift_id = gift_id;
+    co_return co_await api().payments().getStarGiftAuctionAcquiredGifts(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftActiveAuctions>>
+TelegramClient::get_star_gift_active_auctions(int64_t hash) {
+    api::payments_getStarGiftActiveAuctions req;
+    req.hash = hash;
+    co_return co_await api().payments().getStarGiftActiveAuctions(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::resolve_star_gift_offer(
+    int32_t offer_msg_id, bool decline) {
+    api::payments_resolveStarGiftOffer req;
+    req.decline = decline;
+    req.offer_msg_id = offer_msg_id;
+    co_return co_await api().payments().resolveStarGiftOffer(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_star_gift_offer(
+    const std::string& peer,
+    const std::string& slug,
+    std::shared_ptr<api::IStarsAmount> price,
+    int32_t duration,
+    std::optional<int64_t> allow_paid_stars) {
+    api::payments_sendStarGiftOffer req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.slug = slug;
+    req.price = std::move(price);
+    req.duration = duration;
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.allow_paid_stars = allow_paid_stars;
+    co_return co_await api().payments().sendStarGiftOffer(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_StarGiftUpgradeAttributes>>
+TelegramClient::get_star_gift_upgrade_attributes(int64_t gift_id) {
+    api::payments_getStarGiftUpgradeAttributes req;
+    req.gift_id = gift_id;
+    co_return co_await api().payments().getStarGiftUpgradeAttributes(req);
+}
+
+awaitable<std::shared_ptr<api::Ipayments_SavedStarGifts>> TelegramClient::get_craft_star_gifts(
+    int64_t gift_id, const std::string& offset, int32_t limit) {
+    api::payments_getCraftStarGifts req;
+    req.gift_id = gift_id;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().payments().getCraftStarGifts(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::craft_star_gift(
+    const std::vector<std::shared_ptr<api::IInputSavedStarGift>>& stargifts) {
+    api::payments_craftStarGift req;
+    req.stargift = stargifts;
+    co_return co_await api().payments().craftStarGift(req);
+}
+
+awaitable<bool> TelegramClient::report_peer_spam(const std::string& peer) {
+    api::messages_reportSpam req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().reportSpam(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_PeerSettings>> TelegramClient::get_peer_settings(
+    const std::string& peer) {
+    api::messages_getPeerSettings req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().getPeerSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AffectedMessages>> TelegramClient::read_message_contents(
+    const std::vector<int32_t>& msg_ids) {
+    api::messages_readMessageContents req;
+    req.id = msg_ids;
+    co_return co_await api().messages().readMessageContents(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_WebPagePreview>> TelegramClient::get_web_page_preview(
+    const std::string& message, const MessageSendOptions& opts) {
+    api::messages_getWebPagePreview req;
+    populate_text_and_entities(message, opts, req.message, req.entities);
+    co_return co_await api().messages().getWebPagePreview(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_WebPage>> TelegramClient::get_web_page(
+    const std::string& url, int32_t hash) {
+    api::messages_getWebPage req;
+    req.url = url;
+    req.hash = hash;
+    co_return co_await api().messages().getWebPage(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_StickerSetInstallResult>>
+TelegramClient::install_sticker_set(const std::string& short_name, bool archived) {
+    api::messages_installStickerSet req;
+    req.stickerset = make_input_sticker_set(short_name);
+    req.archived = archived;
+    co_return co_await api().messages().installStickerSet(req);
+}
+
+awaitable<bool> TelegramClient::uninstall_sticker_set(const std::string& short_name) {
+    api::messages_uninstallStickerSet req;
+    req.stickerset = make_input_sticker_set(short_name);
+    co_return co_await api().messages().uninstallStickerSet(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::start_bot(
+    const std::string& bot_peer, const std::string& peer, const std::string& start_param) {
+    api::messages_startBot req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "start_bot");
+    req.peer = co_await resolve_peer_async(peer);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.start_param = start_param;
+    co_return co_await api().messages().startBot(req);
+}
+
+awaitable<bool> TelegramClient::edit_chat_admin(
+    int64_t chat_id, const std::string& user_peer, bool is_admin) {
+    api::messages_editChatAdmin req;
+    req.chat_id = chat_id;
+    req.user_id = co_await resolve_input_user_async(user_peer, "edit_chat_admin");
+    req.is_admin = is_admin;
+    co_return co_await api().messages().editChatAdmin(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_MessageEditData>> TelegramClient::get_message_edit_data(
+    const std::string& peer, int32_t msg_id) {
+    api::messages_getMessageEditData req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    co_return co_await api().messages().getMessageEditData(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_BotCallbackAnswer>>
+TelegramClient::get_bot_callback_answer(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::optional<std::vector<uint8_t>>& data,
+    bool game,
+    const std::string& password) {
+    api::messages_getBotCallbackAnswer req;
+    req.game = game;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.data = data;
+    if (!password.empty()) {
+        req.password = co_await build_srp_password_async(password);
+    }
+    co_return co_await api().messages().getBotCallbackAnswer(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_all_drafts() {
+    api::messages_getAllDrafts req;
+    co_return co_await api().messages().getAllDrafts(req);
+}
+
+awaitable<bool> TelegramClient::clear_all_drafts() {
+    api::messages_clearAllDrafts req;
+    co_return co_await api().messages().clearAllDrafts(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_FeaturedStickers>>
+TelegramClient::get_featured_stickers(int64_t hash) {
+    api::messages_getFeaturedStickers req;
+    req.hash = hash;
+    co_return co_await api().messages().getFeaturedStickers(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_FavedStickers>> TelegramClient::get_faved_stickers(
+    int64_t hash) {
+    api::messages_getFavedStickers req;
+    req.hash = hash;
+    co_return co_await api().messages().getFavedStickers(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IStickerSetCovered>>>
+TelegramClient::get_attached_document_stickers(const std::shared_ptr<api::IDocument>& doc) {
+    api::messages_getAttachedStickers req;
+    auto media = std::make_shared<api::inputStickeredMediaDocument>();
+    media->id = make_input_document(doc, "get_attached_document_stickers");
+    req.media = std::move(media);
+    co_return co_await api().messages().getAttachedStickers(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IStickerSetCovered>>>
+TelegramClient::get_attached_photo_stickers(const std::shared_ptr<api::IPhoto>& photo) {
+    api::messages_getAttachedStickers req;
+    auto media = std::make_shared<api::inputStickeredMediaPhoto>();
+    media->id = make_input_photo(photo, "get_attached_photo_stickers");
+    req.media = std::move(media);
+    co_return co_await api().messages().getAttachedStickers(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::set_game_score(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::string& user_peer,
+    int32_t score,
+    bool edit_message,
+    bool force) {
+    api::messages_setGameScore req;
+    req.edit_message = edit_message;
+    req.force = force;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.user_id = co_await resolve_input_user_async(user_peer, "set_game_score");
+    req.score = score;
+    co_return co_await api().messages().setGameScore(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_HighScores>> TelegramClient::get_game_high_scores(
+    const std::string& peer, int32_t msg_id, const std::string& user_peer) {
+    api::messages_getGameHighScores req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.user_id = co_await resolve_input_user_async(user_peer, "get_game_high_scores");
+    co_return co_await api().messages().getGameHighScores(req);
+}
+
+awaitable<bool> TelegramClient::set_bot_shipping_results(
+    int64_t query_id,
+    const std::optional<std::vector<std::shared_ptr<api::IShippingOption>>>& shipping_options,
+    const std::optional<std::string>& error) {
+    api::messages_setBotShippingResults req;
+    req.query_id = query_id;
+    req.shipping_options = shipping_options;
+    req.error = error;
+    co_return co_await api().messages().setBotShippingResults(req);
+}
+
+awaitable<bool> TelegramClient::set_bot_precheckout_results(
+    int64_t query_id, bool success, const std::optional<std::string>& error) {
+    api::messages_setBotPrecheckoutResults req;
+    req.success = success;
+    req.query_id = query_id;
+    req.error = error;
+    co_return co_await api().messages().setBotPrecheckoutResults(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_screenshot_notification(
+    const std::string& peer, int32_t reply_to_msg_id) {
+    api::messages_sendScreenshotNotification req;
+    req.peer = co_await resolve_peer_async(peer);
+    auto reply_to = std::make_shared<api::inputReplyToMessage>();
+    reply_to->reply_to_msg_id = reply_to_msg_id;
+    req.reply_to = std::move(reply_to);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    co_return co_await api().messages().sendScreenshotNotification(req);
+}
+
+awaitable<std::shared_ptr<api::IChatOnlines>> TelegramClient::get_chat_onlines(
+    const std::string& peer) {
+    api::messages_getOnlines req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().getOnlines(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::get_scheduled_messages(
+    const std::string& peer, const std::vector<int32_t>& msg_ids) {
+    api::messages_getScheduledMessages req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_ids;
+    co_return co_await api().messages().getScheduledMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_VotesList>> TelegramClient::get_poll_votes(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::optional<std::vector<uint8_t>>& option,
+    const std::optional<std::string>& offset,
+    int32_t limit) {
+    api::messages_getPollVotes req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.option = option;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().messages().getPollVotes(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AvailableReactions>>
+TelegramClient::get_available_reactions(int32_t hash) {
+    api::messages_getAvailableReactions req;
+    req.hash = hash;
+    co_return co_await api().messages().getAvailableReactions(req);
+}
+
+awaitable<bool> TelegramClient::set_default_reaction(std::shared_ptr<api::IReaction> reaction) {
+    api::messages_setDefaultReaction req;
+    req.reaction = std::move(reaction);
+    co_return co_await api().messages().setDefaultReaction(req);
+}
+
+awaitable<bool> TelegramClient::rate_transcribed_audio(
+    const std::string& peer, int32_t msg_id, int64_t transcription_id, bool good) {
+    api::messages_rateTranscribedAudio req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.transcription_id = transcription_id;
+    req.good = good;
+    co_return co_await api().messages().rateTranscribedAudio(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AllStickers>> TelegramClient::get_emoji_stickers(
+    int64_t hash) {
+    api::messages_getEmojiStickers req;
+    req.hash = hash;
+    co_return co_await api().messages().getEmojiStickers(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiList>> TelegramClient::search_custom_emoji(
+    const std::string& emoticon, int64_t hash) {
+    api::messages_searchCustomEmoji req;
+    req.emoticon = emoticon;
+    req.hash = hash;
+    co_return co_await api().messages().searchCustomEmoji(req);
+}
+
+awaitable<bool> TelegramClient::set_default_history_ttl(int32_t period_seconds) {
+    api::messages_setDefaultHistoryTTL req;
+    req.period = period_seconds;
+    co_return co_await api().messages().setDefaultHistoryTTL(req);
+}
+
+awaitable<std::shared_ptr<api::IDefaultHistoryTTL>> TelegramClient::get_default_history_ttl() {
+    api::messages_getDefaultHistoryTTL req;
+    co_return co_await api().messages().getDefaultHistoryTTL(req);
+}
+
+awaitable<bool> TelegramClient::toggle_peer_translations(const std::string& peer, bool disabled) {
+    api::messages_togglePeerTranslations req;
+    req.disabled = disabled;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().togglePeerTranslations(req);
+}
+
+awaitable<std::shared_ptr<api::IOutboxReadDate>> TelegramClient::get_outbox_read_date(
+    const std::string& peer, int32_t msg_id) {
+    api::messages_getOutboxReadDate req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().messages().getOutboxReadDate(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_QuickReplies>> TelegramClient::get_quick_replies(
+    int64_t hash) {
+    api::messages_getQuickReplies req;
+    req.hash = hash;
+    co_return co_await api().messages().getQuickReplies(req);
+}
+
+awaitable<bool> TelegramClient::check_quick_reply_shortcut(const std::string& shortcut) {
+    api::messages_checkQuickReplyShortcut req;
+    req.shortcut = shortcut;
+    co_return co_await api().messages().checkQuickReplyShortcut(req);
+}
+
+awaitable<bool> TelegramClient::edit_quick_reply_shortcut(
+    int32_t shortcut_id, const std::string& shortcut) {
+    api::messages_editQuickReplyShortcut req;
+    req.shortcut_id = shortcut_id;
+    req.shortcut = shortcut;
+    co_return co_await api().messages().editQuickReplyShortcut(req);
+}
+
+awaitable<bool> TelegramClient::delete_quick_reply_shortcut(int32_t shortcut_id) {
+    api::messages_deleteQuickReplyShortcut req;
+    req.shortcut_id = shortcut_id;
+    co_return co_await api().messages().deleteQuickReplyShortcut(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_quick_reply_messages(
+    const std::string& peer, int32_t shortcut_id, const std::vector<int32_t>& msg_ids) {
+    api::messages_sendQuickReplyMessages req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.shortcut_id = shortcut_id;
+    req.id = msg_ids;
+    req.random_id.reserve(msg_ids.size());
+    for (size_t i = 0; i < msg_ids.size(); ++i) {
+        req.random_id.push_back(static_cast<int64_t>(crypto::random_uint64()));
+    }
+    co_return co_await api().messages().sendQuickReplyMessages(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_quick_reply_messages(
+    int32_t shortcut_id, const std::vector<int32_t>& msg_ids) {
+    api::messages_deleteQuickReplyMessages req;
+    req.shortcut_id = shortcut_id;
+    req.id = msg_ids;
+    co_return co_await api().messages().deleteQuickReplyMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AvailableEffects>>
+TelegramClient::get_available_effects(int32_t hash) {
+    api::messages_getAvailableEffects req;
+    req.hash = hash;
+    co_return co_await api().messages().getAvailableEffects(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_fact_check(
+    const std::string& peer, int32_t msg_id, const std::string& text_html) {
+    api::messages_editFactCheck req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.text = make_text_with_entities_from_html(text_html);
+    co_return co_await api().messages().editFactCheck(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_fact_check(
+    const std::string& peer, int32_t msg_id) {
+    api::messages_deleteFactCheck req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().messages().deleteFactCheck(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IInputDialogPeer>>>
+TelegramClient::resolve_dialog_peers_async(const std::vector<std::string>& peers) {
+    std::vector<std::shared_ptr<api::IInputDialogPeer>> out;
+    out.reserve(peers.size());
+    for (const auto& p : peers) {
+        out.push_back(make_input_dialog_peer(co_await resolve_peer_async(p)));
+    }
+    co_return out;
+}
+
+awaitable<std::shared_ptr<api::Iauth_FirebasePnvIntent>>
+TelegramClient::init_firebase_pnv_login(
+    int32_t api_id,
+    const std::string& api_hash,
+    const std::optional<std::vector<int64_t>>& except_ids) {
+    api::auth_initFirebasePnvLogin req;
+    req.except_ids = except_ids;
+    req.api_id = api_id;
+    req.api_hash = api_hash;
+    co_return co_await api().auth().initFirebasePnvLogin(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_Authorization>>
+TelegramClient::finish_firebase_pnv_login(const std::string& google_token) {
+    api::auth_finishFirebasePnvLogin req;
+    req.google_token = google_token;
+    co_return co_await api().auth().finishFirebasePnvLogin(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_Authorization>> TelegramClient::firebase_pnv_sign_up(
+    const std::string& first_name, const std::string& last_name, bool no_joined_notifications) {
+    api::auth_firebasePnvSignUp req;
+    req.no_joined_notifications = no_joined_notifications;
+    req.first_name = first_name;
+    req.last_name = last_name;
+    co_return co_await api().auth().firebasePnvSignUp(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IReceivedNotifyMessage>>>
+TelegramClient::received_messages(int32_t max_id) {
+    api::messages_receivedMessages req;
+    req.max_id = max_id;
+    co_return co_await api().messages().receivedMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Chats>> TelegramClient::get_chats_by_ids(
+    const std::vector<int64_t>& chat_ids) {
+    api::messages_getChats req;
+    req.id = chat_ids;
+    co_return co_await api().messages().getChats(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_InvitedUsers>> TelegramClient::add_basic_chat_user(
+    int64_t chat_id, const std::string& user_peer, int32_t fwd_limit) {
+    api::messages_addChatUser req;
+    req.chat_id = chat_id;
+    req.user_id = co_await resolve_input_user_async(user_peer, "add_basic_chat_user");
+    req.fwd_limit = fwd_limit;
+    co_return co_await api().messages().addChatUser(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_DhConfig>> TelegramClient::get_dh_config(
+    int32_t version, int32_t random_length) {
+    api::messages_getDhConfig req;
+    req.version = version;
+    req.random_length = random_length;
+    co_return co_await api().messages().getDhConfig(req);
+}
+
+awaitable<std::shared_ptr<api::IEncryptedChat>> TelegramClient::request_encryption(
+    const std::string& user_peer, int32_t random_id, const std::vector<uint8_t>& g_a) {
+    api::messages_requestEncryption req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "request_encryption");
+    req.random_id = random_id;
+    req.g_a = g_a;
+    co_return co_await api().messages().requestEncryption(req);
+}
+
+awaitable<std::shared_ptr<api::IEncryptedChat>> TelegramClient::accept_encryption(
+    int32_t chat_id,
+    int64_t access_hash,
+    const std::vector<uint8_t>& g_b,
+    int64_t key_fingerprint) {
+    api::messages_acceptEncryption req;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    req.g_b = g_b;
+    req.key_fingerprint = key_fingerprint;
+    co_return co_await api().messages().acceptEncryption(req);
+}
+
+awaitable<bool> TelegramClient::discard_encryption(int32_t chat_id, bool delete_history) {
+    api::messages_discardEncryption req;
+    req.delete_history = delete_history;
+    req.chat_id = chat_id;
+    co_return co_await api().messages().discardEncryption(req);
+}
+
+awaitable<bool> TelegramClient::set_encrypted_typing(
+    int32_t chat_id, int64_t access_hash, bool typing) {
+    api::messages_setEncryptedTyping req;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    req.typing = typing;
+    co_return co_await api().messages().setEncryptedTyping(req);
+}
+
+awaitable<bool> TelegramClient::read_encrypted_history(
+    int32_t chat_id, int64_t access_hash, int32_t max_date) {
+    api::messages_readEncryptedHistory req;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    req.max_date = max_date;
+    co_return co_await api().messages().readEncryptedHistory(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SentEncryptedMessage>>
+TelegramClient::send_encrypted_message(
+    int32_t chat_id, int64_t access_hash, const std::vector<uint8_t>& data, bool silent) {
+    api::messages_sendEncrypted req;
+    req.silent = silent;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.data = data;
+    co_return co_await api().messages().sendEncrypted(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SentEncryptedMessage>>
+TelegramClient::send_encrypted_file(
+    int32_t chat_id,
+    int64_t access_hash,
+    const std::vector<uint8_t>& data,
+    std::shared_ptr<api::IInputEncryptedFile> file,
+    bool silent) {
+    api::messages_sendEncryptedFile req;
+    req.silent = silent;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.data = data;
+    req.file = std::move(file);
+    co_return co_await api().messages().sendEncryptedFile(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SentEncryptedMessage>>
+TelegramClient::send_encrypted_service(
+    int32_t chat_id, int64_t access_hash, const std::vector<uint8_t>& data) {
+    api::messages_sendEncryptedService req;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.data = data;
+    co_return co_await api().messages().sendEncryptedService(req);
+}
+
+awaitable<std::vector<int64_t>> TelegramClient::received_queue(int32_t max_qts) {
+    api::messages_receivedQueue req;
+    req.max_qts = max_qts;
+    co_return co_await api().messages().receivedQueue(req);
+}
+
+awaitable<bool> TelegramClient::report_encrypted_spam(int32_t chat_id, int64_t access_hash) {
+    api::messages_reportEncryptedSpam req;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    co_return co_await api().messages().reportEncryptedSpam(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Stickers>> TelegramClient::get_stickers_by_emoticon(
+    const std::string& emoticon, int64_t hash) {
+    api::messages_getStickers req;
+    req.emoticon = emoticon;
+    req.hash = hash;
+    co_return co_await api().messages().getStickers(req);
+}
+
+awaitable<bool> TelegramClient::reorder_sticker_sets(
+    const std::vector<int64_t>& order, bool masks, bool emojis) {
+    api::messages_reorderStickerSets req;
+    req.masks = masks;
+    req.emojis = emojis;
+    req.order = order;
+    co_return co_await api().messages().reorderStickerSets(req);
+}
+
+awaitable<std::shared_ptr<api::IDocument>> TelegramClient::get_document_by_hash(
+    const std::vector<uint8_t>& sha256, int64_t size, const std::string& mime_type) {
+    api::messages_getDocumentByHash req;
+    req.sha256 = sha256;
+    req.size = size;
+    req.mime_type = mime_type;
+    co_return co_await api().messages().getDocumentByHash(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_PeerDialogs>> TelegramClient::get_peer_dialogs(
+    const std::vector<std::string>& peers) {
+    api::messages_getPeerDialogs req;
+    req.peers = co_await resolve_dialog_peers_async(peers);
+    co_return co_await api().messages().getPeerDialogs(req);
+}
+
+awaitable<bool> TelegramClient::read_featured_stickers(const std::vector<int64_t>& ids) {
+    api::messages_readFeaturedStickers req;
+    req.id = ids;
+    co_return co_await api().messages().readFeaturedStickers(req);
+}
+
+awaitable<bool> TelegramClient::save_recent_sticker(
+    const std::shared_ptr<api::IDocument>& sticker, bool unsave, bool attached) {
+    api::messages_saveRecentSticker req;
+    req.attached = attached;
+    req.id = make_input_document(sticker, "save_recent_sticker");
+    req.unsave = unsave;
+    co_return co_await api().messages().saveRecentSticker(req);
+}
+
+awaitable<bool> TelegramClient::clear_recent_stickers(bool attached) {
+    api::messages_clearRecentStickers req;
+    req.attached = attached;
+    co_return co_await api().messages().clearRecentStickers(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_ArchivedStickers>> TelegramClient::get_archived_stickers(
+    int64_t offset_id, int32_t limit, bool masks, bool emojis) {
+    api::messages_getArchivedStickers req;
+    req.masks = masks;
+    req.emojis = emojis;
+    req.offset_id = offset_id;
+    req.limit = limit;
+    co_return co_await api().messages().getArchivedStickers(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AllStickers>> TelegramClient::get_mask_stickers(
+    int64_t hash) {
+    api::messages_getMaskStickers req;
+    req.hash = hash;
+    co_return co_await api().messages().getMaskStickers(req);
+}
+
+awaitable<bool> TelegramClient::set_inline_game_score(
+    std::shared_ptr<api::IInputBotInlineMessageID> id,
+    const std::string& user_peer,
+    int32_t score,
+    bool edit_message,
+    bool force) {
+    api::messages_setInlineGameScore req;
+    req.edit_message = edit_message;
+    req.force = force;
+    req.id = std::move(id);
+    req.user_id = co_await resolve_input_user_async(user_peer, "set_inline_game_score");
+    req.score = score;
+    co_return co_await api().messages().setInlineGameScore(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_HighScores>> TelegramClient::get_inline_game_high_scores(
+    std::shared_ptr<api::IInputBotInlineMessageID> id, const std::string& user_peer) {
+    api::messages_getInlineGameHighScores req;
+    req.id = std::move(id);
+    req.user_id = co_await resolve_input_user_async(user_peer, "get_inline_game_high_scores");
+    co_return co_await api().messages().getInlineGameHighScores(req);
+}
+
+awaitable<bool> TelegramClient::reorder_pinned_dialogs(
+    const std::vector<std::string>& order_peers, int32_t folder_id, bool force) {
+    api::messages_reorderPinnedDialogs req;
+    req.force = force;
+    req.folder_id = folder_id;
+    req.order = co_await resolve_dialog_peers_async(order_peers);
+    co_return co_await api().messages().reorderPinnedDialogs(req);
+}
+
+awaitable<std::shared_ptr<api::IMessageMedia>> TelegramClient::upload_media(
+    const std::string& peer,
+    std::shared_ptr<api::IInputMedia> media,
+    const std::optional<std::string>& business_connection_id) {
+    api::messages_uploadMedia req;
+    req.business_connection_id = business_connection_id;
+    req.peer = co_await resolve_peer_async(peer);
+    req.media = std::move(media);
+    co_return co_await api().messages().uploadMedia(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::get_recent_locations(
+    const std::string& peer, int32_t limit, int64_t hash) {
+    api::messages_getRecentLocations req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().messages().getRecentLocations(req);
+}
+
+awaitable<std::shared_ptr<api::IEncryptedFile>> TelegramClient::upload_encrypted_file(
+    int32_t chat_id, int64_t access_hash, std::shared_ptr<api::IInputEncryptedFile> file) {
+    api::messages_uploadEncryptedFile req;
+    req.peer = make_input_encrypted_chat(chat_id, access_hash);
+    req.file = std::move(file);
+    co_return co_await api().messages().uploadEncryptedFile(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_FoundStickerSets>> TelegramClient::search_sticker_sets(
+    const std::string& query, int64_t hash, bool exclude_featured) {
+    api::messages_searchStickerSets req;
+    req.exclude_featured = exclude_featured;
+    req.q = query;
+    req.hash = hash;
+    co_return co_await api().messages().searchStickerSets(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IMessageRange>>> TelegramClient::get_split_ranges() {
+    api::messages_getSplitRanges req;
+    co_return co_await api().messages().getSplitRanges(req);
+}
+
+awaitable<bool> TelegramClient::mark_dialog_unread(
+    const std::string& peer, bool unread, const std::optional<std::string>& parent_peer) {
+    api::messages_markDialogUnread req;
+    req.unread = unread;
+    if (parent_peer.has_value() && !parent_peer->empty()) {
+        req.parent_peer = co_await resolve_peer_async(*parent_peer);
+    }
+    req.peer = make_input_dialog_peer(co_await resolve_peer_async(peer));
+    co_return co_await api().messages().markDialogUnread(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IDialogPeer>>> TelegramClient::get_dialog_unread_marks(
+    const std::optional<std::string>& parent_peer) {
+    api::messages_getDialogUnreadMarks req;
+    if (parent_peer.has_value() && !parent_peer->empty()) {
+        req.parent_peer = co_await resolve_peer_async(*parent_peer);
+    }
+    co_return co_await api().messages().getDialogUnreadMarks(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_poll_results(
+    const std::string& peer, int32_t msg_id, int64_t poll_hash) {
+    api::messages_getPollResults req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.poll_hash = poll_hash;
+    co_return co_await api().messages().getPollResults(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiKeywordsDifference>> TelegramClient::get_emoji_keywords(
+    const std::string& lang_code) {
+    api::messages_getEmojiKeywords req;
+    req.lang_code = lang_code;
+    co_return co_await api().messages().getEmojiKeywords(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiKeywordsDifference>>
+TelegramClient::get_emoji_keywords_difference(const std::string& lang_code, int32_t from_version) {
+    api::messages_getEmojiKeywordsDifference req;
+    req.lang_code = lang_code;
+    req.from_version = from_version;
+    co_return co_await api().messages().getEmojiKeywordsDifference(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IEmojiLanguage>>>
+TelegramClient::get_emoji_keywords_languages(const std::vector<std::string>& lang_codes) {
+    api::messages_getEmojiKeywordsLanguages req;
+    req.lang_codes = lang_codes;
+    co_return co_await api().messages().getEmojiKeywordsLanguages(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiURL>> TelegramClient::get_emoji_url(
+    const std::string& lang_code) {
+    api::messages_getEmojiURL req;
+    req.lang_code = lang_code;
+    co_return co_await api().messages().getEmojiURL(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::Imessages_SearchCounter>>>
+TelegramClient::get_search_counters(
+    const std::string& peer,
+    const std::vector<std::shared_ptr<api::IMessagesFilter>>& filters,
+    const std::optional<std::string>& saved_peer,
+    std::optional<int32_t> top_msg_id) {
+    api::messages_getSearchCounters req;
+    req.peer = co_await resolve_peer_async(peer);
+    if (saved_peer.has_value() && !saved_peer->empty()) {
+        req.saved_peer_id = co_await resolve_peer_async(*saved_peer);
+    }
+    req.top_msg_id = top_msg_id;
+    req.filters = filters;
+    co_return co_await api().messages().getSearchCounters(req);
+}
+
+awaitable<std::shared_ptr<api::IUrlAuthResult>> TelegramClient::request_url_auth(
+    const std::optional<std::string>& peer,
+    std::optional<int32_t> msg_id,
+    std::optional<int32_t> button_id,
+    const std::optional<std::string>& url,
+    const std::optional<std::string>& in_app_origin) {
+    api::messages_requestUrlAuth req;
+    if (peer.has_value() && !peer->empty()) {
+        req.peer = co_await resolve_peer_async(*peer);
+    }
+    req.msg_id = msg_id;
+    req.button_id = button_id;
+    req.url = url;
+    req.in_app_origin = in_app_origin;
+    co_return co_await api().messages().requestUrlAuth(req);
+}
+
+awaitable<std::shared_ptr<api::IUrlAuthResult>> TelegramClient::accept_url_auth(
+    bool write_allowed,
+    bool share_phone_number,
+    const std::optional<std::string>& peer,
+    std::optional<int32_t> msg_id,
+    std::optional<int32_t> button_id,
+    const std::optional<std::string>& url,
+    const std::optional<std::string>& match_code,
+    std::shared_ptr<api::IInputTonConnectOauthSession> tonconnect_session) {
+    api::messages_acceptUrlAuth req;
+    req.write_allowed = write_allowed;
+    req.share_phone_number = share_phone_number;
+    if (peer.has_value() && !peer->empty()) {
+        req.peer = co_await resolve_peer_async(*peer);
+    }
+    req.msg_id = msg_id;
+    req.button_id = button_id;
+    req.url = url;
+    req.match_code = match_code;
+    if (tonconnect_session) {
+        req.tonconnect_session = std::move(tonconnect_session);
+    }
+    co_return co_await api().messages().acceptUrlAuth(req);
+}
+
+awaitable<bool> TelegramClient::toggle_sticker_sets(
+    const std::vector<std::string>& short_names, bool uninstall, bool archive, bool unarchive) {
+    api::messages_toggleStickerSets req;
+    req.uninstall = uninstall;
+    req.archive = archive;
+    req.unarchive = unarchive;
+    req.stickersets.reserve(short_names.size());
+    for (const auto& sn : short_names) {
+        req.stickersets.push_back(make_input_sticker_set(sn));
+    }
+    co_return co_await api().messages().toggleStickerSets(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IDialogFilterSuggested>>>
+TelegramClient::get_suggested_dialog_filters() {
+    api::messages_getSuggestedDialogFilters req;
+    co_return co_await api().messages().getSuggestedDialogFilters(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_FeaturedStickers>>
+TelegramClient::get_old_featured_stickers(int32_t offset, int32_t limit, int64_t hash) {
+    api::messages_getOldFeaturedStickers req;
+    req.offset = offset;
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().messages().getOldFeaturedStickers(req);
+}
+
+awaitable<bool> TelegramClient::read_discussion(
+    const std::string& peer, int32_t msg_id, int32_t read_max_id) {
+    api::messages_readDiscussion req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.read_max_id = read_max_id;
+    co_return co_await api().messages().readDiscussion(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AffectedFoundMessages>>
+TelegramClient::delete_phone_call_history(bool revoke) {
+    api::messages_deletePhoneCallHistory req;
+    req.revoke = revoke;
+    co_return co_await api().messages().deletePhoneCallHistory(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_HistoryImportParsed>>
+TelegramClient::check_history_import(const std::string& import_head) {
+    api::messages_checkHistoryImport req;
+    req.import_head = import_head;
+    co_return co_await api().messages().checkHistoryImport(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_HistoryImport>> TelegramClient::init_history_import(
+    const std::string& peer, const std::string& file_path, int32_t media_count) {
+    api::messages_initHistoryImport req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.file = co_await upload_file(file_path);
+    req.media_count = media_count;
+    co_return co_await api().messages().initHistoryImport(req);
+}
+
+awaitable<std::shared_ptr<api::IMessageMedia>> TelegramClient::upload_imported_media(
+    const std::string& peer,
+    int64_t import_id,
+    const std::string& file_name,
+    std::shared_ptr<api::IInputMedia> media) {
+    api::messages_uploadImportedMedia req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.import_id = import_id;
+    req.file_name = file_name;
+    req.media = std::move(media);
+    co_return co_await api().messages().uploadImportedMedia(req);
+}
+
+awaitable<bool> TelegramClient::start_history_import(const std::string& peer, int64_t import_id) {
+    api::messages_startHistoryImport req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.import_id = import_id;
+    co_return co_await api().messages().startHistoryImport(req);
+}
+
+awaitable<bool> TelegramClient::delete_revoked_exported_chat_invites(
+    const std::string& peer, const std::string& admin_peer) {
+    api::messages_deleteRevokedExportedChatInvites req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.admin_id = co_await resolve_input_user_async(
+        admin_peer, "delete_revoked_exported_chat_invites");
+    co_return co_await api().messages().deleteRevokedExportedChatInvites(req);
+}
+
+awaitable<bool> TelegramClient::delete_exported_chat_invite(
+    const std::string& peer, const std::string& link) {
+    api::messages_deleteExportedChatInvite req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.link = link;
+    co_return co_await api().messages().deleteExportedChatInvite(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_ChatAdminsWithInvites>>
+TelegramClient::get_admins_with_invites(const std::string& peer) {
+    api::messages_getAdminsWithInvites req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().getAdminsWithInvites(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_CheckedHistoryImportPeer>>
+TelegramClient::check_history_import_peer(const std::string& peer) {
+    api::messages_checkHistoryImportPeer req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().checkHistoryImportPeer(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::set_chat_theme(
+    const std::string& peer, std::shared_ptr<api::IInputChatTheme> theme) {
+    api::messages_setChatTheme req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.theme = std::move(theme);
+    co_return co_await api().messages().setChatTheme(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SearchResultsCalendar>>
+TelegramClient::get_search_results_calendar(
+    const std::string& peer,
+    std::shared_ptr<api::IMessagesFilter> filter,
+    int32_t offset_id,
+    int32_t offset_date,
+    const std::optional<std::string>& saved_peer) {
+    api::messages_getSearchResultsCalendar req;
+    req.peer = co_await resolve_peer_async(peer);
+    if (saved_peer.has_value() && !saved_peer->empty()) {
+        req.saved_peer_id = co_await resolve_peer_async(*saved_peer);
+    }
+    req.filter = std::move(filter);
+    req.offset_id = offset_id;
+    req.offset_date = offset_date;
+    co_return co_await api().messages().getSearchResultsCalendar(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SearchResultsPositions>>
+TelegramClient::get_search_results_positions(
+    const std::string& peer,
+    std::shared_ptr<api::IMessagesFilter> filter,
+    int32_t offset_id,
+    int32_t limit,
+    const std::optional<std::string>& saved_peer) {
+    api::messages_getSearchResultsPositions req;
+    req.peer = co_await resolve_peer_async(peer);
+    if (saved_peer.has_value() && !saved_peer->empty()) {
+        req.saved_peer_id = co_await resolve_peer_async(*saved_peer);
+    }
+    req.filter = std::move(filter);
+    req.offset_id = offset_id;
+    req.limit = limit;
+    co_return co_await api().messages().getSearchResultsPositions(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::hide_all_chat_join_requests(
+    const std::string& peer, bool approved, const std::optional<std::string>& link) {
+    api::messages_hideAllChatJoinRequests req;
+    req.approved = approved;
+    req.peer = co_await resolve_peer_async(peer);
+    req.link = link;
+    co_return co_await api().messages().hideAllChatJoinRequests(req);
+}
+
+awaitable<bool> TelegramClient::save_default_send_as(
+    const std::string& peer, const std::string& send_as_peer) {
+    api::messages_saveDefaultSendAs req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.send_as = co_await resolve_peer_async(send_as_peer);
+    co_return co_await api().messages().saveDefaultSendAs(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_messages_reactions(
+    const std::string& peer, const std::vector<int32_t>& msg_ids) {
+    api::messages_getMessagesReactions req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_ids;
+    co_return co_await api().messages().getMessagesReactions(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::get_unread_reactions(
+    const std::string& peer,
+    int32_t offset_id,
+    int32_t add_offset,
+    int32_t limit,
+    int32_t max_id,
+    int32_t min_id,
+    std::optional<int32_t> top_msg_id,
+    const std::optional<std::string>& saved_peer) {
+    api::messages_getUnreadReactions req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.top_msg_id = top_msg_id;
+    if (saved_peer.has_value() && !saved_peer->empty()) {
+        req.saved_peer_id = co_await resolve_peer_async(*saved_peer);
+    }
+    req.offset_id = offset_id;
+    req.add_offset = add_offset;
+    req.limit = limit;
+    req.max_id = max_id;
+    req.min_id = min_id;
+    co_return co_await api().messages().getUnreadReactions(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::search_sent_media(
+    const std::string& query, std::shared_ptr<api::IMessagesFilter> filter, int32_t limit) {
+    api::messages_searchSentMedia req;
+    req.q = query;
+    req.filter = std::move(filter);
+    req.limit = limit;
+    co_return co_await api().messages().searchSentMedia(req);
+}
+
+awaitable<std::shared_ptr<api::IAttachMenuBots>> TelegramClient::get_attach_menu_bots(
+    int64_t hash) {
+    api::messages_getAttachMenuBots req;
+    req.hash = hash;
+    co_return co_await api().messages().getAttachMenuBots(req);
+}
+
+awaitable<std::shared_ptr<api::IAttachMenuBotsBot>> TelegramClient::get_attach_menu_bot(
+    const std::string& bot_peer) {
+    api::messages_getAttachMenuBot req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_attach_menu_bot");
+    co_return co_await api().messages().getAttachMenuBot(req);
+}
+
+awaitable<bool> TelegramClient::toggle_bot_in_attach_menu(
+    const std::string& bot_peer, bool enabled, bool write_allowed) {
+    api::messages_toggleBotInAttachMenu req;
+    req.write_allowed = write_allowed;
+    req.bot = co_await resolve_input_user_async(bot_peer, "toggle_bot_in_attach_menu");
+    req.enabled = enabled;
+    co_return co_await api().messages().toggleBotInAttachMenu(req);
+}
+
+awaitable<std::shared_ptr<api::IWebViewResult>> TelegramClient::request_web_view(
+    const std::string& peer,
+    const std::string& bot_peer,
+    const std::string& platform,
+    const std::optional<std::string>& url,
+    const std::optional<std::string>& start_param,
+    const std::optional<std::string>& theme_params_json,
+    bool from_bot_menu,
+    bool silent,
+    bool compact,
+    bool fullscreen,
+    std::shared_ptr<api::IInputReplyTo> reply_to,
+    const std::optional<std::string>& send_as_peer) {
+    api::messages_requestWebView req;
+    req.from_bot_menu = from_bot_menu;
+    req.silent = silent;
+    req.compact = compact;
+    req.fullscreen = fullscreen;
+    req.peer = co_await resolve_peer_async(peer);
+    req.bot = co_await resolve_input_user_async(bot_peer, "request_web_view");
+    req.url = url;
+    req.start_param = start_param;
+    if (theme_params_json.has_value()) req.theme_params = make_data_json(*theme_params_json);
+    req.platform = platform;
+    if (reply_to) req.reply_to = std::move(reply_to);
+    if (send_as_peer.has_value() && !send_as_peer->empty()) {
+        req.send_as = co_await resolve_peer_async(*send_as_peer);
+    }
+    co_return co_await api().messages().requestWebView(req);
+}
+
+awaitable<bool> TelegramClient::prolong_web_view(
+    const std::string& peer,
+    const std::string& bot_peer,
+    int64_t query_id,
+    bool silent,
+    std::shared_ptr<api::IInputReplyTo> reply_to,
+    const std::optional<std::string>& send_as_peer) {
+    api::messages_prolongWebView req;
+    req.silent = silent;
+    req.peer = co_await resolve_peer_async(peer);
+    req.bot = co_await resolve_input_user_async(bot_peer, "prolong_web_view");
+    req.query_id = query_id;
+    if (reply_to) req.reply_to = std::move(reply_to);
+    if (send_as_peer.has_value() && !send_as_peer->empty()) {
+        req.send_as = co_await resolve_peer_async(*send_as_peer);
+    }
+    co_return co_await api().messages().prolongWebView(req);
+}
+
+awaitable<std::shared_ptr<api::IWebViewResult>> TelegramClient::request_simple_web_view(
+    const std::string& bot_peer,
+    const std::string& platform,
+    const std::optional<std::string>& url,
+    const std::optional<std::string>& start_param,
+    const std::optional<std::string>& theme_params_json,
+    bool from_switch_webview,
+    bool from_side_menu,
+    bool compact,
+    bool fullscreen) {
+    api::messages_requestSimpleWebView req;
+    req.from_switch_webview = from_switch_webview;
+    req.from_side_menu = from_side_menu;
+    req.compact = compact;
+    req.fullscreen = fullscreen;
+    req.bot = co_await resolve_input_user_async(bot_peer, "request_simple_web_view");
+    req.url = url;
+    req.start_param = start_param;
+    if (theme_params_json.has_value()) req.theme_params = make_data_json(*theme_params_json);
+    req.platform = platform;
+    co_return co_await api().messages().requestSimpleWebView(req);
+}
+
+awaitable<std::shared_ptr<api::IWebViewMessageSent>> TelegramClient::send_web_view_result_message(
+    const std::string& bot_query_id, std::shared_ptr<api::IInputBotInlineResult> result) {
+    api::messages_sendWebViewResultMessage req;
+    req.bot_query_id = bot_query_id;
+    req.result = std::move(result);
+    co_return co_await api().messages().sendWebViewResultMessage(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_web_view_data(
+    const std::string& bot_peer, const std::string& button_text, const std::string& data) {
+    api::messages_sendWebViewData req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "send_web_view_data");
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.button_text = button_text;
+    req.data = data;
+    co_return co_await api().messages().sendWebViewData(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_FeaturedStickers>>
+TelegramClient::get_featured_emoji_stickers(int64_t hash) {
+    api::messages_getFeaturedEmojiStickers req;
+    req.hash = hash;
+    co_return co_await api().messages().getFeaturedEmojiStickers(req);
+}
+
+awaitable<bool> TelegramClient::report_reaction(
+    const std::string& peer, int32_t msg_id, const std::string& reaction_peer) {
+    api::messages_reportReaction req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.reaction_peer = co_await resolve_peer_async(reaction_peer);
+    co_return co_await api().messages().reportReaction(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Reactions>> TelegramClient::get_top_reactions(
+    int32_t limit, int64_t hash) {
+    api::messages_getTopReactions req;
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().messages().getTopReactions(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Reactions>> TelegramClient::get_recent_reactions(
+    int32_t limit, int64_t hash) {
+    api::messages_getRecentReactions req;
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().messages().getRecentReactions(req);
+}
+
+awaitable<bool> TelegramClient::clear_recent_reactions() {
+    api::messages_clearRecentReactions req;
+    co_return co_await api().messages().clearRecentReactions(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_extended_media(
+    const std::string& peer, const std::vector<int32_t>& msg_ids) {
+    api::messages_getExtendedMedia req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_ids;
+    co_return co_await api().messages().getExtendedMedia(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_bot_requested_peer(
+    const std::string& peer,
+    int32_t button_id,
+    const std::vector<std::string>& requested_peers,
+    std::optional<int32_t> msg_id,
+    const std::optional<std::string>& webapp_req_id) {
+    api::messages_sendBotRequestedPeer req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.webapp_req_id = webapp_req_id;
+    req.button_id = button_id;
+    req.requested_peers = co_await resolve_peers_async(requested_peers);
+    co_return co_await api().messages().sendBotRequestedPeer(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_EmojiGroups>> TelegramClient::get_emoji_groups(
+    int32_t hash) {
+    api::messages_getEmojiGroups req;
+    req.hash = hash;
+    co_return co_await api().messages().getEmojiGroups(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_EmojiGroups>> TelegramClient::get_emoji_status_groups(
+    int32_t hash) {
+    api::messages_getEmojiStatusGroups req;
+    req.hash = hash;
+    co_return co_await api().messages().getEmojiStatusGroups(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_EmojiGroups>>
+TelegramClient::get_emoji_profile_photo_groups(int32_t hash) {
+    api::messages_getEmojiProfilePhotoGroups req;
+    req.hash = hash;
+    co_return co_await api().messages().getEmojiProfilePhotoGroups(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_BotApp>> TelegramClient::get_bot_app(
+    std::shared_ptr<api::IInputBotApp> app, int64_t hash) {
+    api::messages_getBotApp req;
+    req.app = std::move(app);
+    req.hash = hash;
+    co_return co_await api().messages().getBotApp(req);
+}
+
+awaitable<std::shared_ptr<api::IWebViewResult>> TelegramClient::request_app_web_view(
+    const std::string& peer,
+    std::shared_ptr<api::IInputBotApp> app,
+    const std::string& platform,
+    const std::optional<std::string>& start_param,
+    const std::optional<std::string>& theme_params_json,
+    bool write_allowed,
+    bool compact,
+    bool fullscreen) {
+    api::messages_requestAppWebView req;
+    req.write_allowed = write_allowed;
+    req.compact = compact;
+    req.fullscreen = fullscreen;
+    req.peer = co_await resolve_peer_async(peer);
+    req.app = std::move(app);
+    req.start_param = start_param;
+    if (theme_params_json.has_value()) req.theme_params = make_data_json(*theme_params_json);
+    req.platform = platform;
+    co_return co_await api().messages().requestAppWebView(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::set_chat_wall_paper(
+    const std::string& peer,
+    std::shared_ptr<api::IInputWallPaper> wallpaper,
+    std::shared_ptr<api::IWallPaperSettings> settings,
+    std::optional<int32_t> msg_id,
+    bool for_both,
+    bool revert) {
+    api::messages_setChatWallPaper req;
+    req.for_both = for_both;
+    req.revert = revert;
+    req.peer = co_await resolve_peer_async(peer);
+    if (wallpaper) req.wallpaper = std::move(wallpaper);
+    if (settings) req.settings = std::move(settings);
+    req.id = msg_id;
+    co_return co_await api().messages().setChatWallPaper(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_FoundStickerSets>>
+TelegramClient::search_emoji_sticker_sets(
+    const std::string& query, int64_t hash, bool exclude_featured) {
+    api::messages_searchEmojiStickerSets req;
+    req.exclude_featured = exclude_featured;
+    req.q = query;
+    req.hash = hash;
+    co_return co_await api().messages().searchEmojiStickerSets(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AffectedHistory>> TelegramClient::delete_saved_history(
+    const std::string& peer,
+    int32_t max_id,
+    const std::optional<std::string>& parent_peer,
+    std::optional<int32_t> min_date,
+    std::optional<int32_t> max_date) {
+    api::messages_deleteSavedHistory req;
+    if (parent_peer.has_value() && !parent_peer->empty()) {
+        req.parent_peer = co_await resolve_peer_async(*parent_peer);
+    }
+    req.peer = co_await resolve_peer_async(peer);
+    req.max_id = max_id;
+    req.min_date = min_date;
+    req.max_date = max_date;
+    co_return co_await api().messages().deleteSavedHistory(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SavedDialogs>>
+TelegramClient::get_pinned_saved_dialogs() {
+    api::messages_getPinnedSavedDialogs req;
+    co_return co_await api().messages().getPinnedSavedDialogs(req);
+}
+
+awaitable<bool> TelegramClient::toggle_saved_dialog_pin(const std::string& peer, bool pinned) {
+    api::messages_toggleSavedDialogPin req;
+    req.pinned = pinned;
+    req.peer = make_input_dialog_peer(co_await resolve_peer_async(peer));
+    co_return co_await api().messages().toggleSavedDialogPin(req);
+}
+
+awaitable<bool> TelegramClient::reorder_pinned_saved_dialogs(
+    const std::vector<std::string>& order_peers, bool force) {
+    api::messages_reorderPinnedSavedDialogs req;
+    req.force = force;
+    req.order = co_await resolve_dialog_peers_async(order_peers);
+    co_return co_await api().messages().reorderPinnedSavedDialogs(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SavedReactionTags>>
+TelegramClient::get_saved_reaction_tags(const std::optional<std::string>& peer, int64_t hash) {
+    api::messages_getSavedReactionTags req;
+    if (peer.has_value() && !peer->empty()) {
+        req.peer = co_await resolve_peer_async(*peer);
+    }
+    req.hash = hash;
+    co_return co_await api().messages().getSavedReactionTags(req);
+}
+
+awaitable<bool> TelegramClient::update_saved_reaction_tag(
+    std::shared_ptr<api::IReaction> reaction, const std::optional<std::string>& title) {
+    api::messages_updateSavedReactionTag req;
+    req.reaction = std::move(reaction);
+    req.title = title;
+    co_return co_await api().messages().updateSavedReactionTag(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Reactions>> TelegramClient::get_default_tag_reactions(
+    int64_t hash) {
+    api::messages_getDefaultTagReactions req;
+    req.hash = hash;
+    co_return co_await api().messages().getDefaultTagReactions(req);
+}
+
+awaitable<bool> TelegramClient::reorder_quick_replies(const std::vector<int32_t>& order) {
+    api::messages_reorderQuickReplies req;
+    req.order = order;
+    co_return co_await api().messages().reorderQuickReplies(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::get_quick_reply_messages(
+    int32_t shortcut_id, const std::optional<std::vector<int32_t>>& msg_ids, int64_t hash) {
+    api::messages_getQuickReplyMessages req;
+    req.shortcut_id = shortcut_id;
+    req.id = msg_ids;
+    req.hash = hash;
+    co_return co_await api().messages().getQuickReplyMessages(req);
+}
+
+awaitable<bool> TelegramClient::toggle_dialog_filter_tags(bool enabled) {
+    api::messages_toggleDialogFilterTags req;
+    req.enabled = enabled;
+    co_return co_await api().messages().toggleDialogFilterTags(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_MyStickers>> TelegramClient::get_my_stickers(
+    int64_t offset_id, int32_t limit) {
+    api::messages_getMyStickers req;
+    req.offset_id = offset_id;
+    req.limit = limit;
+    co_return co_await api().messages().getMyStickers(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_EmojiGroups>> TelegramClient::get_emoji_sticker_groups(
+    int32_t hash) {
+    api::messages_getEmojiStickerGroups req;
+    req.hash = hash;
+    co_return co_await api().messages().getEmojiStickerGroups(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IFactCheck>>> TelegramClient::get_fact_check(
+    const std::string& peer, const std::vector<int32_t>& msg_ids) {
+    api::messages_getFactCheck req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_ids;
+    co_return co_await api().messages().getFactCheck(req);
+}
+
+awaitable<std::shared_ptr<api::IWebViewResult>> TelegramClient::request_main_web_view(
+    const std::string& peer,
+    const std::string& bot_peer,
+    const std::string& platform,
+    const std::optional<std::string>& start_param,
+    const std::optional<std::string>& theme_params_json,
+    bool compact,
+    bool fullscreen) {
+    api::messages_requestMainWebView req;
+    req.compact = compact;
+    req.fullscreen = fullscreen;
+    req.peer = co_await resolve_peer_async(peer);
+    req.bot = co_await resolve_input_user_async(bot_peer, "request_main_web_view");
+    req.start_param = start_param;
+    if (theme_params_json.has_value()) req.theme_params = make_data_json(*theme_params_json);
+    req.platform = platform;
+    co_return co_await api().messages().requestMainWebView(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_paid_reaction(
+    const std::string& peer,
+    int32_t msg_id,
+    int32_t count,
+    std::shared_ptr<api::IPaidReactionPrivacy> privacy) {
+    api::messages_sendPaidReaction req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.count = count;
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    if (privacy) req.private_ = std::move(privacy);
+    co_return co_await api().messages().sendPaidReaction(req);
+}
+
+awaitable<bool> TelegramClient::toggle_paid_reaction_privacy(
+    const std::string& peer, int32_t msg_id, std::shared_ptr<api::IPaidReactionPrivacy> privacy) {
+    api::messages_togglePaidReactionPrivacy req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.private_ = std::move(privacy);
+    co_return co_await api().messages().togglePaidReactionPrivacy(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_paid_reaction_privacy() {
+    api::messages_getPaidReactionPrivacy req;
+    co_return co_await api().messages().getPaidReactionPrivacy(req);
+}
+
+awaitable<bool> TelegramClient::view_sponsored_message(const std::vector<uint8_t>& random_id) {
+    api::messages_viewSponsoredMessage req;
+    req.random_id = random_id;
+    co_return co_await api().messages().viewSponsoredMessage(req);
+}
+
+awaitable<bool> TelegramClient::click_sponsored_message(
+    const std::vector<uint8_t>& random_id, bool media, bool fullscreen) {
+    api::messages_clickSponsoredMessage req;
+    req.media = media;
+    req.fullscreen = fullscreen;
+    req.random_id = random_id;
+    co_return co_await api().messages().clickSponsoredMessage(req);
+}
+
+awaitable<std::shared_ptr<api::Ichannels_SponsoredMessageReportResult>>
+TelegramClient::report_sponsored_message(
+    const std::vector<uint8_t>& random_id, const std::vector<uint8_t>& option) {
+    api::messages_reportSponsoredMessage req;
+    req.random_id = random_id;
+    req.option = option;
+    co_return co_await api().messages().reportSponsoredMessage(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SponsoredMessages>>
+TelegramClient::get_sponsored_messages(const std::string& peer, std::optional<int32_t> msg_id) {
+    api::messages_getSponsoredMessages req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    co_return co_await api().messages().getSponsoredMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_BotPreparedInlineMessage>>
+TelegramClient::save_prepared_inline_message(
+    std::shared_ptr<api::IInputBotInlineResult> result,
+    const std::string& user_peer,
+    const std::optional<std::vector<std::shared_ptr<api::IInlineQueryPeerType>>>& peer_types) {
+    api::messages_savePreparedInlineMessage req;
+    req.result = std::move(result);
+    req.user_id = co_await resolve_input_user_async(user_peer, "save_prepared_inline_message");
+    req.peer_types = peer_types;
+    co_return co_await api().messages().savePreparedInlineMessage(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_PreparedInlineMessage>>
+TelegramClient::get_prepared_inline_message(const std::string& bot_peer, const std::string& id) {
+    api::messages_getPreparedInlineMessage req;
+    req.bot = co_await resolve_input_user_async(bot_peer, "get_prepared_inline_message");
+    req.id = id;
+    co_return co_await api().messages().getPreparedInlineMessage(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_FoundStickers>> TelegramClient::search_stickers(
+    const std::string& query,
+    const std::string& emoticon,
+    const std::vector<std::string>& lang_code,
+    int32_t offset,
+    int32_t limit,
+    int64_t hash,
+    bool emojis) {
+    api::messages_searchStickers req;
+    req.emojis = emojis;
+    req.q = query;
+    req.emoticon = emoticon;
+    req.lang_code = lang_code;
+    req.offset = offset;
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().messages().searchStickers(req);
+}
+
+awaitable<bool> TelegramClient::report_messages_delivery(
+    const std::string& peer, const std::vector<int32_t>& msg_ids, bool push) {
+    api::messages_reportMessagesDelivery req;
+    req.push = push;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_ids;
+    co_return co_await api().messages().reportMessagesDelivery(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_SavedDialogs>> TelegramClient::get_saved_dialogs_by_id(
+    const std::vector<std::string>& peers, const std::optional<std::string>& parent_peer) {
+    api::messages_getSavedDialogsByID req;
+    if (parent_peer.has_value() && !parent_peer->empty()) {
+        req.parent_peer = co_await resolve_peer_async(*parent_peer);
+    }
+    req.ids = co_await resolve_peers_async(peers);
+    co_return co_await api().messages().getSavedDialogsByID(req);
+}
+
+awaitable<bool> TelegramClient::read_saved_history(
+    const std::string& parent_peer, const std::string& peer, int32_t max_id) {
+    api::messages_readSavedHistory req;
+    req.parent_peer = co_await resolve_peer_async(parent_peer);
+    req.peer = co_await resolve_peer_async(peer);
+    req.max_id = max_id;
+    co_return co_await api().messages().readSavedHistory(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_todo_completed(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::vector<int32_t>& completed,
+    const std::vector<int32_t>& incompleted) {
+    api::messages_toggleTodoCompleted req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.completed = completed;
+    req.incompleted = incompleted;
+    co_return co_await api().messages().toggleTodoCompleted(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::append_todo_list(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::vector<std::shared_ptr<api::ITodoItem>>& list) {
+    api::messages_appendTodoList req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.list = list;
+    co_return co_await api().messages().appendTodoList(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_suggested_post_approval(
+    const std::string& peer,
+    int32_t msg_id,
+    bool reject,
+    std::optional<int32_t> schedule_date,
+    const std::optional<std::string>& reject_comment) {
+    api::messages_toggleSuggestedPostApproval req;
+    req.reject = reject;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.schedule_date = schedule_date;
+    req.reject_comment = reject_comment;
+    co_return co_await api().messages().toggleSuggestedPostApproval(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_ForumTopics>> TelegramClient::get_forum_topics_by_id(
+    const std::string& peer, const std::vector<int32_t>& topic_ids) {
+    api::messages_getForumTopicsByID req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.topics = topic_ids;
+    co_return co_await api().messages().getForumTopicsByID(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::reorder_pinned_forum_topics(
+    const std::string& peer, const std::vector<int32_t>& order, bool force) {
+    api::messages_reorderPinnedForumTopics req;
+    req.force = force;
+    req.peer = co_await resolve_peer_async(peer);
+    req.order = order;
+    co_return co_await api().messages().reorderPinnedForumTopics(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_EmojiGameInfo>> TelegramClient::get_emoji_game_info() {
+    api::messages_getEmojiGameInfo req;
+    co_return co_await api().messages().getEmojiGameInfo(req);
+}
+
+awaitable<std::shared_ptr<api::ITextWithEntities>> TelegramClient::summarize_text(
+    const std::string& peer,
+    int32_t msg_id,
+    const std::optional<std::string>& to_lang,
+    const std::optional<std::string>& tone) {
+    api::messages_summarizeText req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    req.to_lang = to_lang;
+    req.tone = tone;
+    co_return co_await api().messages().summarizeText(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_chat_creator(
+    const std::string& peer, const std::string& user_peer, const std::string& password) {
+    api::messages_editChatCreator req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.user_id = co_await resolve_input_user_async(user_peer, "edit_chat_creator");
+    req.password = co_await build_srp_password_async(password);
+    co_return co_await api().messages().editChatCreator(req);
+}
+
+awaitable<std::shared_ptr<api::IUser>> TelegramClient::get_future_chat_creator_after_leave(
+    const std::string& peer) {
+    api::messages_getFutureChatCreatorAfterLeave req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().messages().getFutureChatCreatorAfterLeave(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_chat_participant_rank(
+    const std::string& peer, const std::string& participant_peer, const std::string& rank) {
+    api::messages_editChatParticipantRank req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.participant = co_await resolve_peer_async(participant_peer);
+    req.rank = rank;
+    co_return co_await api().messages().editChatParticipantRank(req);
+}
+
+awaitable<bool> TelegramClient::decline_url_auth(const std::string& url) {
+    api::messages_declineUrlAuth req;
+    req.url = url;
+    co_return co_await api().messages().declineUrlAuth(req);
+}
+
+awaitable<bool> TelegramClient::check_url_auth_match_code(
+    const std::string& url, const std::string& match_code) {
+    api::messages_checkUrlAuthMatchCode req;
+    req.url = url;
+    req.match_code = match_code;
+    co_return co_await api().messages().checkUrlAuthMatchCode(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_ComposedMessageWithAI>>
+TelegramClient::compose_message_with_ai(
+    const std::string& html_text,
+    bool proofread,
+    bool emojify,
+    const std::optional<std::string>& translate_to_lang,
+    std::shared_ptr<api::IInputAiComposeTone> tone) {
+    api::messages_composeMessageWithAI req;
+    req.proofread = proofread;
+    req.emojify = emojify;
+    req.text = make_text_with_entities_from_html(html_text);
+    req.translate_to_lang = translate_to_lang;
+    if (tone) req.tone = std::move(tone);
+    co_return co_await api().messages().composeMessageWithAI(req);
+}
+
+awaitable<bool> TelegramClient::report_read_metrics(
+    const std::string& peer,
+    const std::vector<std::shared_ptr<api::IInputMessageReadMetric>>& metrics) {
+    api::messages_reportReadMetrics req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.metrics = metrics;
+    co_return co_await api().messages().reportReadMetrics(req);
+}
+
+awaitable<bool> TelegramClient::report_music_listen(
+    const std::shared_ptr<api::IDocument>& doc, int32_t listened_duration) {
+    api::messages_reportMusicListen req;
+    req.id = make_input_document(doc, "report_music_listen");
+    req.listened_duration = listened_duration;
+    co_return co_await api().messages().reportMusicListen(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::add_poll_answer(
+    const std::string& peer, int32_t msg_id, std::shared_ptr<api::IPollAnswer> answer) {
+    api::messages_addPollAnswer req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.answer = std::move(answer);
+    co_return co_await api().messages().addPollAnswer(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_poll_answer(
+    const std::string& peer, int32_t msg_id, const std::vector<uint8_t>& option) {
+    api::messages_deletePollAnswer req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.option = option;
+    co_return co_await api().messages().deletePollAnswer(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::get_unread_poll_votes(
+    const std::string& peer,
+    int32_t offset_id,
+    int32_t add_offset,
+    int32_t limit,
+    int32_t max_id,
+    int32_t min_id,
+    std::optional<int32_t> top_msg_id) {
+    api::messages_getUnreadPollVotes req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.top_msg_id = top_msg_id;
+    req.offset_id = offset_id;
+    req.add_offset = add_offset;
+    req.limit = limit;
+    req.max_id = max_id;
+    req.min_id = min_id;
+    co_return co_await api().messages().getUnreadPollVotes(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_AffectedHistory>> TelegramClient::read_poll_votes(
+    const std::string& peer, std::optional<int32_t> top_msg_id) {
+    api::messages_readPollVotes req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.top_msg_id = top_msg_id;
+    co_return co_await api().messages().readPollVotes(req);
+}
+
+awaitable<std::shared_ptr<api::IInputBotInlineMessageID>>
+TelegramClient::set_bot_guest_chat_result(
+    int64_t query_id, std::shared_ptr<api::IInputBotInlineResult> result) {
+    api::messages_setBotGuestChatResult req;
+    req.query_id = query_id;
+    req.result = std::move(result);
+    co_return co_await api().messages().setBotGuestChatResult(req);
+}
+
+awaitable<bool> TelegramClient::delete_participant_reactions(
+    const std::string& peer, const std::string& participant_peer) {
+    api::messages_deleteParticipantReactions req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.participant = co_await resolve_peer_async(participant_peer);
+    co_return co_await api().messages().deleteParticipantReactions(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_participant_reaction(
+    const std::string& peer, int32_t msg_id, const std::string& participant_peer) {
+    api::messages_deleteParticipantReaction req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.msg_id = msg_id;
+    req.participant = co_await resolve_peer_async(participant_peer);
+    co_return co_await api().messages().deleteParticipantReaction(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::get_personal_channel_history(
+    const std::string& user_peer, int32_t limit, int32_t max_id, int32_t min_id, int64_t hash) {
+    api::messages_getPersonalChannelHistory req;
+    req.user_id = co_await resolve_input_user_async(user_peer, "get_personal_channel_history");
+    req.limit = limit;
+    req.max_id = max_id;
+    req.min_id = min_id;
+    req.hash = hash;
+    co_return co_await api().messages().getPersonalChannelHistory(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_Messages>> TelegramClient::get_rich_message(
+    const std::string& peer, int32_t msg_id) {
+    api::messages_getRichMessage req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.id = msg_id;
+    co_return co_await api().messages().getRichMessage(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_TranslatedRichMessage>>
+TelegramClient::translate_rich_message(
+    const std::string& to_lang,
+    const std::optional<std::string>& peer,
+    const std::optional<std::vector<int32_t>>& msg_ids,
+    const std::optional<std::vector<std::shared_ptr<api::IInputRichMessage>>>& text,
+    const std::optional<std::string>& tone) {
+    api::messages_translateRichMessage req;
+    if (peer.has_value() && !peer->empty()) {
+        req.peer = co_await resolve_peer_async(*peer);
+    }
+    req.id = msg_ids;
+    req.text = text;
+    req.to_lang = to_lang;
+    req.tone = tone;
+    co_return co_await api().messages().translateRichMessage(req);
+}
+
+awaitable<std::shared_ptr<api::Imessages_ComposedRichMessageWithAI>>
+TelegramClient::compose_rich_message_with_ai(
+    std::shared_ptr<api::IInputRichMessage> text,
+    bool proofread,
+    bool emojify,
+    const std::optional<std::string>& translate_to_lang,
+    std::shared_ptr<api::IInputAiComposeTone> tone) {
+    api::messages_composeRichMessageWithAI req;
+    req.proofread = proofread;
+    req.emojify = emojify;
+    if (text) req.text = std::move(text);
+    req.translate_to_lang = translate_to_lang;
+    if (tone) req.tone = std::move(tone);
+    co_return co_await api().messages().composeRichMessageWithAI(req);
+}
+
+awaitable<std::shared_ptr<api::IWebViewResult>> TelegramClient::request_chat_join_web_view(
+    int64_t query_id,
+    const std::string& platform,
+    const std::optional<std::string>& theme_params_json) {
+    api::messages_requestChatJoinWebView req;
+    req.query_id = query_id;
+    if (theme_params_json.has_value()) req.theme_params = make_data_json(*theme_params_json);
+    req.platform = platform;
+    co_return co_await api().messages().requestChatJoinWebView(req);
+}
+
+awaitable<bool> TelegramClient::report_feed_events(
+    const std::vector<std::shared_ptr<api::IInputFeedEvent>>& events) {
+    api::messages_reportFeedEvents req;
+    req.events = events;
+    co_return co_await api().messages().reportFeedEvents(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_after_msg(
+    int64_t msg_id, std::shared_ptr<api::ITLObject> query) {
+    api::invokeAfterMsg req;
+    req.msg_id = msg_id;
+    req.query = std::move(query);
+    co_return co_await api().invokeAfterMsg(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_after_msgs(
+    const std::vector<int64_t>& msg_ids, std::shared_ptr<api::ITLObject> query) {
+    api::invokeAfterMsgs req;
+    req.msg_ids = msg_ids;
+    req.query = std::move(query);
+    co_return co_await api().invokeAfterMsgs(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_without_updates(
+    std::shared_ptr<api::ITLObject> query) {
+    api::invokeWithoutUpdates req;
+    req.query = std::move(query);
+    co_return co_await api().invokeWithoutUpdates(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_with_messages_range(
+    int32_t min_id, int32_t max_id, std::shared_ptr<api::ITLObject> query) {
+    api::invokeWithMessagesRange req;
+    auto rng = std::make_shared<api::messageRange>();
+    rng->min_id = min_id;
+    rng->max_id = max_id;
+    req.range = std::move(rng);
+    req.query = std::move(query);
+    co_return co_await api().invokeWithMessagesRange(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_with_takeout(
+    int64_t takeout_id, std::shared_ptr<api::ITLObject> query) {
+    api::invokeWithTakeout req;
+    req.takeout_id = takeout_id;
+    req.query = std::move(query);
+    co_return co_await api().invokeWithTakeout(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_with_business_connection(
+    const std::string& connection_id, std::shared_ptr<api::ITLObject> query) {
+    api::invokeWithBusinessConnection req;
+    req.connection_id = connection_id;
+    req.query = std::move(query);
+    co_return co_await api().invokeWithBusinessConnection(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_with_google_play_integrity(
+    const std::string& nonce, const std::string& token, std::shared_ptr<api::ITLObject> query) {
+    api::invokeWithGooglePlayIntegrity req;
+    req.nonce = nonce;
+    req.token = token;
+    req.query = std::move(query);
+    co_return co_await api().invokeWithGooglePlayIntegrity(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_with_apns_secret(
+    const std::string& nonce, const std::string& secret, std::shared_ptr<api::ITLObject> query) {
+    api::invokeWithApnsSecret req;
+    req.nonce = nonce;
+    req.secret = secret;
+    req.query = std::move(query);
+    co_return co_await api().invokeWithApnsSecret(req);
+}
+
+awaitable<std::shared_ptr<api::ITLObject>> TelegramClient::invoke_with_recaptcha(
+    const std::string& token, std::shared_ptr<api::ITLObject> query) {
+    api::invokeWithReCaptcha req;
+    req.token = token;
+    req.query = std::move(query);
+    co_return co_await api().invokeWithReCaptcha(req);
+}
+
+awaitable<bool> TelegramClient::save_file_part(
+    int64_t file_id, int32_t file_part, const std::vector<uint8_t>& bytes) {
+    api::upload_saveFilePart req;
+    req.file_id = file_id;
+    req.file_part = file_part;
+    req.bytes = bytes;
+    co_return co_await api().upload().saveFilePart(req);
+}
+
+awaitable<std::shared_ptr<api::Iupload_File>> TelegramClient::get_file_chunk(
+    std::shared_ptr<api::IInputFileLocation> location,
+    int64_t offset,
+    int32_t limit,
+    bool precise,
+    bool cdn_supported) {
+    api::upload_getFile req;
+    req.precise = precise;
+    req.cdn_supported = cdn_supported;
+    req.location = std::move(location);
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().upload().getFile(req);
+}
+
+awaitable<bool> TelegramClient::save_big_file_part(
+    int64_t file_id,
+    int32_t file_part,
+    int32_t file_total_parts,
+    const std::vector<uint8_t>& bytes) {
+    api::upload_saveBigFilePart req;
+    req.file_id = file_id;
+    req.file_part = file_part;
+    req.file_total_parts = file_total_parts;
+    req.bytes = bytes;
+    co_return co_await api().upload().saveBigFilePart(req);
+}
+
+awaitable<std::shared_ptr<api::Iupload_WebFile>> TelegramClient::get_web_file(
+    std::shared_ptr<api::IInputWebFileLocation> location, int32_t offset, int32_t limit) {
+    api::upload_getWebFile req;
+    req.location = std::move(location);
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().upload().getWebFile(req);
+}
+
+awaitable<std::shared_ptr<api::Iupload_CdnFile>> TelegramClient::get_cdn_file(
+    const std::vector<uint8_t>& file_token, int64_t offset, int32_t limit) {
+    api::upload_getCdnFile req;
+    req.file_token = file_token;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().upload().getCdnFile(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IFileHash>>> TelegramClient::reupload_cdn_file(
+    const std::vector<uint8_t>& file_token, const std::vector<uint8_t>& request_token) {
+    api::upload_reuploadCdnFile req;
+    req.file_token = file_token;
+    req.request_token = request_token;
+    co_return co_await api().upload().reuploadCdnFile(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IFileHash>>> TelegramClient::get_cdn_file_hashes(
+    const std::vector<uint8_t>& file_token, int64_t offset) {
+    api::upload_getCdnFileHashes req;
+    req.file_token = file_token;
+    req.offset = offset;
+    co_return co_await api().upload().getCdnFileHashes(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IFileHash>>> TelegramClient::get_file_hashes(
+    std::shared_ptr<api::IInputFileLocation> location, int64_t offset) {
+    api::upload_getFileHashes req;
+    req.location = std::move(location);
+    req.offset = offset;
+    co_return co_await api().upload().getFileHashes(req);
+}
+
+awaitable<std::shared_ptr<api::IDataJSON>> TelegramClient::get_call_config() {
+    api::phone_getCallConfig req;
+    co_return co_await api().phone().getCallConfig(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_PhoneCall>> TelegramClient::request_call(
+    const std::string& user_peer,
+    int32_t random_id,
+    const std::vector<uint8_t>& g_a_hash,
+    std::shared_ptr<api::IPhoneCallProtocol> protocol,
+    bool video) {
+    api::phone_requestCall req;
+    req.video = video;
+    req.user_id = co_await resolve_input_user_async(user_peer, "request_call");
+    req.random_id = random_id != 0 ? random_id
+        : static_cast<int32_t>(crypto::random_uint64() & 0x7fffffffU);
+    req.g_a_hash = g_a_hash;
+    req.protocol = std::move(protocol);
+    co_return co_await api().phone().requestCall(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_PhoneCall>> TelegramClient::accept_call(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::vector<uint8_t>& g_b,
+    std::shared_ptr<api::IPhoneCallProtocol> protocol) {
+    api::phone_acceptCall req;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    req.g_b = g_b;
+    req.protocol = std::move(protocol);
+    co_return co_await api().phone().acceptCall(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_PhoneCall>> TelegramClient::confirm_call(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::vector<uint8_t>& g_a,
+    int64_t key_fingerprint,
+    std::shared_ptr<api::IPhoneCallProtocol> protocol) {
+    api::phone_confirmCall req;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    req.g_a = g_a;
+    req.key_fingerprint = key_fingerprint;
+    req.protocol = std::move(protocol);
+    co_return co_await api().phone().confirmCall(req);
+}
+
+awaitable<bool> TelegramClient::received_call(int64_t call_id, int64_t access_hash) {
+    api::phone_receivedCall req;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    co_return co_await api().phone().receivedCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::discard_call(
+    int64_t call_id,
+    int64_t access_hash,
+    int32_t duration,
+    std::shared_ptr<api::IPhoneCallDiscardReason> reason,
+    int64_t connection_id,
+    bool video) {
+    api::phone_discardCall req;
+    req.video = video;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    req.duration = duration;
+    req.reason = std::move(reason);
+    req.connection_id = connection_id;
+    co_return co_await api().phone().discardCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::set_call_rating(
+    int64_t call_id,
+    int64_t access_hash,
+    int32_t rating,
+    const std::string& comment,
+    bool user_initiative) {
+    api::phone_setCallRating req;
+    req.user_initiative = user_initiative;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    req.rating = rating;
+    req.comment = comment;
+    co_return co_await api().phone().setCallRating(req);
+}
+
+awaitable<bool> TelegramClient::save_call_debug(
+    int64_t call_id, int64_t access_hash, const std::string& debug_json) {
+    api::phone_saveCallDebug req;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    req.debug = make_data_json(debug_json);
+    co_return co_await api().phone().saveCallDebug(req);
+}
+
+awaitable<bool> TelegramClient::send_call_signaling_data(
+    int64_t call_id, int64_t access_hash, const std::vector<uint8_t>& data) {
+    api::phone_sendSignalingData req;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    req.data = data;
+    co_return co_await api().phone().sendSignalingData(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::create_group_call(
+    const std::string& peer,
+    const std::optional<std::string>& title,
+    std::optional<int32_t> schedule_date,
+    bool rtmp_stream,
+    int32_t random_id) {
+    api::phone_createGroupCall req;
+    req.rtmp_stream = rtmp_stream;
+    req.peer = co_await resolve_peer_async(peer);
+    req.random_id = random_id != 0 ? random_id
+        : static_cast<int32_t>(crypto::random_uint64() & 0x7fffffffU);
+    req.title = title;
+    req.schedule_date = schedule_date;
+    co_return co_await api().phone().createGroupCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::join_group_call(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::string& join_as_peer,
+    const std::string& params_json,
+    bool muted,
+    bool video_stopped,
+    const std::optional<std::string>& invite_hash,
+    const std::optional<std::array<uint8_t, 32>>& public_key,
+    const std::optional<std::vector<uint8_t>>& block) {
+    api::phone_joinGroupCall req;
+    req.muted = muted;
+    req.video_stopped = video_stopped;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.join_as = co_await resolve_peer_async(join_as_peer);
+    req.invite_hash = invite_hash;
+    req.public_key = public_key;
+    req.block = block;
+    req.params = make_data_json(params_json);
+    co_return co_await api().phone().joinGroupCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::leave_group_call(
+    int64_t call_id, int64_t access_hash, int32_t source) {
+    api::phone_leaveGroupCall req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.source = source;
+    co_return co_await api().phone().leaveGroupCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::invite_to_group_call(
+    int64_t call_id, int64_t access_hash, const std::vector<std::string>& user_peers) {
+    api::phone_inviteToGroupCall req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.users = co_await resolve_input_users_async(user_peers, "invite_to_group_call");
+    co_return co_await api().phone().inviteToGroupCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::discard_group_call(
+    int64_t call_id, int64_t access_hash) {
+    api::phone_discardGroupCall req;
+    req.call = make_input_group_call(call_id, access_hash);
+    co_return co_await api().phone().discardGroupCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_group_call_settings(
+    int64_t call_id,
+    int64_t access_hash,
+    bool reset_invite_hash,
+    std::optional<bool> join_muted,
+    std::optional<bool> messages_enabled,
+    std::optional<int64_t> send_paid_messages_stars) {
+    api::phone_toggleGroupCallSettings req;
+    req.reset_invite_hash = reset_invite_hash;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.join_muted = join_muted;
+    req.messages_enabled = messages_enabled;
+    req.send_paid_messages_stars = send_paid_messages_stars;
+    co_return co_await api().phone().toggleGroupCallSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_GroupCall>> TelegramClient::get_group_call(
+    int64_t call_id, int64_t access_hash, int32_t limit) {
+    api::phone_getGroupCall req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.limit = limit;
+    co_return co_await api().phone().getGroupCall(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_GroupParticipants>>
+TelegramClient::get_group_call_participants(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::vector<std::string>& participant_peers,
+    const std::vector<int32_t>& sources,
+    const std::string& offset,
+    int32_t limit) {
+    api::phone_getGroupParticipants req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.ids = co_await resolve_peers_async(participant_peers);
+    req.sources = sources;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().phone().getGroupParticipants(req);
+}
+
+awaitable<std::vector<int32_t>> TelegramClient::check_group_call(
+    int64_t call_id, int64_t access_hash, const std::vector<int32_t>& sources) {
+    api::phone_checkGroupCall req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.sources = sources;
+    co_return co_await api().phone().checkGroupCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_group_call_record(
+    int64_t call_id,
+    int64_t access_hash,
+    bool start,
+    bool video,
+    const std::optional<std::string>& title,
+    std::optional<bool> video_portrait) {
+    api::phone_toggleGroupCallRecord req;
+    req.start = start;
+    req.video = video;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.title = title;
+    req.video_portrait = video_portrait;
+    co_return co_await api().phone().toggleGroupCallRecord(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_group_call_participant(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::string& participant_peer,
+    std::optional<bool> muted,
+    std::optional<int32_t> volume,
+    std::optional<bool> raise_hand,
+    std::optional<bool> video_stopped,
+    std::optional<bool> video_paused,
+    std::optional<bool> presentation_paused) {
+    api::phone_editGroupCallParticipant req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.participant = co_await resolve_peer_async(participant_peer);
+    req.muted = muted;
+    req.volume = volume;
+    req.raise_hand = raise_hand;
+    req.video_stopped = video_stopped;
+    req.video_paused = video_paused;
+    req.presentation_paused = presentation_paused;
+    co_return co_await api().phone().editGroupCallParticipant(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::edit_group_call_title(
+    int64_t call_id, int64_t access_hash, const std::string& title) {
+    api::phone_editGroupCallTitle req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.title = title;
+    co_return co_await api().phone().editGroupCallTitle(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_JoinAsPeers>> TelegramClient::get_group_call_join_as(
+    const std::string& peer) {
+    api::phone_getGroupCallJoinAs req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().phone().getGroupCallJoinAs(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_ExportedGroupCallInvite>>
+TelegramClient::export_group_call_invite(
+    int64_t call_id, int64_t access_hash, bool can_self_unmute) {
+    api::phone_exportGroupCallInvite req;
+    req.can_self_unmute = can_self_unmute;
+    req.call = make_input_group_call(call_id, access_hash);
+    co_return co_await api().phone().exportGroupCallInvite(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_group_call_start_subscription(
+    int64_t call_id, int64_t access_hash, bool subscribed) {
+    api::phone_toggleGroupCallStartSubscription req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.subscribed = subscribed;
+    co_return co_await api().phone().toggleGroupCallStartSubscription(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::start_scheduled_group_call(
+    int64_t call_id, int64_t access_hash) {
+    api::phone_startScheduledGroupCall req;
+    req.call = make_input_group_call(call_id, access_hash);
+    co_return co_await api().phone().startScheduledGroupCall(req);
+}
+
+awaitable<bool> TelegramClient::save_default_group_call_join_as(
+    const std::string& peer, const std::string& join_as_peer) {
+    api::phone_saveDefaultGroupCallJoinAs req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.join_as = co_await resolve_peer_async(join_as_peer);
+    co_return co_await api().phone().saveDefaultGroupCallJoinAs(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::join_group_call_presentation(
+    int64_t call_id, int64_t access_hash, const std::string& params_json) {
+    api::phone_joinGroupCallPresentation req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.params = make_data_json(params_json);
+    co_return co_await api().phone().joinGroupCallPresentation(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::leave_group_call_presentation(
+    int64_t call_id, int64_t access_hash) {
+    api::phone_leaveGroupCallPresentation req;
+    req.call = make_input_group_call(call_id, access_hash);
+    co_return co_await api().phone().leaveGroupCallPresentation(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_GroupCallStreamChannels>>
+TelegramClient::get_group_call_stream_channels(int64_t call_id, int64_t access_hash) {
+    api::phone_getGroupCallStreamChannels req;
+    req.call = make_input_group_call(call_id, access_hash);
+    co_return co_await api().phone().getGroupCallStreamChannels(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_GroupCallStreamRtmpUrl>>
+TelegramClient::get_group_call_stream_rtmp_url(
+    const std::string& peer, bool revoke, bool live_story) {
+    api::phone_getGroupCallStreamRtmpUrl req;
+    req.live_story = live_story;
+    req.peer = co_await resolve_peer_async(peer);
+    req.revoke = revoke;
+    co_return co_await api().phone().getGroupCallStreamRtmpUrl(req);
+}
+
+awaitable<bool> TelegramClient::save_call_log(
+    int64_t call_id, int64_t access_hash, const std::string& file_path) {
+    api::phone_saveCallLog req;
+    req.peer = make_input_phone_call(call_id, access_hash);
+    req.file = co_await upload_file(file_path);
+    co_return co_await api().phone().saveCallLog(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::create_conference_call(
+    bool muted,
+    bool video_stopped,
+    bool join,
+    int32_t random_id,
+    const std::optional<std::array<uint8_t, 32>>& public_key,
+    const std::optional<std::vector<uint8_t>>& block,
+    const std::optional<std::string>& params_json) {
+    api::phone_createConferenceCall req;
+    req.muted = muted;
+    req.video_stopped = video_stopped;
+    req.join = join;
+    req.random_id = random_id != 0 ? random_id
+        : static_cast<int32_t>(crypto::random_uint64() & 0x7fffffffU);
+    req.public_key = public_key;
+    req.block = block;
+    if (params_json.has_value()) req.params = make_data_json(*params_json);
+    co_return co_await api().phone().createConferenceCall(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_conference_call_participants(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::vector<int64_t>& ids,
+    const std::vector<uint8_t>& block,
+    bool only_left,
+    bool kick) {
+    api::phone_deleteConferenceCallParticipants req;
+    req.only_left = only_left;
+    req.kick = kick;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.ids = ids;
+    req.block = block;
+    co_return co_await api().phone().deleteConferenceCallParticipants(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_conference_call_broadcast(
+    int64_t call_id, int64_t access_hash, const std::vector<uint8_t>& block) {
+    api::phone_sendConferenceCallBroadcast req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.block = block;
+    co_return co_await api().phone().sendConferenceCallBroadcast(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::invite_conference_call_participant(
+    int64_t call_id, int64_t access_hash, const std::string& user_peer, bool video) {
+    api::phone_inviteConferenceCallParticipant req;
+    req.video = video;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.user_id = co_await resolve_input_user_async(user_peer, "invite_conference_call_participant");
+    co_return co_await api().phone().inviteConferenceCallParticipant(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::decline_conference_call_invite(
+    int32_t msg_id) {
+    api::phone_declineConferenceCallInvite req;
+    req.msg_id = msg_id;
+    co_return co_await api().phone().declineConferenceCallInvite(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_group_call_chain_blocks(
+    int64_t call_id, int64_t access_hash, int32_t sub_chain_id, int32_t offset, int32_t limit) {
+    api::phone_getGroupCallChainBlocks req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.sub_chain_id = sub_chain_id;
+    req.offset = offset;
+    req.limit = limit;
+    co_return co_await api().phone().getGroupCallChainBlocks(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::send_group_call_message(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::string& message_html,
+    std::optional<int64_t> allow_paid_stars,
+    const std::optional<std::string>& send_as_peer) {
+    api::phone_sendGroupCallMessage req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.random_id = static_cast<int64_t>(crypto::random_uint64());
+    req.message = make_text_with_entities_from_html(message_html);
+    req.allow_paid_stars = allow_paid_stars;
+    if (send_as_peer.has_value() && !send_as_peer->empty()) {
+        req.send_as = co_await resolve_peer_async(*send_as_peer);
+    }
+    co_return co_await api().phone().sendGroupCallMessage(req);
+}
+
+awaitable<bool> TelegramClient::send_group_call_encrypted_message(
+    int64_t call_id, int64_t access_hash, const std::vector<uint8_t>& encrypted_message) {
+    api::phone_sendGroupCallEncryptedMessage req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.encrypted_message = encrypted_message;
+    co_return co_await api().phone().sendGroupCallEncryptedMessage(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_group_call_messages(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::vector<int32_t>& msg_ids,
+    bool report_spam) {
+    api::phone_deleteGroupCallMessages req;
+    req.report_spam = report_spam;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.messages = msg_ids;
+    co_return co_await api().phone().deleteGroupCallMessages(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::delete_group_call_participant_messages(
+    int64_t call_id,
+    int64_t access_hash,
+    const std::string& participant_peer,
+    bool report_spam) {
+    api::phone_deleteGroupCallParticipantMessages req;
+    req.report_spam = report_spam;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.participant = co_await resolve_peer_async(participant_peer);
+    co_return co_await api().phone().deleteGroupCallParticipantMessages(req);
+}
+
+awaitable<std::shared_ptr<api::Iphone_GroupCallStars>> TelegramClient::get_group_call_stars(
+    int64_t call_id, int64_t access_hash) {
+    api::phone_getGroupCallStars req;
+    req.call = make_input_group_call(call_id, access_hash);
+    co_return co_await api().phone().getGroupCallStars(req);
+}
+
+awaitable<bool> TelegramClient::save_group_call_default_send_as(
+    int64_t call_id, int64_t access_hash, const std::string& send_as_peer) {
+    api::phone_saveDefaultSendAs req;
+    req.call = make_input_group_call(call_id, access_hash);
+    req.send_as = co_await resolve_peer_async(send_as_peer);
+    co_return co_await api().phone().saveDefaultSendAs(req);
+}
+
+awaitable<bool> TelegramClient::register_device(
+    int32_t token_type,
+    const std::string& token,
+    bool app_sandbox,
+    const std::vector<uint8_t>& secret,
+    const std::vector<int64_t>& other_uids,
+    bool no_muted) {
+    api::account_registerDevice req;
+    req.no_muted = no_muted;
+    req.token_type = token_type;
+    req.token = token;
+    req.app_sandbox = app_sandbox;
+    req.secret = secret;
+    req.other_uids = other_uids;
+    co_return co_await api().account().registerDevice(req);
+}
+
+awaitable<bool> TelegramClient::unregister_device(
+    int32_t token_type, const std::string& token, const std::vector<int64_t>& other_uids) {
+    api::account_unregisterDevice req;
+    req.token_type = token_type;
+    req.token = token;
+    req.other_uids = other_uids;
+    co_return co_await api().account().unregisterDevice(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_WallPapers>> TelegramClient::get_wallpapers(
+    int64_t hash) {
+    api::account_getWallPapers req;
+    req.hash = hash;
+    co_return co_await api().account().getWallPapers(req);
+}
+
+awaitable<bool> TelegramClient::report_peer(
+    const std::string& peer,
+    std::shared_ptr<api::IReportReason> reason,
+    const std::string& message) {
+    api::account_reportPeer req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.reason = std::move(reason);
+    req.message = message;
+    co_return co_await api().account().reportPeer(req);
+}
+
+awaitable<bool> TelegramClient::delete_account(
+    const std::string& reason, const std::string& password) {
+    api::account_deleteAccount req;
+    req.reason = reason;
+    if (!password.empty()) {
+        req.password = co_await build_srp_password_async(password);
+    }
+    co_return co_await api().account().deleteAccount(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_SentCode>> TelegramClient::send_change_phone_code(
+    const std::string& phone_number, std::shared_ptr<api::ICodeSettings> settings) {
+    api::account_sendChangePhoneCode req;
+    req.phone_number = phone_number;
+    req.settings = make_code_settings_or_default(std::move(settings));
+    co_return co_await api().account().sendChangePhoneCode(req);
+}
+
+awaitable<std::shared_ptr<api::IUser>> TelegramClient::change_phone(
+    const std::string& phone_number,
+    const std::string& phone_code_hash,
+    const std::string& phone_code) {
+    api::account_changePhone req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    req.phone_code = phone_code;
+    co_return co_await api().account().changePhone(req);
+}
+
+awaitable<bool> TelegramClient::update_device_locked(int32_t period_seconds) {
+    api::account_updateDeviceLocked req;
+    req.period = period_seconds;
+    co_return co_await api().account().updateDeviceLocked(req);
+}
+
+awaitable<bool> TelegramClient::reset_authorization(int64_t hash) {
+    api::account_resetAuthorization req;
+    req.hash = hash;
+    co_return co_await api().account().resetAuthorization(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_PasswordSettings>> TelegramClient::get_password_settings(
+    const std::string& password) {
+    api::account_getPasswordSettings req;
+    req.password = co_await build_srp_password_async(password);
+    co_return co_await api().account().getPasswordSettings(req);
+}
+
+awaitable<bool> TelegramClient::update_password_settings(
+    const std::string& password,
+    std::shared_ptr<api::Iaccount_PasswordInputSettings> new_settings) {
+    api::account_updatePasswordSettings req;
+    req.password = co_await build_srp_password_async(password);
+    req.new_settings = std::move(new_settings);
+    co_return co_await api().account().updatePasswordSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_SentCode>> TelegramClient::send_confirm_phone_code(
+    const std::string& hash, std::shared_ptr<api::ICodeSettings> settings) {
+    api::account_sendConfirmPhoneCode req;
+    req.hash = hash;
+    req.settings = make_code_settings_or_default(std::move(settings));
+    co_return co_await api().account().sendConfirmPhoneCode(req);
+}
+
+awaitable<bool> TelegramClient::confirm_phone(
+    const std::string& phone_code_hash, const std::string& phone_code) {
+    api::account_confirmPhone req;
+    req.phone_code_hash = phone_code_hash;
+    req.phone_code = phone_code;
+    co_return co_await api().account().confirmPhone(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_TmpPassword>> TelegramClient::get_tmp_password(
+    const std::string& password, int32_t period_seconds) {
+    api::account_getTmpPassword req;
+    req.password = co_await build_srp_password_async(password);
+    req.period = period_seconds;
+    co_return co_await api().account().getTmpPassword(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_WebAuthorizations>>
+TelegramClient::get_web_authorizations() {
+    api::account_getWebAuthorizations req;
+    co_return co_await api().account().getWebAuthorizations(req);
+}
+
+awaitable<bool> TelegramClient::reset_web_authorization(int64_t hash) {
+    api::account_resetWebAuthorization req;
+    req.hash = hash;
+    co_return co_await api().account().resetWebAuthorization(req);
+}
+
+awaitable<bool> TelegramClient::reset_web_authorizations() {
+    api::account_resetWebAuthorizations req;
+    co_return co_await api().account().resetWebAuthorizations(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::ISecureValue>>>
+TelegramClient::get_all_secure_values() {
+    api::account_getAllSecureValues req;
+    co_return co_await api().account().getAllSecureValues(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::ISecureValue>>> TelegramClient::get_secure_value(
+    const std::vector<std::shared_ptr<api::ISecureValueType>>& types) {
+    api::account_getSecureValue req;
+    req.types = types;
+    co_return co_await api().account().getSecureValue(req);
+}
+
+awaitable<std::shared_ptr<api::ISecureValue>> TelegramClient::save_secure_value(
+    std::shared_ptr<api::IInputSecureValue> value, int64_t secure_secret_id) {
+    api::account_saveSecureValue req;
+    req.value = std::move(value);
+    req.secure_secret_id = secure_secret_id;
+    co_return co_await api().account().saveSecureValue(req);
+}
+
+awaitable<bool> TelegramClient::delete_secure_value(
+    const std::vector<std::shared_ptr<api::ISecureValueType>>& types) {
+    api::account_deleteSecureValue req;
+    req.types = types;
+    co_return co_await api().account().deleteSecureValue(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_AuthorizationForm>>
+TelegramClient::get_authorization_form(
+    int64_t bot_id, const std::string& scope, const std::string& public_key) {
+    api::account_getAuthorizationForm req;
+    req.bot_id = bot_id;
+    req.scope = scope;
+    req.public_key = public_key;
+    co_return co_await api().account().getAuthorizationForm(req);
+}
+
+awaitable<bool> TelegramClient::accept_authorization(
+    int64_t bot_id,
+    const std::string& scope,
+    const std::string& public_key,
+    const std::vector<std::shared_ptr<api::ISecureValueHash>>& value_hashes,
+    std::shared_ptr<api::ISecureCredentialsEncrypted> credentials) {
+    api::account_acceptAuthorization req;
+    req.bot_id = bot_id;
+    req.scope = scope;
+    req.public_key = public_key;
+    req.value_hashes = value_hashes;
+    req.credentials = std::move(credentials);
+    co_return co_await api().account().acceptAuthorization(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_SentCode>> TelegramClient::send_verify_phone_code(
+    const std::string& phone_number, std::shared_ptr<api::ICodeSettings> settings) {
+    api::account_sendVerifyPhoneCode req;
+    req.phone_number = phone_number;
+    req.settings = make_code_settings_or_default(std::move(settings));
+    co_return co_await api().account().sendVerifyPhoneCode(req);
+}
+
+awaitable<bool> TelegramClient::verify_phone(
+    const std::string& phone_number,
+    const std::string& phone_code_hash,
+    const std::string& phone_code) {
+    api::account_verifyPhone req;
+    req.phone_number = phone_number;
+    req.phone_code_hash = phone_code_hash;
+    req.phone_code = phone_code;
+    co_return co_await api().account().verifyPhone(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_SentEmailCode>> TelegramClient::send_verify_email_code(
+    std::shared_ptr<api::IEmailVerifyPurpose> purpose, const std::string& email) {
+    api::account_sendVerifyEmailCode req;
+    req.purpose = std::move(purpose);
+    req.email = email;
+    co_return co_await api().account().sendVerifyEmailCode(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_EmailVerified>> TelegramClient::verify_email(
+    std::shared_ptr<api::IEmailVerifyPurpose> purpose,
+    std::shared_ptr<api::IEmailVerification> verification) {
+    api::account_verifyEmail req;
+    req.purpose = std::move(purpose);
+    req.verification = std::move(verification);
+    co_return co_await api().account().verifyEmail(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_Takeout>> TelegramClient::init_takeout_session(
+    bool contacts,
+    bool message_users,
+    bool message_chats,
+    bool message_megagroups,
+    bool message_channels,
+    bool files,
+    std::optional<int64_t> file_max_size) {
+    api::account_initTakeoutSession req;
+    req.contacts = contacts;
+    req.message_users = message_users;
+    req.message_chats = message_chats;
+    req.message_megagroups = message_megagroups;
+    req.message_channels = message_channels;
+    req.files = files;
+    req.file_max_size = file_max_size;
+    co_return co_await api().account().initTakeoutSession(req);
+}
+
+awaitable<bool> TelegramClient::finish_takeout_session(bool success) {
+    api::account_finishTakeoutSession req;
+    req.success = success;
+    co_return co_await api().account().finishTakeoutSession(req);
+}
+
+awaitable<bool> TelegramClient::confirm_password_email(const std::string& code) {
+    api::account_confirmPasswordEmail req;
+    req.code = code;
+    co_return co_await api().account().confirmPasswordEmail(req);
+}
+
+awaitable<bool> TelegramClient::resend_password_email() {
+    api::account_resendPasswordEmail req;
+    co_return co_await api().account().resendPasswordEmail(req);
+}
+
+awaitable<bool> TelegramClient::cancel_password_email() {
+    api::account_cancelPasswordEmail req;
+    co_return co_await api().account().cancelPasswordEmail(req);
+}
+
+awaitable<bool> TelegramClient::get_contact_sign_up_notification() {
+    api::account_getContactSignUpNotification req;
+    co_return co_await api().account().getContactSignUpNotification(req);
+}
+
+awaitable<bool> TelegramClient::set_contact_sign_up_notification(bool silent) {
+    api::account_setContactSignUpNotification req;
+    req.silent = silent;
+    co_return co_await api().account().setContactSignUpNotification(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_notify_exceptions(
+    bool compare_sound, bool compare_stories, std::shared_ptr<api::IInputNotifyPeer> peer) {
+    api::account_getNotifyExceptions req;
+    req.compare_sound = compare_sound;
+    req.compare_stories = compare_stories;
+    if (peer) req.peer = std::move(peer);
+    co_return co_await api().account().getNotifyExceptions(req);
+}
+
+awaitable<std::shared_ptr<api::IWallPaper>> TelegramClient::get_wallpaper(
+    std::shared_ptr<api::IInputWallPaper> wallpaper) {
+    api::account_getWallPaper req;
+    req.wallpaper = std::move(wallpaper);
+    co_return co_await api().account().getWallPaper(req);
+}
+
+awaitable<std::shared_ptr<api::IWallPaper>> TelegramClient::upload_wallpaper(
+    const std::string& file_path,
+    const std::string& mime_type,
+    std::shared_ptr<api::IWallPaperSettings> settings,
+    bool for_chat) {
+    api::account_uploadWallPaper req;
+    req.for_chat = for_chat;
+    req.file = co_await upload_file(file_path);
+    req.mime_type = mime_type;
+    req.settings = std::move(settings);
+    co_return co_await api().account().uploadWallPaper(req);
+}
+
+awaitable<bool> TelegramClient::save_wallpaper(
+    std::shared_ptr<api::IInputWallPaper> wallpaper,
+    std::shared_ptr<api::IWallPaperSettings> settings,
+    bool unsave) {
+    api::account_saveWallPaper req;
+    req.wallpaper = std::move(wallpaper);
+    req.unsave = unsave;
+    req.settings = std::move(settings);
+    co_return co_await api().account().saveWallPaper(req);
+}
+
+awaitable<bool> TelegramClient::install_wallpaper(
+    std::shared_ptr<api::IInputWallPaper> wallpaper,
+    std::shared_ptr<api::IWallPaperSettings> settings) {
+    api::account_installWallPaper req;
+    req.wallpaper = std::move(wallpaper);
+    req.settings = std::move(settings);
+    co_return co_await api().account().installWallPaper(req);
+}
+
+awaitable<bool> TelegramClient::reset_wallpapers() {
+    api::account_resetWallPapers req;
+    co_return co_await api().account().resetWallPapers(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_AutoDownloadSettings>>
+TelegramClient::get_auto_download_settings() {
+    api::account_getAutoDownloadSettings req;
+    co_return co_await api().account().getAutoDownloadSettings(req);
+}
+
+awaitable<bool> TelegramClient::save_auto_download_settings(
+    std::shared_ptr<api::IAutoDownloadSettings> settings, bool low, bool high) {
+    api::account_saveAutoDownloadSettings req;
+    req.low = low;
+    req.high = high;
+    req.settings = std::move(settings);
+    co_return co_await api().account().saveAutoDownloadSettings(req);
+}
+
+awaitable<std::shared_ptr<api::IDocument>> TelegramClient::upload_theme(
+    const std::string& file_path,
+    const std::string& file_name,
+    const std::string& mime_type,
+    const std::optional<std::string>& thumb_path) {
+    api::account_uploadTheme req;
+    req.file = co_await upload_file(file_path);
+    if (thumb_path.has_value() && !thumb_path->empty()) {
+        req.thumb = co_await upload_file(*thumb_path);
+    }
+    req.file_name = file_name;
+    req.mime_type = mime_type;
+    co_return co_await api().account().uploadTheme(req);
+}
+
+awaitable<std::shared_ptr<api::ITheme>> TelegramClient::create_theme(
+    const std::string& slug,
+    const std::string& title,
+    const std::shared_ptr<api::IDocument>& document,
+    const std::optional<std::vector<std::shared_ptr<api::IInputThemeSettings>>>& settings) {
+    api::account_createTheme req;
+    req.slug = slug;
+    req.title = title;
+    if (document) req.document = make_input_document(document, "create_theme");
+    req.settings = settings;
+    co_return co_await api().account().createTheme(req);
+}
+
+awaitable<std::shared_ptr<api::ITheme>> TelegramClient::update_theme(
+    const std::string& format,
+    std::shared_ptr<api::IInputTheme> theme,
+    const std::optional<std::string>& slug,
+    const std::optional<std::string>& title,
+    const std::shared_ptr<api::IDocument>& document,
+    const std::optional<std::vector<std::shared_ptr<api::IInputThemeSettings>>>& settings) {
+    api::account_updateTheme req;
+    req.format = format;
+    req.theme = std::move(theme);
+    req.slug = slug;
+    req.title = title;
+    if (document) req.document = make_input_document(document, "update_theme");
+    req.settings = settings;
+    co_return co_await api().account().updateTheme(req);
+}
+
+awaitable<bool> TelegramClient::save_theme(std::shared_ptr<api::IInputTheme> theme, bool unsave) {
+    api::account_saveTheme req;
+    req.theme = std::move(theme);
+    req.unsave = unsave;
+    co_return co_await api().account().saveTheme(req);
+}
+
+awaitable<bool> TelegramClient::install_theme(
+    bool dark,
+    std::shared_ptr<api::IInputTheme> theme,
+    const std::optional<std::string>& format,
+    std::shared_ptr<api::IBaseTheme> base_theme) {
+    api::account_installTheme req;
+    req.dark = dark;
+    if (theme) req.theme = std::move(theme);
+    req.format = format;
+    if (base_theme) req.base_theme = std::move(base_theme);
+    co_return co_await api().account().installTheme(req);
+}
+
+awaitable<std::shared_ptr<api::ITheme>> TelegramClient::get_theme(
+    const std::string& format, std::shared_ptr<api::IInputTheme> theme) {
+    api::account_getTheme req;
+    req.format = format;
+    req.theme = std::move(theme);
+    co_return co_await api().account().getTheme(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_Themes>> TelegramClient::get_themes(
+    const std::string& format, int64_t hash) {
+    api::account_getThemes req;
+    req.format = format;
+    req.hash = hash;
+    co_return co_await api().account().getThemes(req);
+}
+
+awaitable<bool> TelegramClient::set_content_settings(bool sensitive_enabled) {
+    api::account_setContentSettings req;
+    req.sensitive_enabled = sensitive_enabled;
+    co_return co_await api().account().setContentSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_ContentSettings>>
+TelegramClient::get_content_settings() {
+    api::account_getContentSettings req;
+    co_return co_await api().account().getContentSettings(req);
+}
+
+awaitable<std::vector<std::shared_ptr<api::IWallPaper>>> TelegramClient::get_multi_wallpapers(
+    const std::vector<std::shared_ptr<api::IInputWallPaper>>& wallpapers) {
+    api::account_getMultiWallPapers req;
+    req.wallpapers = wallpapers;
+    co_return co_await api().account().getMultiWallPapers(req);
+}
+
+awaitable<std::shared_ptr<api::IGlobalPrivacySettings>>
+TelegramClient::get_global_privacy_settings() {
+    api::account_getGlobalPrivacySettings req;
+    co_return co_await api().account().getGlobalPrivacySettings(req);
+}
+
+awaitable<bool> TelegramClient::report_profile_photo(
+    const std::string& peer,
+    const std::shared_ptr<api::IPhoto>& photo,
+    std::shared_ptr<api::IReportReason> reason,
+    const std::string& message) {
+    api::account_reportProfilePhoto req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.photo_id = make_input_photo(photo, "report_profile_photo");
+    req.reason = std::move(reason);
+    req.message = message;
+    co_return co_await api().account().reportProfilePhoto(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_ResetPasswordResult>>
+TelegramClient::reset_account_password() {
+    api::account_resetPassword req;
+    co_return co_await api().account().resetPassword(req);
+}
+
+awaitable<bool> TelegramClient::decline_password_reset() {
+    api::account_declinePasswordReset req;
+    co_return co_await api().account().declinePasswordReset(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_Themes>> TelegramClient::get_chat_themes(int64_t hash) {
+    api::account_getChatThemes req;
+    req.hash = hash;
+    co_return co_await api().account().getChatThemes(req);
+}
+
+awaitable<bool> TelegramClient::set_authorization_ttl(int32_t authorization_ttl_days) {
+    api::account_setAuthorizationTTL req;
+    req.authorization_ttl_days = authorization_ttl_days;
+    co_return co_await api().account().setAuthorizationTTL(req);
+}
+
+awaitable<bool> TelegramClient::change_authorization_settings(
+    int64_t hash,
+    bool confirmed,
+    std::optional<bool> encrypted_requests_disabled,
+    std::optional<bool> call_requests_disabled) {
+    api::account_changeAuthorizationSettings req;
+    req.confirmed = confirmed;
+    req.hash = hash;
+    req.encrypted_requests_disabled = encrypted_requests_disabled;
+    req.call_requests_disabled = call_requests_disabled;
+    co_return co_await api().account().changeAuthorizationSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_SavedRingtones>> TelegramClient::get_saved_ringtones(
+    int64_t hash) {
+    api::account_getSavedRingtones req;
+    req.hash = hash;
+    co_return co_await api().account().getSavedRingtones(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_SavedRingtone>> TelegramClient::save_ringtone(
+    const std::shared_ptr<api::IDocument>& doc, bool unsave) {
+    api::account_saveRingtone req;
+    req.id = make_input_document(doc, "save_ringtone");
+    req.unsave = unsave;
+    co_return co_await api().account().saveRingtone(req);
+}
+
+awaitable<std::shared_ptr<api::IDocument>> TelegramClient::upload_ringtone(
+    const std::string& file_path, const std::string& file_name, const std::string& mime_type) {
+    api::account_uploadRingtone req;
+    req.file = co_await upload_file(file_path);
+    req.file_name = file_name;
+    req.mime_type = mime_type;
+    co_return co_await api().account().uploadRingtone(req);
+}
+
+awaitable<bool> TelegramClient::update_account_emoji_status(
+    std::shared_ptr<api::IEmojiStatus> emoji_status) {
+    api::account_updateEmojiStatus req;
+    req.emoji_status = std::move(emoji_status);
+    co_return co_await api().account().updateEmojiStatus(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_EmojiStatuses>>
+TelegramClient::get_default_emoji_statuses(int64_t hash) {
+    api::account_getDefaultEmojiStatuses req;
+    req.hash = hash;
+    co_return co_await api().account().getDefaultEmojiStatuses(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_EmojiStatuses>>
+TelegramClient::get_recent_emoji_statuses(int64_t hash) {
+    api::account_getRecentEmojiStatuses req;
+    req.hash = hash;
+    co_return co_await api().account().getRecentEmojiStatuses(req);
+}
+
+awaitable<bool> TelegramClient::clear_recent_emoji_statuses() {
+    api::account_clearRecentEmojiStatuses req;
+    co_return co_await api().account().clearRecentEmojiStatuses(req);
+}
+
+awaitable<bool> TelegramClient::reorder_account_usernames(
+    const std::vector<std::string>& order) {
+    api::account_reorderUsernames req;
+    req.order = order;
+    co_return co_await api().account().reorderUsernames(req);
+}
+
+awaitable<bool> TelegramClient::toggle_account_username(const std::string& username, bool active) {
+    api::account_toggleUsername req;
+    req.username = username;
+    req.active = active;
+    co_return co_await api().account().toggleUsername(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiList>> TelegramClient::get_default_profile_photo_emojis(
+    int64_t hash) {
+    api::account_getDefaultProfilePhotoEmojis req;
+    req.hash = hash;
+    co_return co_await api().account().getDefaultProfilePhotoEmojis(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiList>> TelegramClient::get_default_group_photo_emojis(
+    int64_t hash) {
+    api::account_getDefaultGroupPhotoEmojis req;
+    req.hash = hash;
+    co_return co_await api().account().getDefaultGroupPhotoEmojis(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_AutoSaveSettings>>
+TelegramClient::get_auto_save_settings() {
+    api::account_getAutoSaveSettings req;
+    co_return co_await api().account().getAutoSaveSettings(req);
+}
+
+awaitable<bool> TelegramClient::save_auto_save_settings(
+    std::shared_ptr<api::IAutoSaveSettings> settings,
+    bool users,
+    bool chats,
+    bool broadcasts,
+    const std::optional<std::string>& peer) {
+    api::account_saveAutoSaveSettings req;
+    req.users = users;
+    req.chats = chats;
+    req.broadcasts = broadcasts;
+    if (peer.has_value() && !peer->empty()) {
+        req.peer = co_await resolve_peer_async(*peer);
+    }
+    req.settings = std::move(settings);
+    co_return co_await api().account().saveAutoSaveSettings(req);
+}
+
+awaitable<bool> TelegramClient::delete_auto_save_exceptions() {
+    api::account_deleteAutoSaveExceptions req;
+    co_return co_await api().account().deleteAutoSaveExceptions(req);
+}
+
+awaitable<bool> TelegramClient::invalidate_sign_in_codes(const std::vector<std::string>& codes) {
+    api::account_invalidateSignInCodes req;
+    req.codes = codes;
+    co_return co_await api().account().invalidateSignInCodes(req);
+}
+
+awaitable<bool> TelegramClient::update_account_color(
+    std::shared_ptr<api::IPeerColor> color, bool for_profile) {
+    api::account_updateColor req;
+    req.for_profile = for_profile;
+    if (color) req.color = std::move(color);
+    co_return co_await api().account().updateColor(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiList>> TelegramClient::get_default_background_emojis(
+    int64_t hash) {
+    api::account_getDefaultBackgroundEmojis req;
+    req.hash = hash;
+    co_return co_await api().account().getDefaultBackgroundEmojis(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_EmojiStatuses>>
+TelegramClient::get_channel_default_emoji_statuses(int64_t hash) {
+    api::account_getChannelDefaultEmojiStatuses req;
+    req.hash = hash;
+    co_return co_await api().account().getChannelDefaultEmojiStatuses(req);
+}
+
+awaitable<std::shared_ptr<api::IEmojiList>> TelegramClient::get_channel_restricted_status_emojis(
+    int64_t hash) {
+    api::account_getChannelRestrictedStatusEmojis req;
+    req.hash = hash;
+    co_return co_await api().account().getChannelRestrictedStatusEmojis(req);
+}
+
+awaitable<bool> TelegramClient::update_business_work_hours(
+    std::shared_ptr<api::IBusinessWorkHours> business_work_hours) {
+    api::account_updateBusinessWorkHours req;
+    if (business_work_hours) req.business_work_hours = std::move(business_work_hours);
+    co_return co_await api().account().updateBusinessWorkHours(req);
+}
+
+awaitable<bool> TelegramClient::update_business_location(
+    std::optional<double> lat,
+    std::optional<double> lng,
+    std::optional<int32_t> accuracy_radius,
+    const std::optional<std::string>& address) {
+    api::account_updateBusinessLocation req;
+    if (lat.has_value() && lng.has_value()) {
+        auto geo = std::make_shared<api::inputGeoPoint>();
+        geo->lat = *lat;
+        geo->long_ = *lng;
+        geo->accuracy_radius = accuracy_radius;
+        req.geo_point = std::move(geo);
+    }
+    req.address = address;
+    co_return co_await api().account().updateBusinessLocation(req);
+}
+
+awaitable<bool> TelegramClient::update_business_greeting_message(
+    std::shared_ptr<api::IInputBusinessGreetingMessage> message) {
+    api::account_updateBusinessGreetingMessage req;
+    if (message) req.message = std::move(message);
+    co_return co_await api().account().updateBusinessGreetingMessage(req);
+}
+
+awaitable<bool> TelegramClient::update_business_away_message(
+    std::shared_ptr<api::IInputBusinessAwayMessage> message) {
+    api::account_updateBusinessAwayMessage req;
+    if (message) req.message = std::move(message);
+    co_return co_await api().account().updateBusinessAwayMessage(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::update_connected_bot(
+    const std::string& bot_peer,
+    std::shared_ptr<api::IInputBusinessBotRecipients> recipients,
+    std::shared_ptr<api::IBusinessBotRights> rights,
+    bool deleted) {
+    api::account_updateConnectedBot req;
+    req.deleted = deleted;
+    if (rights) req.rights = std::move(rights);
+    req.bot = co_await resolve_input_user_async(bot_peer, "update_connected_bot");
+    req.recipients = std::move(recipients);
+    co_return co_await api().account().updateConnectedBot(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_ConnectedBots>> TelegramClient::get_connected_bots() {
+    api::account_getConnectedBots req;
+    co_return co_await api().account().getConnectedBots(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::get_bot_business_connection(
+    const std::string& connection_id) {
+    api::account_getBotBusinessConnection req;
+    req.connection_id = connection_id;
+    co_return co_await api().account().getBotBusinessConnection(req);
+}
+
+awaitable<bool> TelegramClient::update_business_intro(
+    std::shared_ptr<api::IInputBusinessIntro> intro) {
+    api::account_updateBusinessIntro req;
+    if (intro) req.intro = std::move(intro);
+    co_return co_await api().account().updateBusinessIntro(req);
+}
+
+awaitable<bool> TelegramClient::toggle_connected_bot_paused(const std::string& peer, bool paused) {
+    api::account_toggleConnectedBotPaused req;
+    req.peer = co_await resolve_peer_async(peer);
+    req.paused = paused;
+    co_return co_await api().account().toggleConnectedBotPaused(req);
+}
+
+awaitable<bool> TelegramClient::disable_peer_connected_bot(const std::string& peer) {
+    api::account_disablePeerConnectedBot req;
+    req.peer = co_await resolve_peer_async(peer);
+    co_return co_await api().account().disablePeerConnectedBot(req);
+}
+
+awaitable<std::shared_ptr<api::IBusinessChatLink>> TelegramClient::create_business_chat_link(
+    std::shared_ptr<api::IInputBusinessChatLink> link) {
+    api::account_createBusinessChatLink req;
+    req.link = std::move(link);
+    co_return co_await api().account().createBusinessChatLink(req);
+}
+
+awaitable<std::shared_ptr<api::IBusinessChatLink>> TelegramClient::edit_business_chat_link(
+    const std::string& slug, std::shared_ptr<api::IInputBusinessChatLink> link) {
+    api::account_editBusinessChatLink req;
+    req.slug = slug;
+    req.link = std::move(link);
+    co_return co_await api().account().editBusinessChatLink(req);
+}
+
+awaitable<bool> TelegramClient::delete_business_chat_link(const std::string& slug) {
+    api::account_deleteBusinessChatLink req;
+    req.slug = slug;
+    co_return co_await api().account().deleteBusinessChatLink(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_BusinessChatLinks>>
+TelegramClient::get_business_chat_links() {
+    api::account_getBusinessChatLinks req;
+    co_return co_await api().account().getBusinessChatLinks(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_ResolvedBusinessChatLinks>>
+TelegramClient::resolve_business_chat_link(const std::string& slug) {
+    api::account_resolveBusinessChatLink req;
+    req.slug = slug;
+    co_return co_await api().account().resolveBusinessChatLink(req);
+}
+
+awaitable<bool> TelegramClient::update_personal_channel(const std::string& channel_peer) {
+    api::account_updatePersonalChannel req;
+    req.channel = co_await resolve_input_channel_async(channel_peer, "update_personal_channel");
+    co_return co_await api().account().updatePersonalChannel(req);
+}
+
+awaitable<bool> TelegramClient::toggle_sponsored_messages(bool enabled) {
+    api::account_toggleSponsoredMessages req;
+    req.enabled = enabled;
+    co_return co_await api().account().toggleSponsoredMessages(req);
+}
+
+awaitable<std::shared_ptr<api::IReactionsNotifySettings>>
+TelegramClient::get_reactions_notify_settings() {
+    api::account_getReactionsNotifySettings req;
+    co_return co_await api().account().getReactionsNotifySettings(req);
+}
+
+awaitable<std::shared_ptr<api::IReactionsNotifySettings>>
+TelegramClient::set_reactions_notify_settings(
+    std::shared_ptr<api::IReactionsNotifySettings> settings) {
+    api::account_setReactionsNotifySettings req;
+    req.settings = std::move(settings);
+    co_return co_await api().account().setReactionsNotifySettings(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_EmojiStatuses>>
+TelegramClient::get_collectible_emoji_statuses(int64_t hash) {
+    api::account_getCollectibleEmojiStatuses req;
+    req.hash = hash;
+    co_return co_await api().account().getCollectibleEmojiStatuses(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_PaidMessagesRevenue>>
+TelegramClient::get_paid_messages_revenue(
+    const std::string& user_peer, const std::optional<std::string>& parent_peer) {
+    api::account_getPaidMessagesRevenue req;
+    if (parent_peer.has_value() && !parent_peer->empty()) {
+        req.parent_peer = co_await resolve_peer_async(*parent_peer);
+    }
+    req.user_id = co_await resolve_input_user_async(user_peer, "get_paid_messages_revenue");
+    co_return co_await api().account().getPaidMessagesRevenue(req);
+}
+
+awaitable<bool> TelegramClient::toggle_no_paid_messages_exception(
+    const std::string& user_peer,
+    bool refund_charged,
+    bool require_payment,
+    const std::optional<std::string>& parent_peer) {
+    api::account_toggleNoPaidMessagesException req;
+    req.refund_charged = refund_charged;
+    req.require_payment = require_payment;
+    if (parent_peer.has_value() && !parent_peer->empty()) {
+        req.parent_peer = co_await resolve_peer_async(*parent_peer);
+    }
+    req.user_id = co_await resolve_input_user_async(
+        user_peer, "toggle_no_paid_messages_exception");
+    co_return co_await api().account().toggleNoPaidMessagesException(req);
+}
+
+awaitable<bool> TelegramClient::set_account_main_profile_tab(
+    std::shared_ptr<api::IProfileTab> tab) {
+    api::account_setMainProfileTab req;
+    req.tab = std::move(tab);
+    co_return co_await api().account().setMainProfileTab(req);
+}
+
+awaitable<bool> TelegramClient::save_account_music(
+    const std::shared_ptr<api::IDocument>& doc,
+    bool unsave,
+    const std::shared_ptr<api::IDocument>& after_doc) {
+    api::account_saveMusic req;
+    req.unsave = unsave;
+    req.id = make_input_document(doc, "save_account_music");
+    if (after_doc) req.after_id = make_input_document(after_doc, "save_account_music");
+    co_return co_await api().account().saveMusic(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_SavedMusicIds>> TelegramClient::get_saved_music_ids(
+    int64_t hash) {
+    api::account_getSavedMusicIds req;
+    req.hash = hash;
+    co_return co_await api().account().getSavedMusicIds(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_ChatThemes>> TelegramClient::get_unique_gift_chat_themes(
+    const std::string& offset, int32_t limit, int64_t hash) {
+    api::account_getUniqueGiftChatThemes req;
+    req.offset = offset;
+    req.limit = limit;
+    req.hash = hash;
+    co_return co_await api().account().getUniqueGiftChatThemes(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_PasskeyRegistrationOptions>>
+TelegramClient::init_passkey_registration() {
+    api::account_initPasskeyRegistration req;
+    co_return co_await api().account().initPasskeyRegistration(req);
+}
+
+awaitable<std::shared_ptr<api::IPasskey>> TelegramClient::register_passkey(
+    std::shared_ptr<api::IInputPasskeyCredential> credential) {
+    api::account_registerPasskey req;
+    req.credential = std::move(credential);
+    co_return co_await api().account().registerPasskey(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_Passkeys>> TelegramClient::get_passkeys() {
+    api::account_getPasskeys req;
+    co_return co_await api().account().getPasskeys(req);
+}
+
+awaitable<bool> TelegramClient::delete_passkey(const std::string& id) {
+    api::account_deletePasskey req;
+    req.id = id;
+    co_return co_await api().account().deletePasskey(req);
+}
+
+awaitable<bool> TelegramClient::confirm_bot_connection(const std::string& bot_peer) {
+    api::account_confirmBotConnection req;
+    req.bot_id = co_await resolve_input_user_async(bot_peer, "confirm_bot_connection");
+    co_return co_await api().account().confirmBotConnection(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_WebBrowserSettings>>
+TelegramClient::get_web_browser_settings(int64_t hash) {
+    api::account_getWebBrowserSettings req;
+    req.hash = hash;
+    co_return co_await api().account().getWebBrowserSettings(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_WebBrowserSettings>>
+TelegramClient::update_web_browser_settings(bool open_external_browser, bool display_close_button) {
+    api::account_updateWebBrowserSettings req;
+    req.open_external_browser = open_external_browser;
+    req.display_close_button = display_close_button;
+    co_return co_await api().account().updateWebBrowserSettings(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::toggle_web_browser_settings_exception(
+    const std::string& url,
+    bool delete_exception,
+    std::optional<bool> open_external_browser) {
+    api::account_toggleWebBrowserSettingsException req;
+    req.delete_ = delete_exception;
+    req.open_external_browser = open_external_browser;
+    req.url = url;
+    co_return co_await api().account().toggleWebBrowserSettingsException(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_WebBrowserSettings>>
+TelegramClient::delete_web_browser_settings_exceptions() {
+    api::account_deleteWebBrowserSettingsExceptions req;
+    co_return co_await api().account().deleteWebBrowserSettingsExceptions(req);
+}
+
+awaitable<std::shared_ptr<api::Iauth_SentCode>> TelegramClient::request_sim_bind(
+    std::shared_ptr<api::ICodeSettings> settings) {
+    api::account_requestSimBind req;
+    req.settings = make_code_settings_or_default(std::move(settings));
+    co_return co_await api().account().requestSimBind(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::confirm_sim_bind(
+    const std::string& phone_code_hash,
+    const std::string& phone_code,
+    std::shared_ptr<api::IInputSimInfo> sim) {
+    api::account_confirmSimBind req;
+    req.phone_code_hash = phone_code_hash;
+    req.phone_code = phone_code;
+    if (sim) req.sim = std::move(sim);
+    co_return co_await api().account().confirmSimBind(req);
+}
+
+awaitable<std::shared_ptr<api::Iaccount_SimBindChallenge>>
+TelegramClient::request_sim_bind_outbound() {
+    api::account_requestSimBindOutbound req;
+    co_return co_await api().account().requestSimBindOutbound(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::confirm_sim_bind_outbound(
+    const std::string& token) {
+    api::account_confirmSimBindOutbound req;
+    req.token = token;
+    co_return co_await api().account().confirmSimBindOutbound(req);
+}
+
+awaitable<std::shared_ptr<api::IUpdates>> TelegramClient::report_sim_bind_diagnostics(
+    const std::vector<std::shared_ptr<api::IInputSimBindDiagnosticEvent>>& events) {
+    api::account_reportSimBindDiagnostics req;
+    req.events = events;
+    co_return co_await api().account().reportSimBindDiagnostics(req);
 }
 
 } // namespace auragram

@@ -1,6 +1,6 @@
 #pragma once
 
-// Auto-generated typed Telegram Layer 229 RPC facades
+// Auto-generated typed Telegram Layer 237 RPC facades
 #include <cstdint>
 #include <memory>
 #include <stdexcept>
@@ -692,6 +692,27 @@ public:
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iaccount_WebBrowserSettings>> deleteWebBrowserSettingsExceptions(const ::auragram::api::account_deleteWebBrowserSettingsExceptions& req) const {
         co_return co_await client_.invoke_tl<::auragram::api::Iaccount_WebBrowserSettings>(req);
     }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iauth_SentCode>> requestSimBind(const ::auragram::api::account_requestSimBind& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iauth_SentCode>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> confirmSimBind(const ::auragram::api::account_confirmSimBind& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iaccount_SimBindChallenge>> requestSimBindOutbound(const ::auragram::api::account_requestSimBindOutbound& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iaccount_SimBindChallenge>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> confirmSimBindOutbound(const ::auragram::api::account_confirmSimBindOutbound& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> getSimBindState(const ::auragram::api::account_getSimBindState& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> reportSimState(const ::auragram::api::account_reportSimState& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> reportSimBindDiagnostics(const ::auragram::api::account_reportSimBindDiagnostics& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
 private:
     ::auragram::TelegramClient& client_;
 };
@@ -727,6 +748,13 @@ public:
     }
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IAiComposeToneExample>> getToneExample(const ::auragram::api::aicompose_getToneExample& req) const {
         co_return co_await client_.invoke_tl<::auragram::api::IAiComposeToneExample>(req);
+    }
+    ::boost::asio::awaitable<bool> setChatStyle(const ::auragram::api::aicompose_setChatStyle& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
     }
 private:
     ::auragram::TelegramClient& client_;
@@ -840,6 +868,13 @@ public:
     }
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iauth_Authorization>> finishPasskeyLogin(const ::auragram::api::auth_finishPasskeyLogin& req) const {
         co_return co_await client_.invoke_tl<::auragram::api::Iauth_Authorization>(req);
+    }
+    ::boost::asio::awaitable<bool> cancelWebTokenAuthorization(const ::auragram::api::auth_cancelWebTokenAuthorization& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
     }
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iauth_FirebasePnvIntent>> initFirebasePnvLogin(const ::auragram::api::auth_initFirebasePnvLogin& req) const {
         co_return co_await client_.invoke_tl<::auragram::api::Iauth_FirebasePnvIntent>(req);
@@ -1107,6 +1142,43 @@ public:
         ::auragram::mtproto::BinaryReader r(resp);
         co_return r.read_bool();
     }
+    ::boost::asio::awaitable<bool> addUsername(const ::auragram::api::bots_addUsername& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> removeUsername(const ::auragram::api::bots_removeUsername& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUser>> setBotSettings(const ::auragram::api::bots_setBotSettings& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUser>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Imessages_BotWidgetQueryAnswer>> getProfileWidgetQueryAnswer(const ::auragram::api::bots_getProfileWidgetQueryAnswer& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Imessages_BotWidgetQueryAnswer>(req);
+    }
+    ::boost::asio::awaitable<bool> editProfileWidgetData(const ::auragram::api::bots_editProfileWidgetData& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> editProfileWidgetChatData(const ::auragram::api::bots_editProfileWidgetChatData& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Imessages_WidgetPublicData>> getProfileWidgetPublicData(const ::auragram::api::bots_getProfileWidgetPublicData& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Imessages_WidgetPublicData>(req);
+    }
 private:
     ::auragram::TelegramClient& client_;
 };
@@ -1343,6 +1415,9 @@ public:
         auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
         ::auragram::mtproto::BinaryReader r(resp);
         co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> editChannelNews(const ::auragram::api::channels_editChannelNews& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
     }
 private:
     ::auragram::TelegramClient& client_;
@@ -1639,6 +1714,12 @@ public:
         ::auragram::mtproto::BinaryReader r(resp);
         co_return r.read_bool();
     }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IExportedNoPaidMessagesToken>> exportNoPaidMessagesToken(const ::auragram::api::contacts_exportNoPaidMessagesToken& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IExportedNoPaidMessagesToken>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUser>> importNoPaidMessagesToken(const ::auragram::api::contacts_importNoPaidMessagesToken& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUser>(req);
+    }
 private:
     ::auragram::TelegramClient& client_;
 };
@@ -1681,6 +1762,74 @@ public:
     }
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iephemeral_WelcomeMessages>> getWelcomeMessages(const ::auragram::api::ephemeral_getWelcomeMessages& req) const {
         co_return co_await client_.invoke_tl<::auragram::api::Iephemeral_WelcomeMessages>(req);
+    }
+private:
+    ::auragram::TelegramClient& client_;
+};
+
+class feed_api {
+public:
+    explicit feed_api(::auragram::TelegramClient& client) : client_(client) {}
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ifeed_FeedMessages>> getFeed(const ::auragram::api::feed_getFeed& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ifeed_FeedMessages>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> readFeed(const ::auragram::api::feed_readFeed& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ifeed_ForYouFeed>> getForYou(const ::auragram::api::feed_getForYou& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ifeed_ForYouFeed>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ifeed_InterestCategories>> getInterestCategories(const ::auragram::api::feed_getInterestCategories& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ifeed_InterestCategories>(req);
+    }
+    ::boost::asio::awaitable<bool> setInterestCategories(const ::auragram::api::feed_setInterestCategories& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> likePost(const ::auragram::api::feed_likePost& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> dislikePost(const ::auragram::api::feed_dislikePost& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Imessages_SponsoredMessages>> getSponsoredMessages(const ::auragram::api::feed_getSponsoredMessages& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Imessages_SponsoredMessages>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IFeedSettings>> getSettings(const ::auragram::api::feed_getSettings& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IFeedSettings>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IFeedSettings>> setSelectedTab(const ::auragram::api::feed_setSelectedTab& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IFeedSettings>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IFeedSettings>> setExpandedView(const ::auragram::api::feed_setExpandedView& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IFeedSettings>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IFeedSettings>> setForYouSettings(const ::auragram::api::feed_setForYouSettings& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IFeedSettings>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Imessages_TranslatedText>> translatePosts(const ::auragram::api::feed_translatePosts& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Imessages_TranslatedText>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ifeed_HiddenChannels>> getHiddenChannels(const ::auragram::api::feed_getHiddenChannels& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ifeed_HiddenChannels>(req);
+    }
+    ::boost::asio::awaitable<bool> setChannelHidden(const ::auragram::api::feed_setChannelHidden& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
     }
 private:
     ::auragram::TelegramClient& client_;
@@ -3108,6 +3257,129 @@ public:
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IWebViewResult>> requestChatJoinWebView(const ::auragram::api::messages_requestChatJoinWebView& req) const {
         co_return co_await client_.invoke_tl<::auragram::api::IWebViewResult>(req);
     }
+    ::boost::asio::awaitable<bool> setShareTheme(const ::auragram::api::messages_setShareTheme& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IShareThemeBackdrops>> getShareThemeBackdrops(const ::auragram::api::messages_getShareThemeBackdrops& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IShareThemeBackdrops>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Imessages_BotWidgetQueryAnswer>> getBotWidgetQueryAnswer(const ::auragram::api::messages_getBotWidgetQueryAnswer& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Imessages_BotWidgetQueryAnswer>(req);
+    }
+    ::boost::asio::awaitable<bool> setBotWidgetQueryAnswer(const ::auragram::api::messages_setBotWidgetQueryAnswer& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> editMessageWidgetData(const ::auragram::api::messages_editMessageWidgetData& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<bool> editInlineBotMessageWidgetData(const ::auragram::api::messages_editInlineBotMessageWidgetData& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> editWidgetData(const ::auragram::api::messages_editWidgetData& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Imessages_WidgetPublicData>> getWidgetPublicData(const ::auragram::api::messages_getWidgetPublicData& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Imessages_WidgetPublicData>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Imessages_TranscribedAudio>> transcribeAudioFile(const ::auragram::api::messages_transcribeAudioFile& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Imessages_TranscribedAudio>(req);
+    }
+    ::boost::asio::awaitable<std::vector<std::string>> getTranscriptionLangs(const ::auragram::api::messages_getTranscriptionLangs& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        if (r.read_uint32() != 0x1cb5c415U) throw std::runtime_error("Expected TL Vector");
+        const int32_t cnt = r.read_int32();
+        if (cnt < 0 || cnt > 100000) throw std::runtime_error("TL Vector count out of bounds");
+        std::vector<std::string> out;
+        out.reserve(static_cast<size_t>(cnt));
+        for (int32_t i = 0; i < cnt; ++i) out.push_back(r.read_string());
+        co_return out;
+    }
+    ::boost::asio::awaitable<bool> inviteUsersToBot(const ::auragram::api::messages_inviteUsersToBot& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::vector<std::shared_ptr<::auragram::api::ITranscriptionModel>>> getTranscriptionModels(const ::auragram::api::messages_getTranscriptionModels& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        if (r.read_uint32() != 0x1cb5c415U) {
+            throw std::runtime_error("Expected TL Vector in response");
+        }
+        const int32_t cnt = r.read_int32();
+        if (cnt < 0 || cnt > 100000) {
+            throw std::runtime_error("TL Vector count out of bounds");
+        }
+        std::vector<std::shared_ptr<::auragram::api::ITranscriptionModel>> out;
+        out.reserve(static_cast<size_t>(cnt));
+        for (int32_t i = 0; i < cnt; ++i) {
+            auto obj = ::auragram::api::ITLObject::deserialize(r);
+            client_.cache_entities_from_object(obj);
+            auto typed = std::dynamic_pointer_cast<::auragram::api::ITranscriptionModel>(obj);
+            if (!typed) throw std::runtime_error("TL Vector element type mismatch");
+            out.push_back(std::move(typed));
+        }
+        co_return out;
+    }
+    ::boost::asio::awaitable<bool> reportFeedEvents(const ::auragram::api::messages_reportFeedEvents& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> reportNotSpam(const ::auragram::api::messages_reportNotSpam& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::vector<std::shared_ptr<::auragram::api::IVoipModel>>> getVoipModels(const ::auragram::api::messages_getVoipModels& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        if (r.read_uint32() != 0x1cb5c415U) {
+            throw std::runtime_error("Expected TL Vector in response");
+        }
+        const int32_t cnt = r.read_int32();
+        if (cnt < 0 || cnt > 100000) {
+            throw std::runtime_error("TL Vector count out of bounds");
+        }
+        std::vector<std::shared_ptr<::auragram::api::IVoipModel>> out;
+        out.reserve(static_cast<size_t>(cnt));
+        for (int32_t i = 0; i < cnt; ++i) {
+            auto obj = ::auragram::api::ITLObject::deserialize(r);
+            client_.cache_entities_from_object(obj);
+            auto typed = std::dynamic_pointer_cast<::auragram::api::IVoipModel>(obj);
+            if (!typed) throw std::runtime_error("TL Vector element type mismatch");
+            out.push_back(std::move(typed));
+        }
+        co_return out;
+    }
 private:
     ::auragram::TelegramClient& client_;
 };
@@ -3433,6 +3705,112 @@ public:
     }
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> craftStarGift(const ::auragram::api::payments_craftStarGift& req) const {
         co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_CurrencyRates>> getCurrencyRates(const ::auragram::api::payments_getCurrencyRates& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_CurrencyRates>(req);
+    }
+    ::boost::asio::awaitable<std::vector<std::shared_ptr<::auragram::api::IOnrampProviderInfo>>> getOnrampProviders(const ::auragram::api::payments_getOnrampProviders& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        if (r.read_uint32() != 0x1cb5c415U) {
+            throw std::runtime_error("Expected TL Vector in response");
+        }
+        const int32_t cnt = r.read_int32();
+        if (cnt < 0 || cnt > 100000) {
+            throw std::runtime_error("TL Vector count out of bounds");
+        }
+        std::vector<std::shared_ptr<::auragram::api::IOnrampProviderInfo>> out;
+        out.reserve(static_cast<size_t>(cnt));
+        for (int32_t i = 0; i < cnt; ++i) {
+            auto obj = ::auragram::api::ITLObject::deserialize(r);
+            client_.cache_entities_from_object(obj);
+            auto typed = std::dynamic_pointer_cast<::auragram::api::IOnrampProviderInfo>(obj);
+            if (!typed) throw std::runtime_error("TL Vector element type mismatch");
+            out.push_back(std::move(typed));
+        }
+        co_return out;
+    }
+    ::boost::asio::awaitable<std::vector<std::string>> getOnrampBaseCurrencies(const ::auragram::api::payments_getOnrampBaseCurrencies& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        if (r.read_uint32() != 0x1cb5c415U) throw std::runtime_error("Expected TL Vector");
+        const int32_t cnt = r.read_int32();
+        if (cnt < 0 || cnt > 100000) throw std::runtime_error("TL Vector count out of bounds");
+        std::vector<std::string> out;
+        out.reserve(static_cast<size_t>(cnt));
+        for (int32_t i = 0; i < cnt; ++i) out.push_back(r.read_string());
+        co_return out;
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IOnrampAvailability>> getOnrampAvailability(const ::auragram::api::payments_getOnrampAvailability& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IOnrampAvailability>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IOnrampLimits>> getOnrampLimits(const ::auragram::api::payments_getOnrampLimits& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IOnrampLimits>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IOnrampQuote>> getOnrampQuote(const ::auragram::api::payments_getOnrampQuote& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IOnrampQuote>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IOnrampSession>> createOnrampSession(const ::auragram::api::payments_createOnrampSession& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IOnrampSession>(req);
+    }
+    ::boost::asio::awaitable<bool> withdrawStarGift(const ::auragram::api::payments_withdrawStarGift& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_StarGiftDepositPayload>> depositStarGift(const ::auragram::api::payments_depositStarGift& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_StarGiftDepositPayload>(req);
+    }
+    ::boost::asio::awaitable<bool> displayStarGift(const ::auragram::api::payments_displayStarGift& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> deleteStarGift(const ::auragram::api::payments_deleteStarGift& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> withdrawStarsRevenueToWallet(const ::auragram::api::payments_withdrawStarsRevenueToWallet& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_StarGiftOnchainSalePayload>> buyStarGiftOnchain(const ::auragram::api::payments_buyStarGiftOnchain& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_StarGiftOnchainSalePayload>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_StarGiftOnchainSalePayload>> updateStarGiftOnchainPrice(const ::auragram::api::payments_updateStarGiftOnchainPrice& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_StarGiftOnchainSalePayload>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_StarGiftOnchainSalePayload>> cancelStarGiftOnchainSale(const ::auragram::api::payments_cancelStarGiftOnchainSale& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_StarGiftOnchainSalePayload>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_StarGiftOnchainOfferTx>> sendStarGiftOnchainOffer(const ::auragram::api::payments_sendStarGiftOnchainOffer& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_StarGiftOnchainOfferTx>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_StarGiftOnchainOfferTx>> acceptStarGiftOnchainOffer(const ::auragram::api::payments_acceptStarGiftOnchainOffer& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_StarGiftOnchainOfferTx>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> declineStarGiftOnchainOffer(const ::auragram::api::payments_declineStarGiftOnchainOffer& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_StarGiftOnchainOfferTx>> cancelStarGiftOnchainOffer(const ::auragram::api::payments_cancelStarGiftOnchainOffer& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_StarGiftOnchainOfferTx>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ipayments_ResaleStarGifts>> getResaleStarGiftsMerged(const ::auragram::api::payments_getResaleStarGiftsMerged& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Ipayments_ResaleStarGifts>(req);
     }
 private:
     ::auragram::TelegramClient& client_;
@@ -3969,14 +4347,14 @@ private:
     ::auragram::TelegramClient& client_;
 };
 
-class test_api {
+class toncenter_api {
 public:
-    explicit test_api(::auragram::TelegramClient& client) : client_(client) {}
-    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Ihelp_ConfigSimple>> useConfigSimple(const ::auragram::api::test_useConfigSimple& req) const {
-        co_return co_await client_.invoke_tl<::auragram::api::Ihelp_ConfigSimple>(req);
+    explicit toncenter_api(::auragram::TelegramClient& client) : client_(client) {}
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Itoncenter_ApiResponse>> performApiRequest(const ::auragram::api::toncenter_performApiRequest& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Itoncenter_ApiResponse>(req);
     }
-    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IInputAppEvent>> parseInputAppEvent(const ::auragram::api::test_parseInputAppEvent& req) const {
-        co_return co_await client_.invoke_tl<::auragram::api::IInputAppEvent>(req);
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Itoncenter_StreamingUrl>> getStreamingUrl(const ::auragram::api::toncenter_getStreamingUrl& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Itoncenter_StreamingUrl>(req);
     }
 private:
     ::auragram::TelegramClient& client_;
@@ -4169,6 +4547,136 @@ private:
     ::auragram::TelegramClient& client_;
 };
 
+class wallet_api {
+public:
+    explicit wallet_api(::auragram::TelegramClient& client) : client_(client) {}
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IWalletState>> getState(const ::auragram::api::wallet_getState& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IWalletState>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_UserAddresses>> getUserAddresses(const ::auragram::api::wallet_getUserAddresses& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_UserAddresses>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_Transactions>> getTransactions(const ::auragram::api::wallet_getTransactions& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_Transactions>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_Transactions>> getTransactionsByIDs(const ::auragram::api::wallet_getTransactionsByIDs& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_Transactions>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_Transactions>> getTransactionsByMsgHash(const ::auragram::api::wallet_getTransactionsByMsgHash& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_Transactions>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_SecretPhraseParts>> exportSecretPhrase(const ::auragram::api::wallet_exportSecretPhrase& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_SecretPhraseParts>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_EncryptedSecretPhrasePart>> fetchEncryptedSecretPhrasePart(const ::auragram::api::wallet_fetchEncryptedSecretPhrasePart& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_EncryptedSecretPhrasePart>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IWalletState>> replaceWallet(const ::auragram::api::wallet_replaceWallet& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IWalletState>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IWalletState>> disableBackup(const ::auragram::api::wallet_disableBackup& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IWalletState>(req);
+    }
+    ::boost::asio::awaitable<std::vector<std::shared_ptr<::auragram::api::Iwallet_HolderDc>>> getBackupHolderDcs(const ::auragram::api::wallet_getBackupHolderDcs& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        if (r.read_uint32() != 0x1cb5c415U) {
+            throw std::runtime_error("Expected TL Vector in response");
+        }
+        const int32_t cnt = r.read_int32();
+        if (cnt < 0 || cnt > 100000) {
+            throw std::runtime_error("TL Vector count out of bounds");
+        }
+        std::vector<std::shared_ptr<::auragram::api::Iwallet_HolderDc>> out;
+        out.reserve(static_cast<size_t>(cnt));
+        for (int32_t i = 0; i < cnt; ++i) {
+            auto obj = ::auragram::api::ITLObject::deserialize(r);
+            client_.cache_entities_from_object(obj);
+            auto typed = std::dynamic_pointer_cast<::auragram::api::Iwallet_HolderDc>(obj);
+            if (!typed) throw std::runtime_error("TL Vector element type mismatch");
+            out.push_back(std::move(typed));
+        }
+        co_return out;
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IWalletState>> enableBackup(const ::auragram::api::wallet_enableBackup& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IWalletState>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_ProofChallenge>> getProofChallenge(const ::auragram::api::wallet_getProofChallenge& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_ProofChallenge>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> sendTransfer(const ::auragram::api::wallet_sendTransfer& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IUpdates>> getGaslessInfo(const ::auragram::api::wallet_getGaslessInfo& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::IUpdates>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_ExistingBalance>> getExistingWaltBalance(const ::auragram::api::wallet_getExistingWaltBalance& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_ExistingBalance>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_NftItems>> getNfts(const ::auragram::api::wallet_getNfts& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_NftItems>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::ITonConnectSession>> tonConnectCreateSession(const ::auragram::api::wallet_tonConnectCreateSession& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::ITonConnectSession>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_TonConnectChallenge>> tonConnectRegisterKey(const ::auragram::api::wallet_tonConnectRegisterKey& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_TonConnectChallenge>(req);
+    }
+    ::boost::asio::awaitable<bool> tonConnectSubmitConnectResult(const ::auragram::api::wallet_tonConnectSubmitConnectResult& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_TonConnectPending>> tonConnectGetPending(const ::auragram::api::wallet_tonConnectGetPending& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_TonConnectPending>(req);
+    }
+    ::boost::asio::awaitable<bool> tonConnectClaimRequest(const ::auragram::api::wallet_tonConnectClaimRequest& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<bool> tonConnectSubmitResponse(const ::auragram::api::wallet_tonConnectSubmitResponse& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::ITonConnectNextEventId>> tonConnectNextEventId(const ::auragram::api::wallet_tonConnectNextEventId& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::ITonConnectNextEventId>(req);
+    }
+    ::boost::asio::awaitable<bool> tonConnectCloseSession(const ::auragram::api::wallet_tonConnectCloseSession& req) const {
+        ::auragram::mtproto::BinaryWriter w;
+        req.serialize(w);
+        auto resp = co_await client_.invoke(client_.wrap_query(w.release_buffer()));
+        ::auragram::mtproto::BinaryReader r(resp);
+        co_return r.read_bool();
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_TonConnectSessions>> tonConnectGetSessions(const ::auragram::api::wallet_tonConnectGetSessions& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_TonConnectSessions>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_Card>> setCardStickers(const ::auragram::api::wallet_setCardStickers& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_Card>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_StakingInfo>> getStakingInfo(const ::auragram::api::wallet_getStakingInfo& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_StakingInfo>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_StakingPrepared>> stake(const ::auragram::api::wallet_stake& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_StakingPrepared>(req);
+    }
+    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::Iwallet_StakingPrepared>> unstake(const ::auragram::api::wallet_unstake& req) const {
+        co_return co_await client_.invoke_tl<::auragram::api::Iwallet_StakingPrepared>(req);
+    }
+private:
+    ::auragram::TelegramClient& client_;
+};
+
 class ClientApi {
 public:
     explicit ClientApi(::auragram::TelegramClient& client) : client_(client) {}
@@ -4181,6 +4689,7 @@ public:
     communities_api communities() const { return communities_api(client_); }
     contacts_api contacts() const { return contacts_api(client_); }
     ephemeral_api ephemeral() const { return ephemeral_api(client_); }
+    feed_api feed() const { return feed_api(client_); }
     folders_api folders() const { return folders_api(client_); }
     fragment_api fragment() const { return fragment_api(client_); }
     help_api help() const { return help_api(client_); }
@@ -4194,22 +4703,11 @@ public:
     stats_api stats() const { return stats_api(client_); }
     stickers_api stickers() const { return stickers_api(client_); }
     stories_api stories() const { return stories_api(client_); }
-    test_api test() const { return test_api(client_); }
+    toncenter_api toncenter() const { return toncenter_api(client_); }
     updates_api updates() const { return updates_api(client_); }
     upload_api upload() const { return upload_api(client_); }
     users_api users() const { return users_api(client_); }
-    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IError>> invokeWithBusinessConnectionPrefix(const ::auragram::api::invokeWithBusinessConnectionPrefix& req) const {
-        co_return co_await client_.invoke_tl<::auragram::api::IError>(req);
-    }
-    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IError>> invokeWithGooglePlayIntegrityPrefix(const ::auragram::api::invokeWithGooglePlayIntegrityPrefix& req) const {
-        co_return co_await client_.invoke_tl<::auragram::api::IError>(req);
-    }
-    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IError>> invokeWithApnsSecretPrefix(const ::auragram::api::invokeWithApnsSecretPrefix& req) const {
-        co_return co_await client_.invoke_tl<::auragram::api::IError>(req);
-    }
-    ::boost::asio::awaitable<std::shared_ptr<::auragram::api::IError>> invokeWithReCaptchaPrefix(const ::auragram::api::invokeWithReCaptchaPrefix& req) const {
-        co_return co_await client_.invoke_tl<::auragram::api::IError>(req);
-    }
+    wallet_api wallet() const { return wallet_api(client_); }
     ::boost::asio::awaitable<std::shared_ptr<::auragram::api::ITLObject>> invokeAfterMsg(const ::auragram::api::invokeAfterMsg& req) const {
         co_return co_await client_.invoke_generic(req);
     }

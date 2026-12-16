@@ -6,10 +6,10 @@
 
 # AuraGram
 
-**High-Performance Asynchronous C++20 Telegram MTProto 2.0 Client & Bot Library (Layer 229)**
+**High-Performance Asynchronous C++20 Telegram MTProto 2.0 Client & Bot Library (Layer 237)**
 
 [![C++20](https://img.shields.io/badge/C%2B%2B-20-111111?style=flat-square&logo=cplusplus&logoColor=white)](https://en.cppreference.com/w/cpp/20)
-[![MTProto](https://img.shields.io/badge/MTProto-2.0%20(Layer%20229)-0088cc?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/mtproto)
+[![MTProto](https://img.shields.io/badge/MTProto-2.0%20(Layer%20237)-0088cc?style=flat-square&logo=telegram&logoColor=white)](https://core.telegram.org/mtproto)
 [![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows%20%7C%20macOS%20%7C%20Android-2ea44f?style=flat-square)](#requirements--build)
 [![Async](https://img.shields.io/badge/Async-Boost.Asio%20Coroutines-6f42c1?style=flat-square)](https://www.boost.org/)
 [![Crypto](https://img.shields.io/badge/Crypto-OpenSSL%203.0%20EVP-d97706?style=flat-square)](https://www.openssl.org/)
@@ -24,9 +24,9 @@
 **AuraGram** is a lightweight, zero-JSON-overhead **C++20** Telegram MTProto 2.0 library built on `Boost.Asio` coroutines (`boost::asio::awaitable`), `OpenSSL 3.0` (EVP), `SQLite3`, and `zlib`.
 
 It works seamlessly for both **User Accounts (Userbots)** and **Telegram Bots** (`@BotFather` tokens over MTProto — no 50 MB Bot API file limit), combining:
-- **140+ ergonomic high-level `co_await` methods** on `TelegramClient` (messaging, HTML helpers, media, granular admin/chat permissions, forums, stories, polls, saved dialogs, boosts, stars, inline & command bots).
+- **200+ ergonomic high-level `co_await` methods** on `TelegramClient` (messaging, HTML helpers, widgets, media, granular admin/chat permissions, forums, channels feed, TON wallet/staking, crypto onramp & onchain StarGifts, stories, polls, inline & command bots).
 - **Bot & Userbot DX Toolkit** (`auragram::bot::Router` with middlewares, admin filters & SQLite deduplication, `BotContext`, `StateStore<State>`, HTML parser/splitter, and styled inline buttons).
-- **Generated typed facade `client.api()`** exposing **all 1,656 Layer 229 RPCs** with automatic return type deduction.
+- **Generated typed facade `client.api()`** exposing **all 913 Layer 237 RPCs and 1,793 TL types** with automatic return type deduction.
 - **Built-in session hardening**: cross-platform `AES-256-GCM` session encryption, machine fingerprint binding, stealth decryption failure, and automatic `777000` login-code shielding.
 
 ---
@@ -42,7 +42,7 @@ It works seamlessly for both **User Accounts (Userbots)** and **Telegram Bots** 
   - [Bot Mode & Inline Keyboards](#bot-mode--inline-keyboards)
   - [Granular Admin Rights & Permissions](#granular-admin-rights--permissions)
 - [High-Level `TelegramClient` API Reference](#high-level-telegramclient-api-reference)
-- [Raw Layer 229 Facade (`client.api()`)](#raw-layer-229-facade-clientapi)
+- [Raw Layer 237 Facade (`client.api()`)](#raw-layer-237-facade-clientapi)
 - [Testing](#testing)
 
 ---
@@ -350,11 +350,32 @@ All methods accept `peer` as `@username`, `t.me/...` link, numeric string ID, or
 
 </details>
 
+<details>
+<summary><b>6. Widgets, Feed, TON Wallet, Crypto Onramp & Onchain Gifts (Layer 230–237)</b></summary>
+
+- **Widgets & Bot Extensions:** `send_widget(...)`, `get_bot_widget_query_answer`, `set_bot_widget_query_answer`, `edit_message_widget_data`, `edit_inline_bot_message_widget_data`, `edit_widget_data`, `get_widget_public_data`, `get_profile_widget_query_answer`, `edit_profile_widget_data`, `edit_profile_widget_chat_data`, `get_profile_widget_public_data`, `add_bot_username`, `remove_bot_username`, `set_bot_settings`, `set_custom_verification`, `invite_users_to_bot`
+- **Channels News, Share Themes, Transcription & AI Compose:** `edit_channel_news`, `set_share_theme`, `get_share_theme_backdrops`, `set_ai_compose_chat_style`, `transcribe_audio_file`, `get_transcription_langs`, `get_transcription_models`, `get_voip_models`, `export_no_paid_messages_token`, `import_no_paid_messages_token`, `report_not_spam`, `cancel_web_token_authorization`, `get_sim_bind_state`, `report_sim_state`
+- **Channels & For You Feed:** `get_feed`, `read_feed`, `get_for_you_feed`, `get_feed_interest_categories`, `set_feed_interest_categories`, `like_feed_post`, `dislike_feed_post`, `get_feed_sponsored_messages`, `get_feed_settings`, `set_feed_selected_tab`, `set_feed_expanded_view`, `set_feed_for_you_settings`, `feed_translate_posts`, `get_feed_hidden_channels`, `set_feed_channel_hidden`
+- **TON Wallet, TON Connect, Staking & Onchain StarGifts:** `get_currency_rates`, `get_onramp_providers`, `get_onramp_base_currencies`, `get_onramp_availability`, `get_onramp_limits`, `get_onramp_quote`, `create_onramp_session`, `withdraw_star_gift`, `deposit_star_gift`, `display_star_gift`, `delete_star_gift`, `withdraw_stars_revenue_to_wallet`, `buy_star_gift_onchain`, `update_star_gift_onchain_price`, `cancel_star_gift_onchain_sale`, `send_star_gift_onchain_offer`, `accept_star_gift_onchain_offer`, `decline_star_gift_onchain_offer`, `cancel_star_gift_onchain_offer`, `get_resale_star_gifts_merged`, `toncenter_request`, `toncenter_streaming_url`, `get_wallet_state`, `get_wallet_user_addresses`, `get_wallet_transactions`, `get_wallet_transactions_by_ids`, `get_wallet_transactions_by_msg_hash`, `get_wallet_existing_balance`, `get_wallet_nfts`, `wallet_send_transfer`, `get_wallet_gasless_info`, `get_wallet_staking_info`, `wallet_stake`, `wallet_unstake`, `wallet_set_card_stickers`, `export_wallet_secret_phrase`, `fetch_wallet_encrypted_secret_phrase_part`, `replace_wallet`, `disable_wallet_backup`, `get_wallet_backup_holder_dcs`, `enable_wallet_backup`, `get_wallet_proof_challenge`, `ton_connect_create_session`, `ton_connect_get_sessions`, `ton_connect_get_pending`, `ton_connect_close_session`, `ton_connect_register_key`, `ton_connect_submit_connect_result`, `ton_connect_claim_request`, `ton_connect_submit_response`, `ton_connect_next_event_id`
+
+</details>
+
+<details>
+<summary><b>7. Communities, Chatlists, Ephemeral, AI Compose, Stats, Stories, Payments & Help (100% Namespace Coverage)</b></summary>
+
+- **Communities & Chatlists:** `create_community`, `toggle_community_peer_link`, `get_joined_communities`, `toggle_community_collapsed_in_dialogs`, `get_community_peer_link_requests`, `toggle_community_peer_link_request_approval`, `toggle_all_community_peer_link_request_approval`, `toggle_community_participant_banned`, `get_community_participant_joined_chats`, `export_chatlist_invite`, `edit_exported_chatlist_invite`, `delete_exported_chatlist_invite`, `get_exported_chatlist_invites`, `check_chatlist_invite`, `join_chatlist_invite`, `get_chatlist_updates`, `join_chatlist_updates`, `hide_chatlist_updates`, `get_leave_chatlist_suggestions`, `leave_chatlist`
+- **Ephemeral, Welcome & AI Compose Tones:** `send_ephemeral_message`, `edit_ephemeral_message`, `delete_ephemeral_message`, `report_ephemeral_message`, `get_ephemeral_callback_answer`, `delete_ephemeral_welcome_message`, `delete_all_ephemeral_welcome_messages`, `get_ephemeral_welcome_messages`, `create_ai_compose_tone`, `update_ai_compose_tone`, `save_ai_compose_tone`, `delete_ai_compose_tone`, `get_ai_compose_tone`, `get_ai_compose_tones`, `get_ai_compose_tone_example`
+- **Analytics, Boosts, Stickers & Fragment:** `get_broadcast_stats`, `get_megagroup_stats`, `get_message_stats`, `get_message_public_forwards`, `get_story_stats`, `get_story_public_forwards`, `get_poll_stats`, `load_async_stats_graph`, `get_boosts_list`, `get_user_boosts`, `create_sticker_set`, `add_sticker_to_set`, `remove_sticker_from_set`, `change_sticker_position`, `set_sticker_set_thumb`, `check_sticker_short_name`, `suggest_sticker_short_name`, `change_sticker`, `rename_sticker_set`, `delete_sticker_set`, `replace_sticker`, `get_fragment_collectible_info`
+- **Payments, Stars, StarGifts, Auctions & Crafting:** `get_payment_form`, `send_payment_form`, `send_stars_form`, `refund_stars_charge`, `get_stars_transactions`, `get_stars_revenue_stats`, `get_stars_revenue_withdrawal_url`, `get_stars_subscriptions`, `change_stars_subscription`, `fulfill_stars_subscription`, `check_gift_code`, `apply_gift_code`, `get_giveaway_info`, `launch_prepaid_giveaway`, `save_star_gift`, `convert_star_gift`, `upgrade_star_gift`, `transfer_star_gift`, `get_unique_star_gift`, `get_saved_star_gifts`, `update_star_gift_price`, `create_star_gift_collection`, `get_star_gift_auction_state`, `get_star_gift_active_auctions`, `send_star_gift_offer`, `resolve_star_gift_offer`, `get_craft_star_gifts`, `craft_star_gift`
+- **100% Layer 237 Schema Coverage (`913 / 913` RPCs, all 29 namespaces):** `account` (135/135 — incl. Telegram Business, themes, wallpapers, ringtones, passkeys, takeout, SIM bind & browser settings), `aicompose` (8/8), `auth` (30/30), `bots` (45/45), `channels` (59/59), `chatlists` (11/11), `communities` (9/9), `contacts` (30/30), `ephemeral` (8/8), `feed` (15/15), `folders` (1/1), `fragment` (1/1), `help` (25/25), `langpack` (5/5), `messages` (274/274), `payments` (85/85), `phone` (43/43 — 1:1 VoIP, group calls, RTMP & conferences), `photos` (5/5), `premium` (5/5), `root` (11/11), `smsjobs` (7/7), `stats` (8/8), `stickers` (11/11), `stories` (33/33), `toncenter` (2/2), `updates` (3/3), `upload` (8/8), `users` (7/7), `wallet` (29/29) — totaling **1,044 high-level `awaitable` methods** on `TelegramClient`.
+
+</details>
+
 ---
 
-## Raw Layer 229 Facade (`client.api()`)
+## Raw Layer 237 Facade (`client.api()`)
 
-Every RPC from Telegram's Layer 229 schema ([api.tl](codegen/schema/api.tl)) is generated in [methods.hpp](include/auragram/api/methods.hpp) with automatic return type deduction:
+Every RPC from Telegram's Layer 237 schema ([api.tl](codegen/schema/api.tl)) is generated in [methods.hpp](include/auragram/api/methods.hpp) with automatic return type deduction:
 
 ```cpp
 auragram::api::users_getFullUser req;

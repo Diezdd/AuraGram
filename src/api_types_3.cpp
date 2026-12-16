@@ -5,398 +5,368 @@
 
 namespace auragram::api {
 
-void error::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void null::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void error::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->code);
-    _ag_writer.write_string(this->text);
-}
-
-void error::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->code = _ag_reader.read_int32();
-    this->text = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::error> error::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected error constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::error>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void help_configSimple::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void help_configSimple::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->date);
-    _ag_writer.write_int32(this->expires);
-    _ag_writer.write_int32(static_cast<int32_t>((this->rules).size()));
-    for (const auto& _ag_item_0 : this->rules) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("help_configSimple::rules element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void help_configSimple::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->date = _ag_reader.read_int32();
-    this->expires = _ag_reader.read_int32();
-    {
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IAccessPointRule>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IAccessPointRule>(_ag_reader));
-        }
-        this->rules = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::help_configSimple> help_configSimple::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected help_configSimple constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::help_configSimple>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPeerSelf::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPeerSelf::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void null::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void inputPeerSelf::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void null::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::inputPeerSelf> inputPeerSelf::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::null> null::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPeerSelf constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected null constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPeerSelf>();
+    auto _ag_obj = std::make_shared<::auragram::api::null>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputPeerUserFromMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputPeerUser::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputPeerUserFromMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("inputPeerUserFromMessage::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->msg_id);
-    _ag_writer.write_int64(this->user_id);
-}
-
-void inputPeerUserFromMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->msg_id = _ag_reader.read_int32();
-    this->user_id = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::inputPeerUserFromMessage> inputPeerUserFromMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPeerUserFromMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPeerUserFromMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputUser::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputUser::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void inputPeerUser::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int64(this->user_id);
     _ag_writer.write_int64(this->access_hash);
 }
 
-void inputUser::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void inputPeerUser::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->user_id = _ag_reader.read_int64();
     this->access_hash = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::inputUser> inputUser::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputPeerUser> inputPeerUser::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputUser constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputPeerUser constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputUser>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputPeerUser>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputFileBig::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputUserEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputFileBig::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->id);
-    _ag_writer.write_int32(this->parts);
-    _ag_writer.write_string(this->name);
+void inputUserEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
 }
 
-void inputFileBig::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = _ag_reader.read_int64();
-    this->parts = _ag_reader.read_int32();
-    this->name = _ag_reader.read_string();
+void inputUserEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::inputFileBig> inputFileBig::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputUserEmpty> inputUserEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputFileBig constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputUserEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputFileBig>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputUserEmpty>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputMediaPhoto::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputPhoneContact::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputMediaPhoto::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+void inputPhoneContact::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->note.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->client_id);
+    _ag_writer.write_string(this->phone);
+    _ag_writer.write_string(this->first_name);
+    _ag_writer.write_string(this->last_name);
+    if (this->note.has_value()) {
+        if (!(*this->note)) {
+            throw std::invalid_argument("inputPhoneContact::note must not be null");
+        }
+        (*this->note)->serialize(_ag_writer);
+    }
+}
+
+void inputPhoneContact::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->client_id = _ag_reader.read_int64();
+    this->phone = _ag_reader.read_string();
+    this->first_name = _ag_reader.read_string();
+    this->last_name = _ag_reader.read_string();
+    if (this->flags & (1U << 0)) {
+        this->note = deserialize_as<ITextWithEntities>(_ag_reader);
+    } else {
+        this->note.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::inputPhoneContact> inputPhoneContact::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPhoneContact constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPhoneContact>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputMediaEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputMediaEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputMediaEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputMediaEmpty> inputMediaEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputMediaEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputMediaEmpty>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputMediaContact::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputMediaContact::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->phone_number);
+    _ag_writer.write_string(this->first_name);
+    _ag_writer.write_string(this->last_name);
+    _ag_writer.write_string(this->vcard);
+}
+
+void inputMediaContact::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->phone_number = _ag_reader.read_string();
+    this->first_name = _ag_reader.read_string();
+    this->last_name = _ag_reader.read_string();
+    this->vcard = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::inputMediaContact> inputMediaContact::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputMediaContact constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputMediaContact>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputMediaPhotoExternal::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputMediaPhotoExternal::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
     if (this->ttl_seconds.has_value()) _ag_eff_flags |= (1U << 0);
     if (this->spoiler) _ag_eff_flags |= (1U << 1);
-    if (this->live_photo || this->video.has_value()) _ag_eff_flags |= (1U << 2);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->id)) {
-        throw std::invalid_argument("inputMediaPhoto::id must not be null");
-    }
-    (this->id)->serialize(_ag_writer);
+    _ag_writer.write_string(this->url);
     if (this->ttl_seconds.has_value()) {
         _ag_writer.write_int32(*this->ttl_seconds);
     }
-    if (_ag_eff_flags & (1U << 2)) {
-        if (this->video.has_value()) {
-            if (!(*this->video)) {
-                throw std::invalid_argument("inputMediaPhoto::video must not be null");
-            }
-            (*this->video)->serialize(_ag_writer);
-        } else {
-            throw std::invalid_argument("inputMediaPhoto::video must be set when shared flag bit is active");
-        }
-    }
 }
 
-void inputMediaPhoto::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void inputMediaPhotoExternal::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
     this->spoiler = (this->flags & (1U << 1)) != 0;
-    this->live_photo = (this->flags & (1U << 2)) != 0;
-    this->id = deserialize_as<IInputPhoto>(_ag_reader);
+    this->url = _ag_reader.read_string();
     if (this->flags & (1U << 0)) {
         this->ttl_seconds = _ag_reader.read_int32();
     } else {
         this->ttl_seconds.reset();
     }
-    if (this->flags & (1U << 2)) {
-        this->video = deserialize_as<IInputDocument>(_ag_reader);
-    } else {
-        this->video.reset();
-    }
 }
 
-std::shared_ptr<::auragram::api::inputMediaPhoto> inputMediaPhoto::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMediaPhotoExternal> inputMediaPhotoExternal::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMediaPhoto constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMediaPhotoExternal constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMediaPhoto>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMediaPhotoExternal>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputMediaDocument::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMediaGeoLive::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputMediaDocument::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
-    if (this->ttl_seconds.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->query.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->spoiler) _ag_eff_flags |= (1U << 2);
-    if (this->video_cover.has_value()) _ag_eff_flags |= (1U << 3);
-    if (this->video_timestamp.has_value()) _ag_eff_flags |= (1U << 4);
+void inputMediaGeoLive::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->stopped) _ag_eff_flags |= (1U << 0);
+    if (this->period.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->heading.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->proximity_notification_radius.has_value()) _ag_eff_flags |= (1U << 3);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->id)) {
-        throw std::invalid_argument("inputMediaDocument::id must not be null");
+    if (!(this->geo_point)) {
+        throw std::invalid_argument("inputMediaGeoLive::geo_point must not be null");
     }
-    (this->id)->serialize(_ag_writer);
-    if (this->video_cover.has_value()) {
-        if (!(*this->video_cover)) {
-            throw std::invalid_argument("inputMediaDocument::video_cover must not be null");
-        }
-        (*this->video_cover)->serialize(_ag_writer);
+    (this->geo_point)->serialize(_ag_writer);
+    if (this->heading.has_value()) {
+        _ag_writer.write_int32(*this->heading);
     }
-    if (this->video_timestamp.has_value()) {
-        _ag_writer.write_int32(*this->video_timestamp);
+    if (this->period.has_value()) {
+        _ag_writer.write_int32(*this->period);
     }
-    if (this->ttl_seconds.has_value()) {
-        _ag_writer.write_int32(*this->ttl_seconds);
-    }
-    if (this->query.has_value()) {
-        _ag_writer.write_string(*this->query);
+    if (this->proximity_notification_radius.has_value()) {
+        _ag_writer.write_int32(*this->proximity_notification_radius);
     }
 }
 
-void inputMediaDocument::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void inputMediaGeoLive::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->spoiler = (this->flags & (1U << 2)) != 0;
-    this->id = deserialize_as<IInputDocument>(_ag_reader);
-    if (this->flags & (1U << 3)) {
-        this->video_cover = deserialize_as<IInputPhoto>(_ag_reader);
+    this->stopped = (this->flags & (1U << 0)) != 0;
+    this->geo_point = deserialize_as<IInputGeoPoint>(_ag_reader);
+    if (this->flags & (1U << 2)) {
+        this->heading = _ag_reader.read_int32();
     } else {
-        this->video_cover.reset();
-    }
-    if (this->flags & (1U << 4)) {
-        this->video_timestamp = _ag_reader.read_int32();
-    } else {
-        this->video_timestamp.reset();
-    }
-    if (this->flags & (1U << 0)) {
-        this->ttl_seconds = _ag_reader.read_int32();
-    } else {
-        this->ttl_seconds.reset();
+        this->heading.reset();
     }
     if (this->flags & (1U << 1)) {
-        this->query = _ag_reader.read_string();
+        this->period = _ag_reader.read_int32();
     } else {
-        this->query.reset();
+        this->period.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->proximity_notification_radius = _ag_reader.read_int32();
+    } else {
+        this->proximity_notification_radius.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::inputMediaDocument> inputMediaDocument::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMediaGeoLive> inputMediaGeoLive::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMediaDocument constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMediaGeoLive constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMediaDocument>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMediaGeoLive>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputMediaGame::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMediaWebPage::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputMediaGame::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->id)) {
-        throw std::invalid_argument("inputMediaGame::id must not be null");
-    }
-    (this->id)->serialize(_ag_writer);
+void inputMediaWebPage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+    if (this->force_large_media) _ag_eff_flags |= (1U << 0);
+    if (this->force_small_media) _ag_eff_flags |= (1U << 1);
+    if (this->optional) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->url);
 }
 
-void inputMediaGame::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = deserialize_as<IInputGame>(_ag_reader);
+void inputMediaWebPage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->force_large_media = (this->flags & (1U << 0)) != 0;
+    this->force_small_media = (this->flags & (1U << 1)) != 0;
+    this->optional = (this->flags & (1U << 2)) != 0;
+    this->url = _ag_reader.read_string();
 }
 
-std::shared_ptr<::auragram::api::inputMediaGame> inputMediaGame::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMediaWebPage> inputMediaWebPage::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMediaGame constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMediaWebPage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMediaGame>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMediaWebPage>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputMediaDice::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMediaWidget::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputMediaDice::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->emoticon);
+void inputMediaWidget::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->allow_queries) _ag_eff_flags |= (1U << 0);
+    if (this->shared_widget) _ag_eff_flags |= (1U << 1);
+    if (this->public_data.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->chat_data.has_value()) _ag_eff_flags |= (1U << 3);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int32(this->width);
+    _ag_writer.write_int32(this->height);
+    _ag_writer.write_string(this->html);
+    if (this->public_data.has_value()) {
+        _ag_writer.write_string(*this->public_data);
+    }
+    if (this->chat_data.has_value()) {
+        _ag_writer.write_string(*this->chat_data);
+    }
 }
 
-void inputMediaDice::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->emoticon = _ag_reader.read_string();
+void inputMediaWidget::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->allow_queries = (this->flags & (1U << 0)) != 0;
+    this->shared_widget = (this->flags & (1U << 1)) != 0;
+    this->width = _ag_reader.read_int32();
+    this->height = _ag_reader.read_int32();
+    this->html = _ag_reader.read_string();
+    if (this->flags & (1U << 2)) {
+        this->public_data = _ag_reader.read_string();
+    } else {
+        this->public_data.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->chat_data = _ag_reader.read_string();
+    } else {
+        this->chat_data.reset();
+    }
 }
 
-std::shared_ptr<::auragram::api::inputMediaDice> inputMediaDice::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMediaWidget> inputMediaWidget::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMediaDice constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMediaWidget constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMediaDice>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputMediaTodo::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputMediaTodo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->todo)) {
-        throw std::invalid_argument("inputMediaTodo::todo must not be null");
-    }
-    (this->todo)->serialize(_ag_writer);
-}
-
-void inputMediaTodo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->todo = deserialize_as<ITodoList>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::inputMediaTodo> inputMediaTodo::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMediaTodo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMediaTodo>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMediaWidget>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
@@ -1541,117 +1511,135 @@ std::shared_ptr<::auragram::api::messageMediaVideoStream> messageMediaVideoStrea
     return _ag_obj;
 }
 
-void messageActionChatEditPhoto::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionChatEditTitle::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionChatEditPhoto::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->photo)) {
-        throw std::invalid_argument("messageActionChatEditPhoto::photo must not be null");
-    }
-    (this->photo)->serialize(_ag_writer);
+void messageActionChatEditTitle::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->title);
 }
 
-void messageActionChatEditPhoto::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->photo = deserialize_as<IPhoto>(_ag_reader);
+void messageActionChatEditTitle::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->title = _ag_reader.read_string();
 }
 
-std::shared_ptr<::auragram::api::messageActionChatEditPhoto> messageActionChatEditPhoto::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionChatEditTitle> messageActionChatEditTitle::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionChatEditPhoto constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionChatEditTitle constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionChatEditPhoto>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionChatEditTitle>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionChatJoinedByLink::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionChatDeleteUser::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionChatJoinedByLink::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->inviter_id);
+void messageActionChatDeleteUser::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->user_id);
 }
 
-void messageActionChatJoinedByLink::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->inviter_id = _ag_reader.read_int64();
+void messageActionChatDeleteUser::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::messageActionChatJoinedByLink> messageActionChatJoinedByLink::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionChatDeleteUser> messageActionChatDeleteUser::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionChatJoinedByLink constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionChatDeleteUser constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionChatJoinedByLink>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionChatDeleteUser>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionPinMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionChannelMigrateFrom::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionPinMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
+void messageActionChannelMigrateFrom::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->title);
+    _ag_writer.write_int64(this->chat_id);
 }
 
-void messageActionPinMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
+void messageActionChannelMigrateFrom::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->title = _ag_reader.read_string();
+    this->chat_id = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::messageActionPinMessage> messageActionPinMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionChannelMigrateFrom> messageActionChannelMigrateFrom::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionPinMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionChannelMigrateFrom constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionPinMessage>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionChannelMigrateFrom>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionPaymentSent::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionPaymentSentMe::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionPaymentSent::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000001dU);
-    if (this->invoice_slug.has_value()) _ag_eff_flags |= (1U << 0);
+void messageActionPaymentSentMe::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
+    if (this->info.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->shipping_option_id.has_value()) _ag_eff_flags |= (1U << 1);
     if (this->recurring_init) _ag_eff_flags |= (1U << 2);
     if (this->recurring_used) _ag_eff_flags |= (1U << 3);
     if (this->subscription_until_date.has_value()) _ag_eff_flags |= (1U << 4);
     _ag_writer.write_uint32(_ag_eff_flags);
     _ag_writer.write_string(this->currency);
     _ag_writer.write_int64(this->total_amount);
-    if (this->invoice_slug.has_value()) {
-        _ag_writer.write_string(*this->invoice_slug);
+    _ag_writer.write_bytes(this->payload);
+    if (this->info.has_value()) {
+        if (!(*this->info)) {
+            throw std::invalid_argument("messageActionPaymentSentMe::info must not be null");
+        }
+        (*this->info)->serialize(_ag_writer);
     }
+    if (this->shipping_option_id.has_value()) {
+        _ag_writer.write_string(*this->shipping_option_id);
+    }
+    if (!(this->charge)) {
+        throw std::invalid_argument("messageActionPaymentSentMe::charge must not be null");
+    }
+    (this->charge)->serialize(_ag_writer);
     if (this->subscription_until_date.has_value()) {
         _ag_writer.write_int32(*this->subscription_until_date);
     }
 }
 
-void messageActionPaymentSent::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageActionPaymentSentMe::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
     this->recurring_init = (this->flags & (1U << 2)) != 0;
     this->recurring_used = (this->flags & (1U << 3)) != 0;
     this->currency = _ag_reader.read_string();
     this->total_amount = _ag_reader.read_int64();
+    this->payload = _ag_reader.read_bytes();
     if (this->flags & (1U << 0)) {
-        this->invoice_slug = _ag_reader.read_string();
+        this->info = deserialize_as<IPaymentRequestedInfo>(_ag_reader);
     } else {
-        this->invoice_slug.reset();
+        this->info.reset();
     }
+    if (this->flags & (1U << 1)) {
+        this->shipping_option_id = _ag_reader.read_string();
+    } else {
+        this->shipping_option_id.reset();
+    }
+    this->charge = deserialize_as<IPaymentCharge>(_ag_reader);
     if (this->flags & (1U << 4)) {
         this->subscription_until_date = _ag_reader.read_int32();
     } else {
@@ -1659,1166 +1647,1788 @@ void messageActionPaymentSent::deserialize_body(mtproto::BinaryReader& _ag_reade
     }
 }
 
-std::shared_ptr<::auragram::api::messageActionPaymentSent> messageActionPaymentSent::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionPaymentSentMe> messageActionPaymentSentMe::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionPaymentSent constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionPaymentSentMe constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionPaymentSent>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionPaymentSentMe>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionBotAllowed::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionCustomAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionBotAllowed::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
-    if (this->domain.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->attach_menu) _ag_eff_flags |= (1U << 1);
-    if (this->app.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->from_request) _ag_eff_flags |= (1U << 3);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->domain.has_value()) {
-        _ag_writer.write_string(*this->domain);
+void messageActionCustomAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->message);
+}
+
+void messageActionCustomAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->message = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messageActionCustomAction> messageActionCustomAction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionCustomAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
     }
-    if (this->app.has_value()) {
-        if (!(*this->app)) {
-            throw std::invalid_argument("messageActionBotAllowed::app must not be null");
-        }
-        (*this->app)->serialize(_ag_writer);
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionCustomAction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionContactSignUp::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionContactSignUp::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void messageActionContactSignUp::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::messageActionContactSignUp> messageActionContactSignUp::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionContactSignUp constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionContactSignUp>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionSetMessagesTTL::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionSetMessagesTTL::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->auto_setting_from.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int32(this->period);
+    if (this->auto_setting_from.has_value()) {
+        _ag_writer.write_int64(*this->auto_setting_from);
     }
 }
 
-void messageActionBotAllowed::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageActionSetMessagesTTL::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->attach_menu = (this->flags & (1U << 1)) != 0;
-    this->from_request = (this->flags & (1U << 3)) != 0;
+    this->period = _ag_reader.read_int32();
     if (this->flags & (1U << 0)) {
-        this->domain = _ag_reader.read_string();
+        this->auto_setting_from = _ag_reader.read_int64();
     } else {
-        this->domain.reset();
+        this->auto_setting_from.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messageActionSetMessagesTTL> messageActionSetMessagesTTL::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionSetMessagesTTL constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionSetMessagesTTL>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionWebViewDataSentMe::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionWebViewDataSentMe::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->text);
+    _ag_writer.write_string(this->data);
+}
+
+void messageActionWebViewDataSentMe::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = _ag_reader.read_string();
+    this->data = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messageActionWebViewDataSentMe> messageActionWebViewDataSentMe::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionWebViewDataSentMe constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionWebViewDataSentMe>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionTopicEdit::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionTopicEdit::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->title.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->icon_emoji_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->closed.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->hidden.has_value()) _ag_eff_flags |= (1U << 3);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->title.has_value()) {
+        _ag_writer.write_string(*this->title);
+    }
+    if (this->icon_emoji_id.has_value()) {
+        _ag_writer.write_int64(*this->icon_emoji_id);
+    }
+    if (this->closed.has_value()) {
+        _ag_writer.write_bool(*this->closed);
+    }
+    if (this->hidden.has_value()) {
+        _ag_writer.write_bool(*this->hidden);
+    }
+}
+
+void messageActionTopicEdit::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 0)) {
+        this->title = _ag_reader.read_string();
+    } else {
+        this->title.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->icon_emoji_id = _ag_reader.read_int64();
+    } else {
+        this->icon_emoji_id.reset();
     }
     if (this->flags & (1U << 2)) {
-        this->app = deserialize_as<IBotApp>(_ag_reader);
+        this->closed = _ag_reader.read_bool();
     } else {
-        this->app.reset();
+        this->closed.reset();
     }
-}
-
-std::shared_ptr<::auragram::api::messageActionBotAllowed> messageActionBotAllowed::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionBotAllowed constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionBotAllowed>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messageActionGeoProximityReached::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messageActionGeoProximityReached::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->from_id)) {
-        throw std::invalid_argument("messageActionGeoProximityReached::from_id must not be null");
-    }
-    (this->from_id)->serialize(_ag_writer);
-    if (!(this->to_id)) {
-        throw std::invalid_argument("messageActionGeoProximityReached::to_id must not be null");
-    }
-    (this->to_id)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->distance);
-}
-
-void messageActionGeoProximityReached::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->from_id = deserialize_as<IPeer>(_ag_reader);
-    this->to_id = deserialize_as<IPeer>(_ag_reader);
-    this->distance = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messageActionGeoProximityReached> messageActionGeoProximityReached::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionGeoProximityReached constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionGeoProximityReached>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messageActionGroupCallScheduled::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messageActionGroupCallScheduled::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->call)) {
-        throw std::invalid_argument("messageActionGroupCallScheduled::call must not be null");
-    }
-    (this->call)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->schedule_date);
-}
-
-void messageActionGroupCallScheduled::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->call = deserialize_as<IInputGroupCall>(_ag_reader);
-    this->schedule_date = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messageActionGroupCallScheduled> messageActionGroupCallScheduled::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionGroupCallScheduled constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionGroupCallScheduled>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messageActionWebViewDataSent::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messageActionWebViewDataSent::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->text);
-}
-
-void messageActionWebViewDataSent::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::messageActionWebViewDataSent> messageActionWebViewDataSent::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionWebViewDataSent constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionWebViewDataSent>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messageActionSuggestProfilePhoto::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messageActionSuggestProfilePhoto::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->photo)) {
-        throw std::invalid_argument("messageActionSuggestProfilePhoto::photo must not be null");
-    }
-    (this->photo)->serialize(_ag_writer);
-}
-
-void messageActionSuggestProfilePhoto::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->photo = deserialize_as<IPhoto>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messageActionSuggestProfilePhoto> messageActionSuggestProfilePhoto::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionSuggestProfilePhoto constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionSuggestProfilePhoto>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messageActionGiveawayLaunch::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messageActionGiveawayLaunch::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->stars.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->stars.has_value()) {
-        _ag_writer.write_int64(*this->stars);
-    }
-}
-
-void messageActionGiveawayLaunch::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 0)) {
-        this->stars = _ag_reader.read_int64();
+    if (this->flags & (1U << 3)) {
+        this->hidden = _ag_reader.read_bool();
     } else {
-        this->stars.reset();
+        this->hidden.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::messageActionGiveawayLaunch> messageActionGiveawayLaunch::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionTopicEdit> messageActionTopicEdit::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionGiveawayLaunch constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionTopicEdit constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionGiveawayLaunch>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionTopicEdit>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionPaymentRefunded::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionGiftCode::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionPaymentRefunded::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->payload.has_value()) _ag_eff_flags |= (1U << 0);
+void messageActionGiftCode::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
+    if (this->via_giveaway) _ag_eff_flags |= (1U << 0);
+    if (this->boost_peer.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->currency.has_value() || this->amount.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->crypto_currency.has_value() || this->crypto_amount.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->message.has_value()) _ag_eff_flags |= (1U << 4);
+    if (this->unclaimed) _ag_eff_flags |= (1U << 5);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messageActionPaymentRefunded::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_string(this->currency);
-    _ag_writer.write_int64(this->total_amount);
-    if (this->payload.has_value()) {
-        _ag_writer.write_bytes(*this->payload);
-    }
-    if (!(this->charge)) {
-        throw std::invalid_argument("messageActionPaymentRefunded::charge must not be null");
-    }
-    (this->charge)->serialize(_ag_writer);
-}
-
-void messageActionPaymentRefunded::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->peer = deserialize_as<IPeer>(_ag_reader);
-    this->currency = _ag_reader.read_string();
-    this->total_amount = _ag_reader.read_int64();
-    if (this->flags & (1U << 0)) {
-        this->payload = _ag_reader.read_bytes();
-    } else {
-        this->payload.reset();
-    }
-    this->charge = deserialize_as<IPaymentCharge>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messageActionPaymentRefunded> messageActionPaymentRefunded::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionPaymentRefunded constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionPaymentRefunded>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messageActionStarGiftUnique::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messageActionStarGiftUnique::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0007ffffU);
-    if (this->upgrade) _ag_eff_flags |= (1U << 0);
-    if (this->transferred) _ag_eff_flags |= (1U << 1);
-    if (this->saved) _ag_eff_flags |= (1U << 2);
-    if (this->can_export_at.has_value()) _ag_eff_flags |= (1U << 3);
-    if (this->transfer_stars.has_value()) _ag_eff_flags |= (1U << 4);
-    if (this->refunded) _ag_eff_flags |= (1U << 5);
-    if (this->from_id.has_value()) _ag_eff_flags |= (1U << 6);
-    if (this->peer.has_value() || this->saved_id.has_value()) _ag_eff_flags |= (1U << 7);
-    if (this->resale_amount.has_value()) _ag_eff_flags |= (1U << 8);
-    if (this->can_transfer_at.has_value()) _ag_eff_flags |= (1U << 9);
-    if (this->can_resell_at.has_value()) _ag_eff_flags |= (1U << 10);
-    if (this->prepaid_upgrade) _ag_eff_flags |= (1U << 11);
-    if (this->drop_original_details_stars.has_value()) _ag_eff_flags |= (1U << 12);
-    if (this->assigned) _ag_eff_flags |= (1U << 13);
-    if (this->from_offer) _ag_eff_flags |= (1U << 14);
-    if (this->can_craft_at.has_value()) _ag_eff_flags |= (1U << 15);
-    if (this->craft) _ag_eff_flags |= (1U << 16);
-    if (this->name_hidden) _ag_eff_flags |= (1U << 17);
-    if (this->message.has_value()) _ag_eff_flags |= (1U << 18);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->gift)) {
-        throw std::invalid_argument("messageActionStarGiftUnique::gift must not be null");
-    }
-    (this->gift)->serialize(_ag_writer);
-    if (this->can_export_at.has_value()) {
-        _ag_writer.write_int32(*this->can_export_at);
-    }
-    if (this->transfer_stars.has_value()) {
-        _ag_writer.write_int64(*this->transfer_stars);
-    }
-    if (this->from_id.has_value()) {
-        if (!(*this->from_id)) {
-            throw std::invalid_argument("messageActionStarGiftUnique::from_id must not be null");
+    if (this->boost_peer.has_value()) {
+        if (!(*this->boost_peer)) {
+            throw std::invalid_argument("messageActionGiftCode::boost_peer must not be null");
         }
-        (*this->from_id)->serialize(_ag_writer);
+        (*this->boost_peer)->serialize(_ag_writer);
     }
-    if (_ag_eff_flags & (1U << 7)) {
-        if (this->peer.has_value()) {
-            if (!(*this->peer)) {
-                throw std::invalid_argument("messageActionStarGiftUnique::peer must not be null");
-            }
-            (*this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->days);
+    _ag_writer.write_string(this->slug);
+    if (_ag_eff_flags & (1U << 2)) {
+        if (this->currency.has_value()) {
+            _ag_writer.write_string(*this->currency);
         } else {
-            throw std::invalid_argument("messageActionStarGiftUnique::peer must be set when shared flag bit is active");
+            _ag_writer.write_string(std::string{});
         }
     }
-    if (_ag_eff_flags & (1U << 7)) {
-        if (this->saved_id.has_value()) {
-            _ag_writer.write_int64(*this->saved_id);
+    if (_ag_eff_flags & (1U << 2)) {
+        if (this->amount.has_value()) {
+            _ag_writer.write_int64(*this->amount);
         } else {
             _ag_writer.write_int64(0);
         }
     }
-    if (this->resale_amount.has_value()) {
-        if (!(*this->resale_amount)) {
-            throw std::invalid_argument("messageActionStarGiftUnique::resale_amount must not be null");
+    if (_ag_eff_flags & (1U << 3)) {
+        if (this->crypto_currency.has_value()) {
+            _ag_writer.write_string(*this->crypto_currency);
+        } else {
+            _ag_writer.write_string(std::string{});
         }
-        (*this->resale_amount)->serialize(_ag_writer);
     }
-    if (this->can_transfer_at.has_value()) {
-        _ag_writer.write_int32(*this->can_transfer_at);
-    }
-    if (this->can_resell_at.has_value()) {
-        _ag_writer.write_int32(*this->can_resell_at);
-    }
-    if (this->drop_original_details_stars.has_value()) {
-        _ag_writer.write_int64(*this->drop_original_details_stars);
-    }
-    if (this->can_craft_at.has_value()) {
-        _ag_writer.write_int32(*this->can_craft_at);
+    if (_ag_eff_flags & (1U << 3)) {
+        if (this->crypto_amount.has_value()) {
+            _ag_writer.write_int64(*this->crypto_amount);
+        } else {
+            _ag_writer.write_int64(0);
+        }
     }
     if (this->message.has_value()) {
         if (!(*this->message)) {
-            throw std::invalid_argument("messageActionStarGiftUnique::message must not be null");
+            throw std::invalid_argument("messageActionGiftCode::message must not be null");
         }
         (*this->message)->serialize(_ag_writer);
     }
 }
 
-void messageActionStarGiftUnique::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageActionGiftCode::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->upgrade = (this->flags & (1U << 0)) != 0;
-    this->transferred = (this->flags & (1U << 1)) != 0;
-    this->saved = (this->flags & (1U << 2)) != 0;
-    this->refunded = (this->flags & (1U << 5)) != 0;
-    this->prepaid_upgrade = (this->flags & (1U << 11)) != 0;
-    this->assigned = (this->flags & (1U << 13)) != 0;
-    this->from_offer = (this->flags & (1U << 14)) != 0;
-    this->craft = (this->flags & (1U << 16)) != 0;
-    this->name_hidden = (this->flags & (1U << 17)) != 0;
-    this->gift = deserialize_as<IStarGift>(_ag_reader);
-    if (this->flags & (1U << 3)) {
-        this->can_export_at = _ag_reader.read_int32();
+    this->via_giveaway = (this->flags & (1U << 0)) != 0;
+    this->unclaimed = (this->flags & (1U << 5)) != 0;
+    if (this->flags & (1U << 1)) {
+        this->boost_peer = deserialize_as<IPeer>(_ag_reader);
     } else {
-        this->can_export_at.reset();
+        this->boost_peer.reset();
+    }
+    this->days = _ag_reader.read_int32();
+    this->slug = _ag_reader.read_string();
+    if (this->flags & (1U << 2)) {
+        this->currency = _ag_reader.read_string();
+    } else {
+        this->currency.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->amount = _ag_reader.read_int64();
+    } else {
+        this->amount.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->crypto_currency = _ag_reader.read_string();
+    } else {
+        this->crypto_currency.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->crypto_amount = _ag_reader.read_int64();
+    } else {
+        this->crypto_amount.reset();
     }
     if (this->flags & (1U << 4)) {
-        this->transfer_stars = _ag_reader.read_int64();
-    } else {
-        this->transfer_stars.reset();
-    }
-    if (this->flags & (1U << 6)) {
-        this->from_id = deserialize_as<IPeer>(_ag_reader);
-    } else {
-        this->from_id.reset();
-    }
-    if (this->flags & (1U << 7)) {
-        this->peer = deserialize_as<IPeer>(_ag_reader);
-    } else {
-        this->peer.reset();
-    }
-    if (this->flags & (1U << 7)) {
-        this->saved_id = _ag_reader.read_int64();
-    } else {
-        this->saved_id.reset();
-    }
-    if (this->flags & (1U << 8)) {
-        this->resale_amount = deserialize_as<IStarsAmount>(_ag_reader);
-    } else {
-        this->resale_amount.reset();
-    }
-    if (this->flags & (1U << 9)) {
-        this->can_transfer_at = _ag_reader.read_int32();
-    } else {
-        this->can_transfer_at.reset();
-    }
-    if (this->flags & (1U << 10)) {
-        this->can_resell_at = _ag_reader.read_int32();
-    } else {
-        this->can_resell_at.reset();
-    }
-    if (this->flags & (1U << 12)) {
-        this->drop_original_details_stars = _ag_reader.read_int64();
-    } else {
-        this->drop_original_details_stars.reset();
-    }
-    if (this->flags & (1U << 15)) {
-        this->can_craft_at = _ag_reader.read_int32();
-    } else {
-        this->can_craft_at.reset();
-    }
-    if (this->flags & (1U << 18)) {
         this->message = deserialize_as<ITextWithEntities>(_ag_reader);
     } else {
         this->message.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::messageActionStarGiftUnique> messageActionStarGiftUnique::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionGiftCode> messageActionGiftCode::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionStarGiftUnique constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionGiftCode constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionStarGiftUnique>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionGiftCode>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionTodoCompletions::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionRequestedPeerSentMe::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionTodoCompletions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionRequestedPeerSentMe::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->button_id);
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->completed).size()));
-    for (const auto& _ag_item_0 : this->completed) {
-        _ag_writer.write_int32(_ag_item_0);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->incompleted).size()));
-    for (const auto& _ag_item_0 : this->incompleted) {
-        _ag_writer.write_int32(_ag_item_0);
+    _ag_writer.write_int32(static_cast<int32_t>((this->peers).size()));
+    for (const auto& _ag_item_0 : this->peers) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messageActionRequestedPeerSentMe::peers element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void messageActionTodoCompletions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageActionRequestedPeerSentMe::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->button_id = _ag_reader.read_int32();
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
         const int32_t _ag_count_0 = _ag_reader.read_int32();
         if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int32_t> _ag_tmp_0;
+        std::vector<std::shared_ptr<IRequestedPeer>> _ag_tmp_0;
         _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int32());
+            _ag_tmp_0.push_back(deserialize_as<IRequestedPeer>(_ag_reader));
         }
-        this->completed = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int32_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int32());
-        }
-        this->incompleted = std::move(_ag_tmp_0);
+        this->peers = std::move(_ag_tmp_0);
     }
 }
 
-std::shared_ptr<::auragram::api::messageActionTodoCompletions> messageActionTodoCompletions::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionRequestedPeerSentMe> messageActionRequestedPeerSentMe::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionTodoCompletions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionRequestedPeerSentMe constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionTodoCompletions>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionRequestedPeerSentMe>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionSuggestedPostRefund::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionStarGift::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionSuggestedPostRefund::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->payer_initiated) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-}
-
-void messageActionSuggestedPostRefund::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->payer_initiated = (this->flags & (1U << 0)) != 0;
-}
-
-std::shared_ptr<::auragram::api::messageActionSuggestedPostRefund> messageActionSuggestedPostRefund::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionSuggestedPostRefund constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionSuggestedPostRefund>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messageActionStarGiftPurchaseOfferDeclined::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messageActionStarGiftPurchaseOfferDeclined::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->expired) _ag_eff_flags |= (1U << 0);
+void messageActionStarGift::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x000fff3fU);
+    if (this->name_hidden) _ag_eff_flags |= (1U << 0);
+    if (this->message.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->saved) _ag_eff_flags |= (1U << 2);
+    if (this->converted) _ag_eff_flags |= (1U << 3);
+    if (this->convert_stars.has_value()) _ag_eff_flags |= (1U << 4);
+    if (this->upgraded || this->upgrade_msg_id.has_value()) _ag_eff_flags |= (1U << 5);
+    if (this->upgrade_stars.has_value()) _ag_eff_flags |= (1U << 8);
+    if (this->refunded) _ag_eff_flags |= (1U << 9);
+    if (this->can_upgrade) _ag_eff_flags |= (1U << 10);
+    if (this->from_id.has_value()) _ag_eff_flags |= (1U << 11);
+    if (this->peer.has_value() || this->saved_id.has_value()) _ag_eff_flags |= (1U << 12);
+    if (this->prepaid_upgrade) _ag_eff_flags |= (1U << 13);
+    if (this->prepaid_upgrade_hash.has_value()) _ag_eff_flags |= (1U << 14);
+    if (this->gift_msg_id.has_value()) _ag_eff_flags |= (1U << 15);
+    if (this->upgrade_separate) _ag_eff_flags |= (1U << 16);
+    if (this->auction_acquired) _ag_eff_flags |= (1U << 17);
+    if (this->to_id.has_value()) _ag_eff_flags |= (1U << 18);
+    if (this->gift_num.has_value()) _ag_eff_flags |= (1U << 19);
     _ag_writer.write_uint32(_ag_eff_flags);
     if (!(this->gift)) {
-        throw std::invalid_argument("messageActionStarGiftPurchaseOfferDeclined::gift must not be null");
+        throw std::invalid_argument("messageActionStarGift::gift must not be null");
     }
     (this->gift)->serialize(_ag_writer);
+    if (this->message.has_value()) {
+        if (!(*this->message)) {
+            throw std::invalid_argument("messageActionStarGift::message must not be null");
+        }
+        (*this->message)->serialize(_ag_writer);
+    }
+    if (this->convert_stars.has_value()) {
+        _ag_writer.write_int64(*this->convert_stars);
+    }
+    if (_ag_eff_flags & (1U << 5)) {
+        if (this->upgrade_msg_id.has_value()) {
+            _ag_writer.write_int32(*this->upgrade_msg_id);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (this->upgrade_stars.has_value()) {
+        _ag_writer.write_int64(*this->upgrade_stars);
+    }
+    if (this->from_id.has_value()) {
+        if (!(*this->from_id)) {
+            throw std::invalid_argument("messageActionStarGift::from_id must not be null");
+        }
+        (*this->from_id)->serialize(_ag_writer);
+    }
+    if (_ag_eff_flags & (1U << 12)) {
+        if (this->peer.has_value()) {
+            if (!(*this->peer)) {
+                throw std::invalid_argument("messageActionStarGift::peer must not be null");
+            }
+            (*this->peer)->serialize(_ag_writer);
+        } else {
+            throw std::invalid_argument("messageActionStarGift::peer must be set when shared flag bit is active");
+        }
+    }
+    if (_ag_eff_flags & (1U << 12)) {
+        if (this->saved_id.has_value()) {
+            _ag_writer.write_int64(*this->saved_id);
+        } else {
+            _ag_writer.write_int64(0);
+        }
+    }
+    if (this->prepaid_upgrade_hash.has_value()) {
+        _ag_writer.write_string(*this->prepaid_upgrade_hash);
+    }
+    if (this->gift_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->gift_msg_id);
+    }
+    if (this->to_id.has_value()) {
+        if (!(*this->to_id)) {
+            throw std::invalid_argument("messageActionStarGift::to_id must not be null");
+        }
+        (*this->to_id)->serialize(_ag_writer);
+    }
+    if (this->gift_num.has_value()) {
+        _ag_writer.write_int32(*this->gift_num);
+    }
+}
+
+void messageActionStarGift::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->name_hidden = (this->flags & (1U << 0)) != 0;
+    this->saved = (this->flags & (1U << 2)) != 0;
+    this->converted = (this->flags & (1U << 3)) != 0;
+    this->upgraded = (this->flags & (1U << 5)) != 0;
+    this->refunded = (this->flags & (1U << 9)) != 0;
+    this->can_upgrade = (this->flags & (1U << 10)) != 0;
+    this->prepaid_upgrade = (this->flags & (1U << 13)) != 0;
+    this->upgrade_separate = (this->flags & (1U << 16)) != 0;
+    this->auction_acquired = (this->flags & (1U << 17)) != 0;
+    this->gift = deserialize_as<IStarGift>(_ag_reader);
+    if (this->flags & (1U << 1)) {
+        this->message = deserialize_as<ITextWithEntities>(_ag_reader);
+    } else {
+        this->message.reset();
+    }
+    if (this->flags & (1U << 4)) {
+        this->convert_stars = _ag_reader.read_int64();
+    } else {
+        this->convert_stars.reset();
+    }
+    if (this->flags & (1U << 5)) {
+        this->upgrade_msg_id = _ag_reader.read_int32();
+    } else {
+        this->upgrade_msg_id.reset();
+    }
+    if (this->flags & (1U << 8)) {
+        this->upgrade_stars = _ag_reader.read_int64();
+    } else {
+        this->upgrade_stars.reset();
+    }
+    if (this->flags & (1U << 11)) {
+        this->from_id = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->from_id.reset();
+    }
+    if (this->flags & (1U << 12)) {
+        this->peer = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->peer.reset();
+    }
+    if (this->flags & (1U << 12)) {
+        this->saved_id = _ag_reader.read_int64();
+    } else {
+        this->saved_id.reset();
+    }
+    if (this->flags & (1U << 14)) {
+        this->prepaid_upgrade_hash = _ag_reader.read_string();
+    } else {
+        this->prepaid_upgrade_hash.reset();
+    }
+    if (this->flags & (1U << 15)) {
+        this->gift_msg_id = _ag_reader.read_int32();
+    } else {
+        this->gift_msg_id.reset();
+    }
+    if (this->flags & (1U << 18)) {
+        this->to_id = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->to_id.reset();
+    }
+    if (this->flags & (1U << 19)) {
+        this->gift_num = _ag_reader.read_int32();
+    } else {
+        this->gift_num.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messageActionStarGift> messageActionStarGift::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionStarGift constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionStarGift>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionConferenceCall::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionConferenceCall::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
+    if (this->missed) _ag_eff_flags |= (1U << 0);
+    if (this->active) _ag_eff_flags |= (1U << 1);
+    if (this->duration.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->other_participants.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->video) _ag_eff_flags |= (1U << 4);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->call_id);
+    if (this->duration.has_value()) {
+        _ag_writer.write_int32(*this->duration);
+    }
+    if (this->other_participants.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->other_participants).size()));
+        for (const auto& _ag_item_0 : *this->other_participants) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("messageActionConferenceCall::other_participants element must not be null");
+            }
+            (_ag_item_0)->serialize(_ag_writer);
+        }
+    }
+}
+
+void messageActionConferenceCall::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->missed = (this->flags & (1U << 0)) != 0;
+    this->active = (this->flags & (1U << 1)) != 0;
+    this->video = (this->flags & (1U << 4)) != 0;
+    this->call_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 2)) {
+        this->duration = _ag_reader.read_int32();
+    } else {
+        this->duration.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        {
+            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+            const int32_t _ag_count_0 = _ag_reader.read_int32();
+            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+            std::vector<std::shared_ptr<IPeer>> _ag_tmp_0;
+            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+                _ag_tmp_0.push_back(deserialize_as<IPeer>(_ag_reader));
+            }
+            this->other_participants = std::move(_ag_tmp_0);
+        }
+    } else {
+        this->other_participants.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messageActionConferenceCall> messageActionConferenceCall::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionConferenceCall constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionConferenceCall>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionSuggestedPostSuccess::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionSuggestedPostSuccess::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->price)) {
-        throw std::invalid_argument("messageActionStarGiftPurchaseOfferDeclined::price must not be null");
+        throw std::invalid_argument("messageActionSuggestedPostSuccess::price must not be null");
     }
     (this->price)->serialize(_ag_writer);
 }
 
-void messageActionStarGiftPurchaseOfferDeclined::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->expired = (this->flags & (1U << 0)) != 0;
-    this->gift = deserialize_as<IStarGift>(_ag_reader);
+void messageActionSuggestedPostSuccess::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->price = deserialize_as<IStarsAmount>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::messageActionStarGiftPurchaseOfferDeclined> messageActionStarGiftPurchaseOfferDeclined::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionSuggestedPostSuccess> messageActionSuggestedPostSuccess::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionStarGiftPurchaseOfferDeclined constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionSuggestedPostSuccess constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionStarGiftPurchaseOfferDeclined>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionSuggestedPostSuccess>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionNoForwardsRequest::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionStarGiftPurchaseOffer::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionNoForwardsRequest::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->expired) _ag_eff_flags |= (1U << 0);
+void messageActionStarGiftPurchaseOffer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->accepted) _ag_eff_flags |= (1U << 0);
+    if (this->declined) _ag_eff_flags |= (1U << 1);
     _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->gift)) {
+        throw std::invalid_argument("messageActionStarGiftPurchaseOffer::gift must not be null");
+    }
+    (this->gift)->serialize(_ag_writer);
+    if (!(this->price)) {
+        throw std::invalid_argument("messageActionStarGiftPurchaseOffer::price must not be null");
+    }
+    (this->price)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->expires_at);
+}
+
+void messageActionStarGiftPurchaseOffer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->accepted = (this->flags & (1U << 0)) != 0;
+    this->declined = (this->flags & (1U << 1)) != 0;
+    this->gift = deserialize_as<IStarGift>(_ag_reader);
+    this->price = deserialize_as<IStarsAmount>(_ag_reader);
+    this->expires_at = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messageActionStarGiftPurchaseOffer> messageActionStarGiftPurchaseOffer::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionStarGiftPurchaseOffer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionStarGiftPurchaseOffer>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionNoForwardsToggle::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionNoForwardsToggle::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_bool(this->prev_value);
     _ag_writer.write_bool(this->new_value);
 }
 
-void messageActionNoForwardsRequest::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->expired = (this->flags & (1U << 0)) != 0;
+void messageActionNoForwardsToggle::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->prev_value = _ag_reader.read_bool();
     this->new_value = _ag_reader.read_bool();
 }
 
-std::shared_ptr<::auragram::api::messageActionNoForwardsRequest> messageActionNoForwardsRequest::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageActionNoForwardsToggle> messageActionNoForwardsToggle::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionNoForwardsRequest constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageActionNoForwardsToggle constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionNoForwardsRequest>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionNoForwardsToggle>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageActionChangeCommunity::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageActionManagedBotCreated::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageActionChangeCommunity::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->community_id.has_value()) _ag_eff_flags |= (1U << 0);
+void messageActionManagedBotCreated::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->bot_id);
+}
+
+void messageActionManagedBotCreated::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->bot_id = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::messageActionManagedBotCreated> messageActionManagedBotCreated::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionManagedBotCreated constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionManagedBotCreated>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messageActionWalletTonConnectRequest::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messageActionWalletTonConnectRequest::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
+    if (this->topic.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->trace_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->accepted) _ag_eff_flags |= (1U << 2);
+    if (this->declined) _ag_eff_flags |= (1U << 3);
+    if (this->dapp_name.has_value()) _ag_eff_flags |= (1U << 4);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->community_id.has_value()) {
-        _ag_writer.write_int64(*this->community_id);
+    _ag_writer.write_int64(this->session_id);
+    _ag_writer.write_int32(this->expires);
+    if (this->topic.has_value()) {
+        _ag_writer.write_string(*this->topic);
+    }
+    if (this->trace_id.has_value()) {
+        _ag_writer.write_string(*this->trace_id);
+    }
+    if (this->dapp_name.has_value()) {
+        _ag_writer.write_string(*this->dapp_name);
     }
 }
 
-void messageActionChangeCommunity::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageActionWalletTonConnectRequest::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
+    this->accepted = (this->flags & (1U << 2)) != 0;
+    this->declined = (this->flags & (1U << 3)) != 0;
+    this->session_id = _ag_reader.read_int64();
+    this->expires = _ag_reader.read_int32();
     if (this->flags & (1U << 0)) {
-        this->community_id = _ag_reader.read_int64();
+        this->topic = _ag_reader.read_string();
     } else {
-        this->community_id.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::messageActionChangeCommunity> messageActionChangeCommunity::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageActionChangeCommunity constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messageActionChangeCommunity>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void dialogCommunity::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void dialogCommunity::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000004U);
-    if (this->pinned) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->community_id);
-    if (!(this->notify_settings)) {
-        throw std::invalid_argument("dialogCommunity::notify_settings must not be null");
-    }
-    (this->notify_settings)->serialize(_ag_writer);
-}
-
-void dialogCommunity::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->pinned = (this->flags & (1U << 2)) != 0;
-    this->community_id = _ag_reader.read_int64();
-    this->notify_settings = deserialize_as<IPeerNotifySettings>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::dialogCommunity> dialogCommunity::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected dialogCommunity constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::dialogCommunity>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void photoSize::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void photoSize::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->type);
-    _ag_writer.write_int32(this->w);
-    _ag_writer.write_int32(this->h);
-    _ag_writer.write_int32(this->size);
-}
-
-void photoSize::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->type = _ag_reader.read_string();
-    this->w = _ag_reader.read_int32();
-    this->h = _ag_reader.read_int32();
-    this->size = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::photoSize> photoSize::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected photoSize constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::photoSize>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void photoPathSize::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void photoPathSize::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->type);
-    _ag_writer.write_bytes(this->bytes);
-}
-
-void photoPathSize::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->type = _ag_reader.read_string();
-    this->bytes = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::photoPathSize> photoPathSize::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected photoPathSize constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::photoPathSize>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_sentCodeSuccess::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_sentCodeSuccess::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->authorization)) {
-        throw std::invalid_argument("auth_sentCodeSuccess::authorization must not be null");
-    }
-    (this->authorization)->serialize(_ag_writer);
-}
-
-void auth_sentCodeSuccess::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->authorization = deserialize_as<Iauth_Authorization>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::auth_sentCodeSuccess> auth_sentCodeSuccess::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_sentCodeSuccess constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_sentCodeSuccess>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_exportedAuthorization::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_exportedAuthorization::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->id);
-    _ag_writer.write_bytes(this->bytes);
-}
-
-void auth_exportedAuthorization::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = _ag_reader.read_int64();
-    this->bytes = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::auth_exportedAuthorization> auth_exportedAuthorization::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_exportedAuthorization constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_exportedAuthorization>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputNotifyBroadcasts::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputNotifyBroadcasts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputNotifyBroadcasts::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputNotifyBroadcasts> inputNotifyBroadcasts::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputNotifyBroadcasts constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputNotifyBroadcasts>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void peerNotifySettings::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void peerNotifySettings::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x000007ffU);
-    if (this->show_previews.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->silent.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->mute_until.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->ios_sound.has_value()) _ag_eff_flags |= (1U << 3);
-    if (this->android_sound.has_value()) _ag_eff_flags |= (1U << 4);
-    if (this->other_sound.has_value()) _ag_eff_flags |= (1U << 5);
-    if (this->stories_muted.has_value()) _ag_eff_flags |= (1U << 6);
-    if (this->stories_hide_sender.has_value()) _ag_eff_flags |= (1U << 7);
-    if (this->stories_ios_sound.has_value()) _ag_eff_flags |= (1U << 8);
-    if (this->stories_android_sound.has_value()) _ag_eff_flags |= (1U << 9);
-    if (this->stories_other_sound.has_value()) _ag_eff_flags |= (1U << 10);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->show_previews.has_value()) {
-        _ag_writer.write_bool(*this->show_previews);
-    }
-    if (this->silent.has_value()) {
-        _ag_writer.write_bool(*this->silent);
-    }
-    if (this->mute_until.has_value()) {
-        _ag_writer.write_int32(*this->mute_until);
-    }
-    if (this->ios_sound.has_value()) {
-        if (!(*this->ios_sound)) {
-            throw std::invalid_argument("peerNotifySettings::ios_sound must not be null");
-        }
-        (*this->ios_sound)->serialize(_ag_writer);
-    }
-    if (this->android_sound.has_value()) {
-        if (!(*this->android_sound)) {
-            throw std::invalid_argument("peerNotifySettings::android_sound must not be null");
-        }
-        (*this->android_sound)->serialize(_ag_writer);
-    }
-    if (this->other_sound.has_value()) {
-        if (!(*this->other_sound)) {
-            throw std::invalid_argument("peerNotifySettings::other_sound must not be null");
-        }
-        (*this->other_sound)->serialize(_ag_writer);
-    }
-    if (this->stories_muted.has_value()) {
-        _ag_writer.write_bool(*this->stories_muted);
-    }
-    if (this->stories_hide_sender.has_value()) {
-        _ag_writer.write_bool(*this->stories_hide_sender);
-    }
-    if (this->stories_ios_sound.has_value()) {
-        if (!(*this->stories_ios_sound)) {
-            throw std::invalid_argument("peerNotifySettings::stories_ios_sound must not be null");
-        }
-        (*this->stories_ios_sound)->serialize(_ag_writer);
-    }
-    if (this->stories_android_sound.has_value()) {
-        if (!(*this->stories_android_sound)) {
-            throw std::invalid_argument("peerNotifySettings::stories_android_sound must not be null");
-        }
-        (*this->stories_android_sound)->serialize(_ag_writer);
-    }
-    if (this->stories_other_sound.has_value()) {
-        if (!(*this->stories_other_sound)) {
-            throw std::invalid_argument("peerNotifySettings::stories_other_sound must not be null");
-        }
-        (*this->stories_other_sound)->serialize(_ag_writer);
-    }
-}
-
-void peerNotifySettings::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 0)) {
-        this->show_previews = _ag_reader.read_bool();
-    } else {
-        this->show_previews.reset();
+        this->topic.reset();
     }
     if (this->flags & (1U << 1)) {
-        this->silent = _ag_reader.read_bool();
+        this->trace_id = _ag_reader.read_string();
     } else {
-        this->silent.reset();
-    }
-    if (this->flags & (1U << 2)) {
-        this->mute_until = _ag_reader.read_int32();
-    } else {
-        this->mute_until.reset();
-    }
-    if (this->flags & (1U << 3)) {
-        this->ios_sound = deserialize_as<INotificationSound>(_ag_reader);
-    } else {
-        this->ios_sound.reset();
+        this->trace_id.reset();
     }
     if (this->flags & (1U << 4)) {
-        this->android_sound = deserialize_as<INotificationSound>(_ag_reader);
+        this->dapp_name = _ag_reader.read_string();
     } else {
-        this->android_sound.reset();
+        this->dapp_name.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messageActionWalletTonConnectRequest> messageActionWalletTonConnectRequest::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messageActionWalletTonConnectRequest constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messageActionWalletTonConnectRequest>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void dialog::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void dialog::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x000000ffU);
+    if (this->pts.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->draft.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->pinned) _ag_eff_flags |= (1U << 2);
+    if (this->unread_mark) _ag_eff_flags |= (1U << 3);
+    if (this->folder_id.has_value()) _ag_eff_flags |= (1U << 4);
+    if (this->ttl_period.has_value()) _ag_eff_flags |= (1U << 5);
+    if (this->view_forum_as_messages) _ag_eff_flags |= (1U << 6);
+    if (this->spam) _ag_eff_flags |= (1U << 7);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("dialog::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->top_message);
+    _ag_writer.write_int32(this->read_inbox_max_id);
+    _ag_writer.write_int32(this->read_outbox_max_id);
+    _ag_writer.write_int32(this->unread_count);
+    _ag_writer.write_int32(this->unread_mentions_count);
+    _ag_writer.write_int32(this->unread_reactions_count);
+    _ag_writer.write_int32(this->unread_poll_votes_count);
+    if (!(this->notify_settings)) {
+        throw std::invalid_argument("dialog::notify_settings must not be null");
+    }
+    (this->notify_settings)->serialize(_ag_writer);
+    if (this->pts.has_value()) {
+        _ag_writer.write_int32(*this->pts);
+    }
+    if (this->draft.has_value()) {
+        if (!(*this->draft)) {
+            throw std::invalid_argument("dialog::draft must not be null");
+        }
+        (*this->draft)->serialize(_ag_writer);
+    }
+    if (this->folder_id.has_value()) {
+        _ag_writer.write_int32(*this->folder_id);
+    }
+    if (this->ttl_period.has_value()) {
+        _ag_writer.write_int32(*this->ttl_period);
+    }
+}
+
+void dialog::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->pinned = (this->flags & (1U << 2)) != 0;
+    this->unread_mark = (this->flags & (1U << 3)) != 0;
+    this->view_forum_as_messages = (this->flags & (1U << 6)) != 0;
+    this->spam = (this->flags & (1U << 7)) != 0;
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->top_message = _ag_reader.read_int32();
+    this->read_inbox_max_id = _ag_reader.read_int32();
+    this->read_outbox_max_id = _ag_reader.read_int32();
+    this->unread_count = _ag_reader.read_int32();
+    this->unread_mentions_count = _ag_reader.read_int32();
+    this->unread_reactions_count = _ag_reader.read_int32();
+    this->unread_poll_votes_count = _ag_reader.read_int32();
+    this->notify_settings = deserialize_as<IPeerNotifySettings>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        this->pts = _ag_reader.read_int32();
+    } else {
+        this->pts.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->draft = deserialize_as<IDraftMessage>(_ag_reader);
+    } else {
+        this->draft.reset();
+    }
+    if (this->flags & (1U << 4)) {
+        this->folder_id = _ag_reader.read_int32();
+    } else {
+        this->folder_id.reset();
     }
     if (this->flags & (1U << 5)) {
-        this->other_sound = deserialize_as<INotificationSound>(_ag_reader);
+        this->ttl_period = _ag_reader.read_int32();
     } else {
-        this->other_sound.reset();
+        this->ttl_period.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::dialog> dialog::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected dialog constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::dialog>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void photo::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void photo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->has_stickers) _ag_eff_flags |= (1U << 0);
+    if (this->video_sizes.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->id);
+    _ag_writer.write_int64(this->access_hash);
+    _ag_writer.write_bytes(this->file_reference);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->sizes).size()));
+    for (const auto& _ag_item_0 : this->sizes) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("photo::sizes element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    if (this->video_sizes.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->video_sizes).size()));
+        for (const auto& _ag_item_0 : *this->video_sizes) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("photo::video_sizes element must not be null");
+            }
+            (_ag_item_0)->serialize(_ag_writer);
+        }
+    }
+    _ag_writer.write_int32(this->dc_id);
+}
+
+void photo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->has_stickers = (this->flags & (1U << 0)) != 0;
+    this->id = _ag_reader.read_int64();
+    this->access_hash = _ag_reader.read_int64();
+    this->file_reference = _ag_reader.read_bytes();
+    this->date = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IPhotoSize>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IPhotoSize>(_ag_reader));
+        }
+        this->sizes = std::move(_ag_tmp_0);
+    }
+    if (this->flags & (1U << 1)) {
+        {
+            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+            const int32_t _ag_count_0 = _ag_reader.read_int32();
+            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+            std::vector<std::shared_ptr<IVideoSize>> _ag_tmp_0;
+            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+                _ag_tmp_0.push_back(deserialize_as<IVideoSize>(_ag_reader));
+            }
+            this->video_sizes = std::move(_ag_tmp_0);
+        }
+    } else {
+        this->video_sizes.reset();
+    }
+    this->dc_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::photo> photo::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected photo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::photo>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void photoStrippedSize::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void photoStrippedSize::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->type);
+    _ag_writer.write_bytes(this->bytes);
+}
+
+void photoStrippedSize::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->type = _ag_reader.read_string();
+    this->bytes = _ag_reader.read_bytes();
+}
+
+std::shared_ptr<::auragram::api::photoStrippedSize> photoStrippedSize::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected photoStrippedSize constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::photoStrippedSize>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void geoPoint::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void geoPoint::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->accuracy_radius.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_double(this->long_);
+    _ag_writer.write_double(this->lat);
+    _ag_writer.write_int64(this->access_hash);
+    if (this->accuracy_radius.has_value()) {
+        _ag_writer.write_int32(*this->accuracy_radius);
+    }
+}
+
+void geoPoint::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->long_ = _ag_reader.read_double();
+    this->lat = _ag_reader.read_double();
+    this->access_hash = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->accuracy_radius = _ag_reader.read_int32();
+    } else {
+        this->accuracy_radius.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::geoPoint> geoPoint::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected geoPoint constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::geoPoint>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void auth_authorization::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void auth_authorization::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+    if (this->tmp_sessions.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->setup_password_required || this->otherwise_relogin_days.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->future_auth_token.has_value()) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->otherwise_relogin_days.has_value()) {
+            _ag_writer.write_int32(*this->otherwise_relogin_days);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (this->tmp_sessions.has_value()) {
+        _ag_writer.write_int32(*this->tmp_sessions);
+    }
+    if (this->future_auth_token.has_value()) {
+        _ag_writer.write_bytes(*this->future_auth_token);
+    }
+    if (!(this->user)) {
+        throw std::invalid_argument("auth_authorization::user must not be null");
+    }
+    (this->user)->serialize(_ag_writer);
+}
+
+void auth_authorization::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->setup_password_required = (this->flags & (1U << 1)) != 0;
+    if (this->flags & (1U << 1)) {
+        this->otherwise_relogin_days = _ag_reader.read_int32();
+    } else {
+        this->otherwise_relogin_days.reset();
+    }
+    if (this->flags & (1U << 0)) {
+        this->tmp_sessions = _ag_reader.read_int32();
+    } else {
+        this->tmp_sessions.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->future_auth_token = _ag_reader.read_bytes();
+    } else {
+        this->future_auth_token.reset();
+    }
+    this->user = deserialize_as<IUser>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::auth_authorization> auth_authorization::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected auth_authorization constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::auth_authorization>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputNotifyUsers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputNotifyUsers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputNotifyUsers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputNotifyUsers> inputNotifyUsers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputNotifyUsers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputNotifyUsers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputNotifyCommunity::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputNotifyCommunity::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->community)) {
+        throw std::invalid_argument("inputNotifyCommunity::community must not be null");
+    }
+    (this->community)->serialize(_ag_writer);
+}
+
+void inputNotifyCommunity::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->community = deserialize_as<IInputChannel>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::inputNotifyCommunity> inputNotifyCommunity::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputNotifyCommunity constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputNotifyCommunity>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallPaper::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallPaper::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
+    if (this->creator) _ag_eff_flags |= (1U << 0);
+    if (this->default_) _ag_eff_flags |= (1U << 1);
+    if (this->settings.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->pattern) _ag_eff_flags |= (1U << 3);
+    if (this->dark) _ag_eff_flags |= (1U << 4);
+    _ag_writer.write_int64(this->id);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->access_hash);
+    _ag_writer.write_string(this->slug);
+    if (!(this->document)) {
+        throw std::invalid_argument("wallPaper::document must not be null");
+    }
+    (this->document)->serialize(_ag_writer);
+    if (this->settings.has_value()) {
+        if (!(*this->settings)) {
+            throw std::invalid_argument("wallPaper::settings must not be null");
+        }
+        (*this->settings)->serialize(_ag_writer);
+    }
+}
+
+void wallPaper::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = _ag_reader.read_int64();
+    this->flags = _ag_reader.read_uint32();
+    this->creator = (this->flags & (1U << 0)) != 0;
+    this->default_ = (this->flags & (1U << 1)) != 0;
+    this->pattern = (this->flags & (1U << 3)) != 0;
+    this->dark = (this->flags & (1U << 4)) != 0;
+    this->access_hash = _ag_reader.read_int64();
+    this->slug = _ag_reader.read_string();
+    this->document = deserialize_as<IDocument>(_ag_reader);
+    if (this->flags & (1U << 2)) {
+        this->settings = deserialize_as<IWallPaperSettings>(_ag_reader);
+    } else {
+        this->settings.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::wallPaper> wallPaper::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallPaper constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallPaper>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputReportReasonPornography::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputReportReasonPornography::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputReportReasonPornography::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputReportReasonPornography> inputReportReasonPornography::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputReportReasonPornography constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputReportReasonPornography>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputReportReasonGeoIrrelevant::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputReportReasonGeoIrrelevant::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputReportReasonGeoIrrelevant::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputReportReasonGeoIrrelevant> inputReportReasonGeoIrrelevant::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputReportReasonGeoIrrelevant constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputReportReasonGeoIrrelevant>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void userFull::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void userFull::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x7ff7f8ffU);
+    if (this->blocked) _ag_eff_flags |= (1U << 0);
+    if (this->about.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->profile_photo.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->bot_info.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->phone_calls_available) _ag_eff_flags |= (1U << 4);
+    if (this->phone_calls_private) _ag_eff_flags |= (1U << 5);
+    if (this->pinned_msg_id.has_value()) _ag_eff_flags |= (1U << 6);
+    if (this->can_pin_message) _ag_eff_flags |= (1U << 7);
+    if (this->folder_id.has_value()) _ag_eff_flags |= (1U << 11);
+    if (this->has_scheduled) _ag_eff_flags |= (1U << 12);
+    if (this->video_calls_available) _ag_eff_flags |= (1U << 13);
+    if (this->ttl_period.has_value()) _ag_eff_flags |= (1U << 14);
+    if (this->theme.has_value()) _ag_eff_flags |= (1U << 15);
+    if (this->private_forward_name.has_value()) _ag_eff_flags |= (1U << 16);
+    if (this->bot_group_admin_rights.has_value()) _ag_eff_flags |= (1U << 17);
+    if (this->bot_broadcast_admin_rights.has_value()) _ag_eff_flags |= (1U << 18);
+    if (this->voice_messages_forbidden) _ag_eff_flags |= (1U << 20);
+    if (this->personal_photo.has_value()) _ag_eff_flags |= (1U << 21);
+    if (this->fallback_photo.has_value()) _ag_eff_flags |= (1U << 22);
+    if (this->translations_disabled) _ag_eff_flags |= (1U << 23);
+    if (this->wallpaper.has_value()) _ag_eff_flags |= (1U << 24);
+    if (this->stories.has_value()) _ag_eff_flags |= (1U << 25);
+    if (this->stories_pinned_available) _ag_eff_flags |= (1U << 26);
+    if (this->blocked_my_stories_from) _ag_eff_flags |= (1U << 27);
+    if (this->wallpaper_overridden) _ag_eff_flags |= (1U << 28);
+    if (this->contact_require_premium) _ag_eff_flags |= (1U << 29);
+    if (this->read_dates_private) _ag_eff_flags |= (1U << 30);
+    uint32_t _ag_eff_flags2 = (this->flags2 & ~0x1fffdfffU);
+    if (this->business_work_hours.has_value()) _ag_eff_flags2 |= (1U << 0);
+    if (this->business_location.has_value()) _ag_eff_flags2 |= (1U << 1);
+    if (this->business_greeting_message.has_value()) _ag_eff_flags2 |= (1U << 2);
+    if (this->business_away_message.has_value()) _ag_eff_flags2 |= (1U << 3);
+    if (this->business_intro.has_value()) _ag_eff_flags2 |= (1U << 4);
+    if (this->birthday.has_value()) _ag_eff_flags2 |= (1U << 5);
+    if (this->personal_channel_id.has_value() || this->personal_channel_message.has_value()) _ag_eff_flags2 |= (1U << 6);
+    if (this->sponsored_enabled) _ag_eff_flags2 |= (1U << 7);
+    if (this->stargifts_count.has_value()) _ag_eff_flags2 |= (1U << 8);
+    if (this->can_view_revenue) _ag_eff_flags2 |= (1U << 9);
+    if (this->bot_can_manage_emoji_status) _ag_eff_flags2 |= (1U << 10);
+    if (this->starref_program.has_value()) _ag_eff_flags2 |= (1U << 11);
+    if (this->bot_verification.has_value()) _ag_eff_flags2 |= (1U << 12);
+    if (this->send_paid_messages_stars.has_value()) _ag_eff_flags2 |= (1U << 14);
+    if (this->disallowed_gifts.has_value()) _ag_eff_flags2 |= (1U << 15);
+    if (this->display_gifts_button) _ag_eff_flags2 |= (1U << 16);
+    if (this->stars_rating.has_value()) _ag_eff_flags2 |= (1U << 17);
+    if (this->stars_my_pending_rating.has_value() || this->stars_my_pending_rating_date.has_value()) _ag_eff_flags2 |= (1U << 18);
+    if (this->wallet_card.has_value()) _ag_eff_flags2 |= (1U << 19);
+    if (this->main_tab.has_value()) _ag_eff_flags2 |= (1U << 20);
+    if (this->saved_music.has_value()) _ag_eff_flags2 |= (1U << 21);
+    if (this->note.has_value()) _ag_eff_flags2 |= (1U << 22);
+    if (this->noforwards_my_enabled) _ag_eff_flags2 |= (1U << 23);
+    if (this->noforwards_peer_enabled) _ag_eff_flags2 |= (1U << 24);
+    if (this->bot_manager_id.has_value()) _ag_eff_flags2 |= (1U << 25);
+    if (this->unofficial_security_risk) _ag_eff_flags2 |= (1U << 26);
+    if (this->share_theme.has_value()) _ag_eff_flags2 |= (1U << 27);
+    if (this->bot_profile_widget.has_value()) _ag_eff_flags2 |= (1U << 28);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_uint32(_ag_eff_flags2);
+    _ag_writer.write_int64(this->id);
+    if (this->about.has_value()) {
+        _ag_writer.write_string(*this->about);
+    }
+    if (!(this->settings)) {
+        throw std::invalid_argument("userFull::settings must not be null");
+    }
+    (this->settings)->serialize(_ag_writer);
+    if (this->personal_photo.has_value()) {
+        if (!(*this->personal_photo)) {
+            throw std::invalid_argument("userFull::personal_photo must not be null");
+        }
+        (*this->personal_photo)->serialize(_ag_writer);
+    }
+    if (this->profile_photo.has_value()) {
+        if (!(*this->profile_photo)) {
+            throw std::invalid_argument("userFull::profile_photo must not be null");
+        }
+        (*this->profile_photo)->serialize(_ag_writer);
+    }
+    if (this->fallback_photo.has_value()) {
+        if (!(*this->fallback_photo)) {
+            throw std::invalid_argument("userFull::fallback_photo must not be null");
+        }
+        (*this->fallback_photo)->serialize(_ag_writer);
+    }
+    if (!(this->notify_settings)) {
+        throw std::invalid_argument("userFull::notify_settings must not be null");
+    }
+    (this->notify_settings)->serialize(_ag_writer);
+    if (this->bot_info.has_value()) {
+        if (!(*this->bot_info)) {
+            throw std::invalid_argument("userFull::bot_info must not be null");
+        }
+        (*this->bot_info)->serialize(_ag_writer);
+    }
+    if (this->pinned_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->pinned_msg_id);
+    }
+    _ag_writer.write_int32(this->common_chats_count);
+    if (this->folder_id.has_value()) {
+        _ag_writer.write_int32(*this->folder_id);
+    }
+    if (this->ttl_period.has_value()) {
+        _ag_writer.write_int32(*this->ttl_period);
+    }
+    if (this->theme.has_value()) {
+        if (!(*this->theme)) {
+            throw std::invalid_argument("userFull::theme must not be null");
+        }
+        (*this->theme)->serialize(_ag_writer);
+    }
+    if (this->private_forward_name.has_value()) {
+        _ag_writer.write_string(*this->private_forward_name);
+    }
+    if (this->bot_group_admin_rights.has_value()) {
+        if (!(*this->bot_group_admin_rights)) {
+            throw std::invalid_argument("userFull::bot_group_admin_rights must not be null");
+        }
+        (*this->bot_group_admin_rights)->serialize(_ag_writer);
+    }
+    if (this->bot_broadcast_admin_rights.has_value()) {
+        if (!(*this->bot_broadcast_admin_rights)) {
+            throw std::invalid_argument("userFull::bot_broadcast_admin_rights must not be null");
+        }
+        (*this->bot_broadcast_admin_rights)->serialize(_ag_writer);
+    }
+    if (this->wallpaper.has_value()) {
+        if (!(*this->wallpaper)) {
+            throw std::invalid_argument("userFull::wallpaper must not be null");
+        }
+        (*this->wallpaper)->serialize(_ag_writer);
+    }
+    if (this->stories.has_value()) {
+        if (!(*this->stories)) {
+            throw std::invalid_argument("userFull::stories must not be null");
+        }
+        (*this->stories)->serialize(_ag_writer);
+    }
+    if (this->business_work_hours.has_value()) {
+        if (!(*this->business_work_hours)) {
+            throw std::invalid_argument("userFull::business_work_hours must not be null");
+        }
+        (*this->business_work_hours)->serialize(_ag_writer);
+    }
+    if (this->business_location.has_value()) {
+        if (!(*this->business_location)) {
+            throw std::invalid_argument("userFull::business_location must not be null");
+        }
+        (*this->business_location)->serialize(_ag_writer);
+    }
+    if (this->business_greeting_message.has_value()) {
+        if (!(*this->business_greeting_message)) {
+            throw std::invalid_argument("userFull::business_greeting_message must not be null");
+        }
+        (*this->business_greeting_message)->serialize(_ag_writer);
+    }
+    if (this->business_away_message.has_value()) {
+        if (!(*this->business_away_message)) {
+            throw std::invalid_argument("userFull::business_away_message must not be null");
+        }
+        (*this->business_away_message)->serialize(_ag_writer);
+    }
+    if (this->business_intro.has_value()) {
+        if (!(*this->business_intro)) {
+            throw std::invalid_argument("userFull::business_intro must not be null");
+        }
+        (*this->business_intro)->serialize(_ag_writer);
+    }
+    if (this->birthday.has_value()) {
+        if (!(*this->birthday)) {
+            throw std::invalid_argument("userFull::birthday must not be null");
+        }
+        (*this->birthday)->serialize(_ag_writer);
+    }
+    if (_ag_eff_flags2 & (1U << 6)) {
+        if (this->personal_channel_id.has_value()) {
+            _ag_writer.write_int64(*this->personal_channel_id);
+        } else {
+            _ag_writer.write_int64(0);
+        }
+    }
+    if (_ag_eff_flags2 & (1U << 6)) {
+        if (this->personal_channel_message.has_value()) {
+            _ag_writer.write_int32(*this->personal_channel_message);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (this->stargifts_count.has_value()) {
+        _ag_writer.write_int32(*this->stargifts_count);
+    }
+    if (this->starref_program.has_value()) {
+        if (!(*this->starref_program)) {
+            throw std::invalid_argument("userFull::starref_program must not be null");
+        }
+        (*this->starref_program)->serialize(_ag_writer);
+    }
+    if (this->bot_verification.has_value()) {
+        if (!(*this->bot_verification)) {
+            throw std::invalid_argument("userFull::bot_verification must not be null");
+        }
+        (*this->bot_verification)->serialize(_ag_writer);
+    }
+    if (this->send_paid_messages_stars.has_value()) {
+        _ag_writer.write_int64(*this->send_paid_messages_stars);
+    }
+    if (this->disallowed_gifts.has_value()) {
+        if (!(*this->disallowed_gifts)) {
+            throw std::invalid_argument("userFull::disallowed_gifts must not be null");
+        }
+        (*this->disallowed_gifts)->serialize(_ag_writer);
+    }
+    if (this->stars_rating.has_value()) {
+        if (!(*this->stars_rating)) {
+            throw std::invalid_argument("userFull::stars_rating must not be null");
+        }
+        (*this->stars_rating)->serialize(_ag_writer);
+    }
+    if (_ag_eff_flags2 & (1U << 18)) {
+        if (this->stars_my_pending_rating.has_value()) {
+            if (!(*this->stars_my_pending_rating)) {
+                throw std::invalid_argument("userFull::stars_my_pending_rating must not be null");
+            }
+            (*this->stars_my_pending_rating)->serialize(_ag_writer);
+        } else {
+            throw std::invalid_argument("userFull::stars_my_pending_rating must be set when shared flag bit is active");
+        }
+    }
+    if (_ag_eff_flags2 & (1U << 18)) {
+        if (this->stars_my_pending_rating_date.has_value()) {
+            _ag_writer.write_int32(*this->stars_my_pending_rating_date);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (this->main_tab.has_value()) {
+        if (!(*this->main_tab)) {
+            throw std::invalid_argument("userFull::main_tab must not be null");
+        }
+        (*this->main_tab)->serialize(_ag_writer);
+    }
+    if (this->saved_music.has_value()) {
+        if (!(*this->saved_music)) {
+            throw std::invalid_argument("userFull::saved_music must not be null");
+        }
+        (*this->saved_music)->serialize(_ag_writer);
+    }
+    if (this->note.has_value()) {
+        if (!(*this->note)) {
+            throw std::invalid_argument("userFull::note must not be null");
+        }
+        (*this->note)->serialize(_ag_writer);
+    }
+    if (this->bot_manager_id.has_value()) {
+        _ag_writer.write_int64(*this->bot_manager_id);
+    }
+    if (this->wallet_card.has_value()) {
+        if (!(*this->wallet_card)) {
+            throw std::invalid_argument("userFull::wallet_card must not be null");
+        }
+        (*this->wallet_card)->serialize(_ag_writer);
+    }
+    if (this->share_theme.has_value()) {
+        if (!(*this->share_theme)) {
+            throw std::invalid_argument("userFull::share_theme must not be null");
+        }
+        (*this->share_theme)->serialize(_ag_writer);
+    }
+    if (this->bot_profile_widget.has_value()) {
+        if (!(*this->bot_profile_widget)) {
+            throw std::invalid_argument("userFull::bot_profile_widget must not be null");
+        }
+        (*this->bot_profile_widget)->serialize(_ag_writer);
+    }
+}
+
+void userFull::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->blocked = (this->flags & (1U << 0)) != 0;
+    this->phone_calls_available = (this->flags & (1U << 4)) != 0;
+    this->phone_calls_private = (this->flags & (1U << 5)) != 0;
+    this->can_pin_message = (this->flags & (1U << 7)) != 0;
+    this->has_scheduled = (this->flags & (1U << 12)) != 0;
+    this->video_calls_available = (this->flags & (1U << 13)) != 0;
+    this->voice_messages_forbidden = (this->flags & (1U << 20)) != 0;
+    this->translations_disabled = (this->flags & (1U << 23)) != 0;
+    this->stories_pinned_available = (this->flags & (1U << 26)) != 0;
+    this->blocked_my_stories_from = (this->flags & (1U << 27)) != 0;
+    this->wallpaper_overridden = (this->flags & (1U << 28)) != 0;
+    this->contact_require_premium = (this->flags & (1U << 29)) != 0;
+    this->read_dates_private = (this->flags & (1U << 30)) != 0;
+    this->flags2 = _ag_reader.read_uint32();
+    this->sponsored_enabled = (this->flags2 & (1U << 7)) != 0;
+    this->can_view_revenue = (this->flags2 & (1U << 9)) != 0;
+    this->bot_can_manage_emoji_status = (this->flags2 & (1U << 10)) != 0;
+    this->display_gifts_button = (this->flags2 & (1U << 16)) != 0;
+    this->noforwards_my_enabled = (this->flags2 & (1U << 23)) != 0;
+    this->noforwards_peer_enabled = (this->flags2 & (1U << 24)) != 0;
+    this->unofficial_security_risk = (this->flags2 & (1U << 26)) != 0;
+    this->id = _ag_reader.read_int64();
+    if (this->flags & (1U << 1)) {
+        this->about = _ag_reader.read_string();
+    } else {
+        this->about.reset();
+    }
+    this->settings = deserialize_as<IPeerSettings>(_ag_reader);
+    if (this->flags & (1U << 21)) {
+        this->personal_photo = deserialize_as<IPhoto>(_ag_reader);
+    } else {
+        this->personal_photo.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->profile_photo = deserialize_as<IPhoto>(_ag_reader);
+    } else {
+        this->profile_photo.reset();
+    }
+    if (this->flags & (1U << 22)) {
+        this->fallback_photo = deserialize_as<IPhoto>(_ag_reader);
+    } else {
+        this->fallback_photo.reset();
+    }
+    this->notify_settings = deserialize_as<IPeerNotifySettings>(_ag_reader);
+    if (this->flags & (1U << 3)) {
+        this->bot_info = deserialize_as<IBotInfo>(_ag_reader);
+    } else {
+        this->bot_info.reset();
     }
     if (this->flags & (1U << 6)) {
-        this->stories_muted = _ag_reader.read_bool();
+        this->pinned_msg_id = _ag_reader.read_int32();
     } else {
-        this->stories_muted.reset();
+        this->pinned_msg_id.reset();
     }
-    if (this->flags & (1U << 7)) {
-        this->stories_hide_sender = _ag_reader.read_bool();
+    this->common_chats_count = _ag_reader.read_int32();
+    if (this->flags & (1U << 11)) {
+        this->folder_id = _ag_reader.read_int32();
     } else {
-        this->stories_hide_sender.reset();
+        this->folder_id.reset();
     }
-    if (this->flags & (1U << 8)) {
-        this->stories_ios_sound = deserialize_as<INotificationSound>(_ag_reader);
+    if (this->flags & (1U << 14)) {
+        this->ttl_period = _ag_reader.read_int32();
     } else {
-        this->stories_ios_sound.reset();
+        this->ttl_period.reset();
     }
-    if (this->flags & (1U << 9)) {
-        this->stories_android_sound = deserialize_as<INotificationSound>(_ag_reader);
+    if (this->flags & (1U << 15)) {
+        this->theme = deserialize_as<IChatTheme>(_ag_reader);
     } else {
-        this->stories_android_sound.reset();
+        this->theme.reset();
     }
-    if (this->flags & (1U << 10)) {
-        this->stories_other_sound = deserialize_as<INotificationSound>(_ag_reader);
+    if (this->flags & (1U << 16)) {
+        this->private_forward_name = _ag_reader.read_string();
     } else {
-        this->stories_other_sound.reset();
+        this->private_forward_name.reset();
+    }
+    if (this->flags & (1U << 17)) {
+        this->bot_group_admin_rights = deserialize_as<IChatAdminRights>(_ag_reader);
+    } else {
+        this->bot_group_admin_rights.reset();
+    }
+    if (this->flags & (1U << 18)) {
+        this->bot_broadcast_admin_rights = deserialize_as<IChatAdminRights>(_ag_reader);
+    } else {
+        this->bot_broadcast_admin_rights.reset();
+    }
+    if (this->flags & (1U << 24)) {
+        this->wallpaper = deserialize_as<IWallPaper>(_ag_reader);
+    } else {
+        this->wallpaper.reset();
+    }
+    if (this->flags & (1U << 25)) {
+        this->stories = deserialize_as<IPeerStories>(_ag_reader);
+    } else {
+        this->stories.reset();
+    }
+    if (this->flags2 & (1U << 0)) {
+        this->business_work_hours = deserialize_as<IBusinessWorkHours>(_ag_reader);
+    } else {
+        this->business_work_hours.reset();
+    }
+    if (this->flags2 & (1U << 1)) {
+        this->business_location = deserialize_as<IBusinessLocation>(_ag_reader);
+    } else {
+        this->business_location.reset();
+    }
+    if (this->flags2 & (1U << 2)) {
+        this->business_greeting_message = deserialize_as<IBusinessGreetingMessage>(_ag_reader);
+    } else {
+        this->business_greeting_message.reset();
+    }
+    if (this->flags2 & (1U << 3)) {
+        this->business_away_message = deserialize_as<IBusinessAwayMessage>(_ag_reader);
+    } else {
+        this->business_away_message.reset();
+    }
+    if (this->flags2 & (1U << 4)) {
+        this->business_intro = deserialize_as<IBusinessIntro>(_ag_reader);
+    } else {
+        this->business_intro.reset();
+    }
+    if (this->flags2 & (1U << 5)) {
+        this->birthday = deserialize_as<IBirthday>(_ag_reader);
+    } else {
+        this->birthday.reset();
+    }
+    if (this->flags2 & (1U << 6)) {
+        this->personal_channel_id = _ag_reader.read_int64();
+    } else {
+        this->personal_channel_id.reset();
+    }
+    if (this->flags2 & (1U << 6)) {
+        this->personal_channel_message = _ag_reader.read_int32();
+    } else {
+        this->personal_channel_message.reset();
+    }
+    if (this->flags2 & (1U << 8)) {
+        this->stargifts_count = _ag_reader.read_int32();
+    } else {
+        this->stargifts_count.reset();
+    }
+    if (this->flags2 & (1U << 11)) {
+        this->starref_program = deserialize_as<IStarRefProgram>(_ag_reader);
+    } else {
+        this->starref_program.reset();
+    }
+    if (this->flags2 & (1U << 12)) {
+        this->bot_verification = deserialize_as<IBotVerification>(_ag_reader);
+    } else {
+        this->bot_verification.reset();
+    }
+    if (this->flags2 & (1U << 14)) {
+        this->send_paid_messages_stars = _ag_reader.read_int64();
+    } else {
+        this->send_paid_messages_stars.reset();
+    }
+    if (this->flags2 & (1U << 15)) {
+        this->disallowed_gifts = deserialize_as<IDisallowedGiftsSettings>(_ag_reader);
+    } else {
+        this->disallowed_gifts.reset();
+    }
+    if (this->flags2 & (1U << 17)) {
+        this->stars_rating = deserialize_as<IStarsRating>(_ag_reader);
+    } else {
+        this->stars_rating.reset();
+    }
+    if (this->flags2 & (1U << 18)) {
+        this->stars_my_pending_rating = deserialize_as<IStarsRating>(_ag_reader);
+    } else {
+        this->stars_my_pending_rating.reset();
+    }
+    if (this->flags2 & (1U << 18)) {
+        this->stars_my_pending_rating_date = _ag_reader.read_int32();
+    } else {
+        this->stars_my_pending_rating_date.reset();
+    }
+    if (this->flags2 & (1U << 20)) {
+        this->main_tab = deserialize_as<IProfileTab>(_ag_reader);
+    } else {
+        this->main_tab.reset();
+    }
+    if (this->flags2 & (1U << 21)) {
+        this->saved_music = deserialize_as<IDocument>(_ag_reader);
+    } else {
+        this->saved_music.reset();
+    }
+    if (this->flags2 & (1U << 22)) {
+        this->note = deserialize_as<ITextWithEntities>(_ag_reader);
+    } else {
+        this->note.reset();
+    }
+    if (this->flags2 & (1U << 25)) {
+        this->bot_manager_id = _ag_reader.read_int64();
+    } else {
+        this->bot_manager_id.reset();
+    }
+    if (this->flags2 & (1U << 19)) {
+        this->wallet_card = deserialize_as<Iwallet_Card>(_ag_reader);
+    } else {
+        this->wallet_card.reset();
+    }
+    if (this->flags2 & (1U << 27)) {
+        this->share_theme = deserialize_as<IShareTheme>(_ag_reader);
+    } else {
+        this->share_theme.reset();
+    }
+    if (this->flags2 & (1U << 28)) {
+        this->bot_profile_widget = deserialize_as<IBotProfileWidget>(_ag_reader);
+    } else {
+        this->bot_profile_widget.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::peerNotifySettings> peerNotifySettings::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::userFull> userFull::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected peerNotifySettings constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected userFull constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::peerNotifySettings>();
+    auto _ag_obj = std::make_shared<::auragram::api::userFull>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputReportReasonSpam::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_contactsNotModified::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputReportReasonSpam::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_contactsNotModified::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void inputReportReasonSpam::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void contacts_contactsNotModified::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::inputReportReasonSpam> inputReportReasonSpam::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::contacts_contactsNotModified> contacts_contactsNotModified::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputReportReasonSpam constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected contacts_contactsNotModified constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputReportReasonSpam>();
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_contactsNotModified>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputReportReasonOther::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_blockedSlice::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputReportReasonOther::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputReportReasonOther::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputReportReasonOther> inputReportReasonOther::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputReportReasonOther constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputReportReasonOther>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputReportReasonIllegalDrugs::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputReportReasonIllegalDrugs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputReportReasonIllegalDrugs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputReportReasonIllegalDrugs> inputReportReasonIllegalDrugs::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputReportReasonIllegalDrugs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputReportReasonIllegalDrugs>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void importedContact::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void importedContact::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->user_id);
-    _ag_writer.write_int64(this->client_id);
-}
-
-void importedContact::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->user_id = _ag_reader.read_int64();
-    this->client_id = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::importedContact> importedContact::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected importedContact constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::importedContact>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_importedContacts::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_importedContacts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->imported).size()));
-    for (const auto& _ag_item_0 : this->imported) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("contacts_importedContacts::imported element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->popular_invites).size()));
-    for (const auto& _ag_item_0 : this->popular_invites) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("contacts_importedContacts::popular_invites element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->retry_contacts).size()));
-    for (const auto& _ag_item_0 : this->retry_contacts) {
-        _ag_writer.write_int64(_ag_item_0);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
-    for (const auto& _ag_item_0 : this->users) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("contacts_importedContacts::users element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void contacts_importedContacts::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IImportedContact>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IImportedContact>(_ag_reader));
-        }
-        this->imported = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IPopularContact>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IPopularContact>(_ag_reader));
-        }
-        this->popular_invites = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int64_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int64());
-        }
-        this->retry_contacts = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
-        }
-        this->users = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::contacts_importedContacts> contacts_importedContacts::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_importedContacts constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_importedContacts>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_dialogsSlice::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_dialogsSlice::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_blockedSlice::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->count);
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->dialogs).size()));
-    for (const auto& _ag_item_0 : this->dialogs) {
+    _ag_writer.write_int32(static_cast<int32_t>((this->blocked).size()));
+    for (const auto& _ag_item_0 : this->blocked) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_dialogsSlice::dialogs element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->messages).size()));
-    for (const auto& _ag_item_0 : this->messages) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_dialogsSlice::messages element must not be null");
+            throw std::invalid_argument("contacts_blockedSlice::blocked element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
@@ -2826,7 +3436,7 @@ void messages_dialogsSlice::serialize_body(mtproto::BinaryWriter& _ag_writer) co
     _ag_writer.write_int32(static_cast<int32_t>((this->chats).size()));
     for (const auto& _ag_item_0 : this->chats) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_dialogsSlice::chats element must not be null");
+            throw std::invalid_argument("contacts_blockedSlice::chats element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
@@ -2834,37 +3444,25 @@ void messages_dialogsSlice::serialize_body(mtproto::BinaryWriter& _ag_writer) co
     _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
     for (const auto& _ag_item_0 : this->users) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_dialogsSlice::users element must not be null");
+            throw std::invalid_argument("contacts_blockedSlice::users element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void messages_dialogsSlice::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void contacts_blockedSlice::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->count = _ag_reader.read_int32();
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
         const int32_t _ag_count_0 = _ag_reader.read_int32();
         if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IDialog>> _ag_tmp_0;
+        std::vector<std::shared_ptr<IPeerBlocked>> _ag_tmp_0;
         _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IDialog>(_ag_reader));
+            _ag_tmp_0.push_back(deserialize_as<IPeerBlocked>(_ag_reader));
         }
-        this->dialogs = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IMessage>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IMessage>(_ag_reader));
-        }
-        this->messages = std::move(_ag_tmp_0);
+        this->blocked = std::move(_ag_tmp_0);
     }
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
@@ -2892,38 +3490,29 @@ void messages_dialogsSlice::deserialize_body(mtproto::BinaryReader& _ag_reader) 
     }
 }
 
-std::shared_ptr<::auragram::api::messages_dialogsSlice> messages_dialogsSlice::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::contacts_blockedSlice> contacts_blockedSlice::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_dialogsSlice constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected contacts_blockedSlice constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_dialogsSlice>();
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_blockedSlice>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_channelMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_messages::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_channelMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000006U);
-    if (this->inexact) _ag_eff_flags |= (1U << 1);
-    if (this->offset_id_offset.has_value()) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int32(this->pts);
-    _ag_writer.write_int32(this->count);
-    if (this->offset_id_offset.has_value()) {
-        _ag_writer.write_int32(*this->offset_id_offset);
-    }
+void messages_messages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(0x1cb5c415U);
     _ag_writer.write_int32(static_cast<int32_t>((this->messages).size()));
     for (const auto& _ag_item_0 : this->messages) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_channelMessages::messages element must not be null");
+            throw std::invalid_argument("messages_messages::messages element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
@@ -2931,7 +3520,7 @@ void messages_channelMessages::serialize_body(mtproto::BinaryWriter& _ag_writer)
     _ag_writer.write_int32(static_cast<int32_t>((this->topics).size()));
     for (const auto& _ag_item_0 : this->topics) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_channelMessages::topics element must not be null");
+            throw std::invalid_argument("messages_messages::topics element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
@@ -2939,7 +3528,7 @@ void messages_channelMessages::serialize_body(mtproto::BinaryWriter& _ag_writer)
     _ag_writer.write_int32(static_cast<int32_t>((this->chats).size()));
     for (const auto& _ag_item_0 : this->chats) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_channelMessages::chats element must not be null");
+            throw std::invalid_argument("messages_messages::chats element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
@@ -2947,22 +3536,13 @@ void messages_channelMessages::serialize_body(mtproto::BinaryWriter& _ag_writer)
     _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
     for (const auto& _ag_item_0 : this->users) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_channelMessages::users element must not be null");
+            throw std::invalid_argument("messages_messages::users element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void messages_channelMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->inexact = (this->flags & (1U << 1)) != 0;
-    this->pts = _ag_reader.read_int32();
-    this->count = _ag_reader.read_int32();
-    if (this->flags & (1U << 2)) {
-        this->offset_id_offset = _ag_reader.read_int32();
-    } else {
-        this->offset_id_offset.reset();
-    }
+void messages_messages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -3013,48 +3593,35 @@ void messages_channelMessages::deserialize_body(mtproto::BinaryReader& _ag_reade
     }
 }
 
-std::shared_ptr<::auragram::api::messages_channelMessages> messages_channelMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_messages> messages_messages::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_channelMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_messages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_channelMessages>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_messages>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_chatFull::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_chats::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_chatFull::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->full_chat)) {
-        throw std::invalid_argument("messages_chatFull::full_chat must not be null");
-    }
-    (this->full_chat)->serialize(_ag_writer);
+void messages_chats::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(0x1cb5c415U);
     _ag_writer.write_int32(static_cast<int32_t>((this->chats).size()));
     for (const auto& _ag_item_0 : this->chats) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_chatFull::chats element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
-    for (const auto& _ag_item_0 : this->users) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_chatFull::users element must not be null");
+            throw std::invalid_argument("messages_chats::chats element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void messages_chatFull::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->full_chat = deserialize_as<IChatFull>(_ag_reader);
+void messages_chats::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -3067,431 +3634,151 @@ void messages_chatFull::deserialize_body(mtproto::BinaryReader& _ag_reader) {
         }
         this->chats = std::move(_ag_tmp_0);
     }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
-        }
-        this->users = std::move(_ag_tmp_0);
-    }
 }
 
-std::shared_ptr<::auragram::api::messages_chatFull> messages_chatFull::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_chats> messages_chats::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_chatFull constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_chats constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_chatFull>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_chats>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputMessagesFilterVideo::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputMessagesFilterVideo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void inputMessagesFilterVideo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void inputMessagesFilterEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::inputMessagesFilterVideo> inputMessagesFilterVideo::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMessagesFilterEmpty> inputMessagesFilterEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMessagesFilterVideo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMessagesFilterEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterVideo>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterEmpty>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputMessagesFilterGif::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterDocument::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputMessagesFilterGif::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterDocument::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void inputMessagesFilterGif::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void inputMessagesFilterDocument::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::inputMessagesFilterGif> inputMessagesFilterGif::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMessagesFilterDocument> inputMessagesFilterDocument::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMessagesFilterGif constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMessagesFilterDocument constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterGif>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterDocument>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputMessagesFilterPhoneCalls::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterMusic::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputMessagesFilterPhoneCalls::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->missed) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-}
-
-void inputMessagesFilterPhoneCalls::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->missed = (this->flags & (1U << 0)) != 0;
-}
-
-std::shared_ptr<::auragram::api::inputMessagesFilterPhoneCalls> inputMessagesFilterPhoneCalls::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMessagesFilterPhoneCalls constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterPhoneCalls>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputMessagesFilterGeo::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputMessagesFilterGeo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterMusic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void inputMessagesFilterGeo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void inputMessagesFilterMusic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::inputMessagesFilterGeo> inputMessagesFilterGeo::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMessagesFilterMusic> inputMessagesFilterMusic::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMessagesFilterGeo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMessagesFilterMusic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterGeo>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterMusic>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateNewMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterRoundVideo::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateNewMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->message)) {
-        throw std::invalid_argument("updateNewMessage::message must not be null");
-    }
-    (this->message)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->pts);
-    _ag_writer.write_int32(this->pts_count);
+void inputMessagesFilterRoundVideo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
 }
 
-void updateNewMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->message = deserialize_as<IMessage>(_ag_reader);
-    this->pts = _ag_reader.read_int32();
-    this->pts_count = _ag_reader.read_int32();
+void inputMessagesFilterRoundVideo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::updateNewMessage> updateNewMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMessagesFilterRoundVideo> inputMessagesFilterRoundVideo::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateNewMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMessagesFilterRoundVideo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateNewMessage>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterRoundVideo>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateChatUserTyping::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputMessagesFilterPinned::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateChatUserTyping::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->chat_id);
-    if (!(this->from_id)) {
-        throw std::invalid_argument("updateChatUserTyping::from_id must not be null");
-    }
-    (this->from_id)->serialize(_ag_writer);
-    if (!(this->action)) {
-        throw std::invalid_argument("updateChatUserTyping::action must not be null");
-    }
-    (this->action)->serialize(_ag_writer);
+void inputMessagesFilterPinned::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
 }
 
-void updateChatUserTyping::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->chat_id = _ag_reader.read_int64();
-    this->from_id = deserialize_as<IPeer>(_ag_reader);
-    this->action = deserialize_as<ISendMessageAction>(_ag_reader);
+void inputMessagesFilterPinned::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::updateChatUserTyping> updateChatUserTyping::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputMessagesFilterPinned> inputMessagesFilterPinned::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateChatUserTyping constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputMessagesFilterPinned constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateChatUserTyping>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputMessagesFilterPinned>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateNewAuthorization::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateDeleteMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateNewAuthorization::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->unconfirmed || this->date.has_value() || this->device.has_value() || this->location.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->hash);
-    if (_ag_eff_flags & (1U << 0)) {
-        if (this->date.has_value()) {
-            _ag_writer.write_int32(*this->date);
-        } else {
-            _ag_writer.write_int32(0);
-        }
-    }
-    if (_ag_eff_flags & (1U << 0)) {
-        if (this->device.has_value()) {
-            _ag_writer.write_string(*this->device);
-        } else {
-            _ag_writer.write_string(std::string{});
-        }
-    }
-    if (_ag_eff_flags & (1U << 0)) {
-        if (this->location.has_value()) {
-            _ag_writer.write_string(*this->location);
-        } else {
-            _ag_writer.write_string(std::string{});
-        }
-    }
-}
-
-void updateNewAuthorization::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->unconfirmed = (this->flags & (1U << 0)) != 0;
-    this->hash = _ag_reader.read_int64();
-    if (this->flags & (1U << 0)) {
-        this->date = _ag_reader.read_int32();
-    } else {
-        this->date.reset();
-    }
-    if (this->flags & (1U << 0)) {
-        this->device = _ag_reader.read_string();
-    } else {
-        this->device.reset();
-    }
-    if (this->flags & (1U << 0)) {
-        this->location = _ag_reader.read_string();
-    } else {
-        this->location.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::updateNewAuthorization> updateNewAuthorization::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateNewAuthorization constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateNewAuthorization>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateEncryptedMessagesRead::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateEncryptedMessagesRead::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->chat_id);
-    _ag_writer.write_int32(this->max_date);
-    _ag_writer.write_int32(this->date);
-}
-
-void updateEncryptedMessagesRead::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->chat_id = _ag_reader.read_int32();
-    this->max_date = _ag_reader.read_int32();
-    this->date = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateEncryptedMessagesRead> updateEncryptedMessagesRead::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateEncryptedMessagesRead constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateEncryptedMessagesRead>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateNotifySettings::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateNotifySettings::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateNotifySettings::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (!(this->notify_settings)) {
-        throw std::invalid_argument("updateNotifySettings::notify_settings must not be null");
-    }
-    (this->notify_settings)->serialize(_ag_writer);
-}
-
-void updateNotifySettings::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<INotifyPeer>(_ag_reader);
-    this->notify_settings = deserialize_as<IPeerNotifySettings>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updateNotifySettings> updateNotifySettings::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateNotifySettings constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateNotifySettings>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateReadHistoryInbox::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateReadHistoryInbox::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->folder_id.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->folder_id.has_value()) {
-        _ag_writer.write_int32(*this->folder_id);
-    }
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateReadHistoryInbox::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (this->top_msg_id.has_value()) {
-        _ag_writer.write_int32(*this->top_msg_id);
-    }
-    _ag_writer.write_int32(this->max_id);
-    _ag_writer.write_int32(this->still_unread_count);
-    _ag_writer.write_int32(this->pts);
-    _ag_writer.write_int32(this->pts_count);
-}
-
-void updateReadHistoryInbox::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 0)) {
-        this->folder_id = _ag_reader.read_int32();
-    } else {
-        this->folder_id.reset();
-    }
-    this->peer = deserialize_as<IPeer>(_ag_reader);
-    if (this->flags & (1U << 1)) {
-        this->top_msg_id = _ag_reader.read_int32();
-    } else {
-        this->top_msg_id.reset();
-    }
-    this->max_id = _ag_reader.read_int32();
-    this->still_unread_count = _ag_reader.read_int32();
-    this->pts = _ag_reader.read_int32();
-    this->pts_count = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateReadHistoryInbox> updateReadHistoryInbox::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateReadHistoryInbox constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateReadHistoryInbox>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateChannelTooLong::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateChannelTooLong::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->pts.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->channel_id);
-    if (this->pts.has_value()) {
-        _ag_writer.write_int32(*this->pts);
-    }
-}
-
-void updateChannelTooLong::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->channel_id = _ag_reader.read_int64();
-    if (this->flags & (1U << 0)) {
-        this->pts = _ag_reader.read_int32();
-    } else {
-        this->pts.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::updateChannelTooLong> updateChannelTooLong::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateChannelTooLong constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateChannelTooLong>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateDeleteChannelMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateDeleteChannelMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->channel_id);
+void updateDeleteMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(0x1cb5c415U);
     _ag_writer.write_int32(static_cast<int32_t>((this->messages).size()));
     for (const auto& _ag_item_0 : this->messages) {
@@ -3501,8 +3788,7 @@ void updateDeleteChannelMessages::serialize_body(mtproto::BinaryWriter& _ag_writ
     _ag_writer.write_int32(this->pts_count);
 }
 
-void updateDeleteChannelMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->channel_id = _ag_reader.read_int64();
+void updateDeleteMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -3519,137 +3805,287 @@ void updateDeleteChannelMessages::deserialize_body(mtproto::BinaryReader& _ag_re
     this->pts_count = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::updateDeleteChannelMessages> updateDeleteChannelMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateDeleteMessages> updateDeleteMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateDeleteChannelMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateDeleteMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateDeleteChannelMessages>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateDeleteMessages>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateStickerSetsOrder::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateUserStatus::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateStickerSetsOrder::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->masks) _ag_eff_flags |= (1U << 0);
-    if (this->emojis) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
+void updateUserStatus::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->user_id);
+    if (!(this->status)) {
+        throw std::invalid_argument("updateUserStatus::status must not be null");
+    }
+    (this->status)->serialize(_ag_writer);
+}
+
+void updateUserStatus::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = _ag_reader.read_int64();
+    this->status = deserialize_as<IUserStatus>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateUserStatus> updateUserStatus::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateUserStatus constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateUserStatus>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateEncryptedChatTyping::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateEncryptedChatTyping::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->chat_id);
+}
+
+void updateEncryptedChatTyping::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->chat_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateEncryptedChatTyping> updateEncryptedChatTyping::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateEncryptedChatTyping constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateEncryptedChatTyping>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateChatParticipantDelete::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateChatParticipantDelete::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->chat_id);
+    _ag_writer.write_int64(this->user_id);
+    _ag_writer.write_int32(this->version);
+}
+
+void updateChatParticipantDelete::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->chat_id = _ag_reader.read_int64();
+    this->user_id = _ag_reader.read_int64();
+    this->version = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateChatParticipantDelete> updateChatParticipantDelete::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateChatParticipantDelete constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateChatParticipantDelete>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updatePrivacy::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updatePrivacy::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->key)) {
+        throw std::invalid_argument("updatePrivacy::key must not be null");
+    }
+    (this->key)->serialize(_ag_writer);
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->order).size()));
-    for (const auto& _ag_item_0 : this->order) {
-        _ag_writer.write_int64(_ag_item_0);
+    _ag_writer.write_int32(static_cast<int32_t>((this->rules).size()));
+    for (const auto& _ag_item_0 : this->rules) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("updatePrivacy::rules element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void updateStickerSetsOrder::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->masks = (this->flags & (1U << 0)) != 0;
-    this->emojis = (this->flags & (1U << 1)) != 0;
+void updatePrivacy::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->key = deserialize_as<IPrivacyKey>(_ag_reader);
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
         const int32_t _ag_count_0 = _ag_reader.read_int32();
         if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int64_t> _ag_tmp_0;
+        std::vector<std::shared_ptr<IPrivacyRule>> _ag_tmp_0;
         _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int64());
+            _ag_tmp_0.push_back(deserialize_as<IPrivacyRule>(_ag_reader));
         }
-        this->order = std::move(_ag_tmp_0);
+        this->rules = std::move(_ag_tmp_0);
     }
 }
 
-std::shared_ptr<::auragram::api::updateStickerSetsOrder> updateStickerSetsOrder::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updatePrivacy> updatePrivacy::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateStickerSetsOrder constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updatePrivacy constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateStickerSetsOrder>();
+    auto _ag_obj = std::make_shared<::auragram::api::updatePrivacy>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateBotInlineSend::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateWebPage::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateBotInlineSend::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->geo.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->msg_id.has_value()) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
+void updateWebPage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->webpage)) {
+        throw std::invalid_argument("updateWebPage::webpage must not be null");
+    }
+    (this->webpage)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->pts);
+    _ag_writer.write_int32(this->pts_count);
+}
+
+void updateWebPage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->webpage = deserialize_as<IWebPage>(_ag_reader);
+    this->pts = _ag_reader.read_int32();
+    this->pts_count = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateWebPage> updateWebPage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateWebPage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateWebPage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateNewChannelMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateNewChannelMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->message)) {
+        throw std::invalid_argument("updateNewChannelMessage::message must not be null");
+    }
+    (this->message)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->pts);
+    _ag_writer.write_int32(this->pts_count);
+}
+
+void updateNewChannelMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->message = deserialize_as<IMessage>(_ag_reader);
+    this->pts = _ag_reader.read_int32();
+    this->pts_count = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateNewChannelMessage> updateNewChannelMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateNewChannelMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateNewChannelMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateChatParticipantAdmin::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateChatParticipantAdmin::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->chat_id);
     _ag_writer.write_int64(this->user_id);
-    _ag_writer.write_string(this->query);
-    if (this->geo.has_value()) {
-        if (!(*this->geo)) {
-            throw std::invalid_argument("updateBotInlineSend::geo must not be null");
-        }
-        (*this->geo)->serialize(_ag_writer);
-    }
-    _ag_writer.write_string(this->id);
-    if (this->msg_id.has_value()) {
-        if (!(*this->msg_id)) {
-            throw std::invalid_argument("updateBotInlineSend::msg_id must not be null");
-        }
-        (*this->msg_id)->serialize(_ag_writer);
-    }
+    _ag_writer.write_bool(this->is_admin);
+    _ag_writer.write_int32(this->version);
 }
 
-void updateBotInlineSend::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
+void updateChatParticipantAdmin::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->chat_id = _ag_reader.read_int64();
     this->user_id = _ag_reader.read_int64();
-    this->query = _ag_reader.read_string();
-    if (this->flags & (1U << 0)) {
-        this->geo = deserialize_as<IGeoPoint>(_ag_reader);
-    } else {
-        this->geo.reset();
-    }
-    this->id = _ag_reader.read_string();
-    if (this->flags & (1U << 1)) {
-        this->msg_id = deserialize_as<IInputBotInlineMessageID>(_ag_reader);
-    } else {
-        this->msg_id.reset();
-    }
+    this->is_admin = _ag_reader.read_bool();
+    this->version = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::updateBotInlineSend> updateBotInlineSend::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateChatParticipantAdmin> updateChatParticipantAdmin::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateBotInlineSend constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateChatParticipantAdmin constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateBotInlineSend>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateChatParticipantAdmin>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateInlineBotCallbackQuery::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateSavedGifs::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateInlineBotCallbackQuery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void updateSavedGifs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void updateSavedGifs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::updateSavedGifs> updateSavedGifs::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateSavedGifs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateSavedGifs>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotCallbackQuery::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotCallbackQuery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
     if (this->data.has_value()) _ag_eff_flags |= (1U << 0);
     if (this->game_short_name.has_value()) _ag_eff_flags |= (1U << 1);
     _ag_writer.write_uint32(_ag_eff_flags);
     _ag_writer.write_int64(this->query_id);
     _ag_writer.write_int64(this->user_id);
-    if (!(this->msg_id)) {
-        throw std::invalid_argument("updateInlineBotCallbackQuery::msg_id must not be null");
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateBotCallbackQuery::peer must not be null");
     }
-    (this->msg_id)->serialize(_ag_writer);
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
     _ag_writer.write_int64(this->chat_instance);
     if (this->data.has_value()) {
         _ag_writer.write_bytes(*this->data);
@@ -3659,11 +4095,12 @@ void updateInlineBotCallbackQuery::serialize_body(mtproto::BinaryWriter& _ag_wri
     }
 }
 
-void updateInlineBotCallbackQuery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updateBotCallbackQuery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
     this->query_id = _ag_reader.read_int64();
     this->user_id = _ag_reader.read_int64();
-    this->msg_id = deserialize_as<IInputBotInlineMessageID>(_ag_reader);
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
     this->chat_instance = _ag_reader.read_int64();
     if (this->flags & (1U << 0)) {
         this->data = _ag_reader.read_bytes();
@@ -3677,232 +4114,485 @@ void updateInlineBotCallbackQuery::deserialize_body(mtproto::BinaryReader& _ag_r
     }
 }
 
-std::shared_ptr<::auragram::api::updateInlineBotCallbackQuery> updateInlineBotCallbackQuery::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateBotCallbackQuery> updateBotCallbackQuery::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateInlineBotCallbackQuery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateBotCallbackQuery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateInlineBotCallbackQuery>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotCallbackQuery>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateRecentStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateDraftMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateRecentStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void updateDraftMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->saved_peer_id.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateDraftMessage::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
+    }
+    if (this->saved_peer_id.has_value()) {
+        if (!(*this->saved_peer_id)) {
+            throw std::invalid_argument("updateDraftMessage::saved_peer_id must not be null");
+        }
+        (*this->saved_peer_id)->serialize(_ag_writer);
+    }
+    if (!(this->draft)) {
+        throw std::invalid_argument("updateDraftMessage::draft must not be null");
+    }
+    (this->draft)->serialize(_ag_writer);
+}
+
+void updateDraftMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        this->top_msg_id = _ag_reader.read_int32();
+    } else {
+        this->top_msg_id.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->saved_peer_id = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->saved_peer_id.reset();
+    }
+    this->draft = deserialize_as<IDraftMessage>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateDraftMessage> updateDraftMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateDraftMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateDraftMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updatePtsChanged::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updatePtsChanged::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void updateRecentStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updatePtsChanged::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::updateRecentStickers> updateRecentStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updatePtsChanged> updatePtsChanged::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateRecentStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updatePtsChanged constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateRecentStickers>();
+    auto _ag_obj = std::make_shared<::auragram::api::updatePtsChanged>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateDialogPinned::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateBotWebhookJSON::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateDialogPinned::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void updateBotWebhookJSON::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->data)) {
+        throw std::invalid_argument("updateBotWebhookJSON::data must not be null");
+    }
+    (this->data)->serialize(_ag_writer);
+}
+
+void updateBotWebhookJSON::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->data = deserialize_as<IDataJSON>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateBotWebhookJSON> updateBotWebhookJSON::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotWebhookJSON constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotWebhookJSON>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updatePhoneCall::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updatePhoneCall::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->phone_call)) {
+        throw std::invalid_argument("updatePhoneCall::phone_call must not be null");
+    }
+    (this->phone_call)->serialize(_ag_writer);
+}
+
+void updatePhoneCall::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->phone_call = deserialize_as<IPhoneCall>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updatePhoneCall> updatePhoneCall::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updatePhoneCall constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updatePhoneCall>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateChannelReadMessagesContents::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateChannelReadMessagesContents::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->pinned) _ag_eff_flags |= (1U << 0);
-    if (this->folder_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->saved_peer_id.has_value()) _ag_eff_flags |= (1U << 1);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->folder_id.has_value()) {
-        _ag_writer.write_int32(*this->folder_id);
-    }
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateDialogPinned::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-}
-
-void updateDialogPinned::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->pinned = (this->flags & (1U << 0)) != 0;
-    if (this->flags & (1U << 1)) {
-        this->folder_id = _ag_reader.read_int32();
-    } else {
-        this->folder_id.reset();
-    }
-    this->peer = deserialize_as<IDialogPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updateDialogPinned> updateDialogPinned::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateDialogPinned constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateDialogPinned>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateBotShippingQuery::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateBotShippingQuery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->query_id);
-    _ag_writer.write_int64(this->user_id);
-    _ag_writer.write_bytes(this->payload);
-    if (!(this->shipping_address)) {
-        throw std::invalid_argument("updateBotShippingQuery::shipping_address must not be null");
-    }
-    (this->shipping_address)->serialize(_ag_writer);
-}
-
-void updateBotShippingQuery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->query_id = _ag_reader.read_int64();
-    this->user_id = _ag_reader.read_int64();
-    this->payload = _ag_reader.read_bytes();
-    this->shipping_address = deserialize_as<IPostAddress>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updateBotShippingQuery> updateBotShippingQuery::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateBotShippingQuery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateBotShippingQuery>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateLangPack::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateLangPack::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->difference)) {
-        throw std::invalid_argument("updateLangPack::difference must not be null");
-    }
-    (this->difference)->serialize(_ag_writer);
-}
-
-void updateLangPack::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->difference = deserialize_as<ILangPackDifference>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updateLangPack> updateLangPack::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateLangPack constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateLangPack>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateChannelAvailableMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateChannelAvailableMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int64(this->channel_id);
-    _ag_writer.write_int32(this->available_min_id);
-}
-
-void updateChannelAvailableMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->channel_id = _ag_reader.read_int64();
-    this->available_min_id = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateChannelAvailableMessages> updateChannelAvailableMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateChannelAvailableMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateChannelAvailableMessages>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateFolderPeers::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateFolderPeers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->folder_peers).size()));
-    for (const auto& _ag_item_0 : this->folder_peers) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("updateFolderPeers::folder_peers element must not be null");
+    if (this->saved_peer_id.has_value()) {
+        if (!(*this->saved_peer_id)) {
+            throw std::invalid_argument("updateChannelReadMessagesContents::saved_peer_id must not be null");
         }
-        (_ag_item_0)->serialize(_ag_writer);
+        (*this->saved_peer_id)->serialize(_ag_writer);
     }
-    _ag_writer.write_int32(this->pts);
-    _ag_writer.write_int32(this->pts_count);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->messages).size()));
+    for (const auto& _ag_item_0 : this->messages) {
+        _ag_writer.write_int32(_ag_item_0);
+    }
 }
 
-void updateFolderPeers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updateChannelReadMessagesContents::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->channel_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->top_msg_id = _ag_reader.read_int32();
+    } else {
+        this->top_msg_id.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->saved_peer_id = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->saved_peer_id.reset();
+    }
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
         const int32_t _ag_count_0 = _ag_reader.read_int32();
         if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IFolderPeer>> _ag_tmp_0;
+        std::vector<int32_t> _ag_tmp_0;
         _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IFolderPeer>(_ag_reader));
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
         }
-        this->folder_peers = std::move(_ag_tmp_0);
+        this->messages = std::move(_ag_tmp_0);
     }
-    this->pts = _ag_reader.read_int32();
-    this->pts_count = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::updateFolderPeers> updateFolderPeers::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateChannelReadMessagesContents> updateChannelReadMessagesContents::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateFolderPeers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateChannelReadMessagesContents constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateFolderPeers>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateChannelReadMessagesContents>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateDeleteScheduledMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateMessagePoll::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateDeleteScheduledMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void updateMessagePoll::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+    if (this->poll.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->peer.has_value() || this->msg_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->peer.has_value()) {
+            if (!(*this->peer)) {
+                throw std::invalid_argument("updateMessagePoll::peer must not be null");
+            }
+            (*this->peer)->serialize(_ag_writer);
+        } else {
+            throw std::invalid_argument("updateMessagePoll::peer must be set when shared flag bit is active");
+        }
+    }
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->msg_id.has_value()) {
+            _ag_writer.write_int32(*this->msg_id);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
+    }
+    _ag_writer.write_int64(this->poll_id);
+    if (this->poll.has_value()) {
+        if (!(*this->poll)) {
+            throw std::invalid_argument("updateMessagePoll::poll must not be null");
+        }
+        (*this->poll)->serialize(_ag_writer);
+    }
+    if (!(this->results)) {
+        throw std::invalid_argument("updateMessagePoll::results must not be null");
+    }
+    (this->results)->serialize(_ag_writer);
+}
+
+void updateMessagePoll::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 1)) {
+        this->peer = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->peer.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->msg_id = _ag_reader.read_int32();
+    } else {
+        this->msg_id.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->top_msg_id = _ag_reader.read_int32();
+    } else {
+        this->top_msg_id.reset();
+    }
+    this->poll_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->poll = deserialize_as<IPoll>(_ag_reader);
+    } else {
+        this->poll.reset();
+    }
+    this->results = deserialize_as<IPollResults>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateMessagePoll> updateMessagePoll::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateMessagePoll constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateMessagePoll>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updatePeerLocated::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updatePeerLocated::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->peers).size()));
+    for (const auto& _ag_item_0 : this->peers) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("updatePeerLocated::peers element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void updatePeerLocated::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IPeerLocated>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IPeerLocated>(_ag_reader));
+        }
+        this->peers = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::updatePeerLocated> updatePeerLocated::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updatePeerLocated constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updatePeerLocated>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateGeoLiveViewed::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateGeoLiveViewed::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateGeoLiveViewed::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+}
+
+void updateGeoLiveViewed::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateGeoLiveViewed> updateGeoLiveViewed::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateGeoLiveViewed constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateGeoLiveViewed>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateDialogFilterOrder::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateDialogFilterOrder::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->order).size()));
+    for (const auto& _ag_item_0 : this->order) {
+        _ag_writer.write_int32(_ag_item_0);
+    }
+}
+
+void updateDialogFilterOrder::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->order = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::updateDialogFilterOrder> updateDialogFilterOrder::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateDialogFilterOrder constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateDialogFilterOrder>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateReadChannelDiscussionInbox::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateReadChannelDiscussionInbox::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->sent_messages.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->broadcast_id.has_value() || this->broadcast_post.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->channel_id);
+    _ag_writer.write_int32(this->top_msg_id);
+    _ag_writer.write_int32(this->read_max_id);
+    if (_ag_eff_flags & (1U << 0)) {
+        if (this->broadcast_id.has_value()) {
+            _ag_writer.write_int64(*this->broadcast_id);
+        } else {
+            _ag_writer.write_int64(0);
+        }
+    }
+    if (_ag_eff_flags & (1U << 0)) {
+        if (this->broadcast_post.has_value()) {
+            _ag_writer.write_int32(*this->broadcast_post);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+}
+
+void updateReadChannelDiscussionInbox::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->channel_id = _ag_reader.read_int64();
+    this->top_msg_id = _ag_reader.read_int32();
+    this->read_max_id = _ag_reader.read_int32();
+    if (this->flags & (1U << 0)) {
+        this->broadcast_id = _ag_reader.read_int64();
+    } else {
+        this->broadcast_id.reset();
+    }
+    if (this->flags & (1U << 0)) {
+        this->broadcast_post = _ag_reader.read_int32();
+    } else {
+        this->broadcast_post.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::updateReadChannelDiscussionInbox> updateReadChannelDiscussionInbox::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateReadChannelDiscussionInbox constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateReadChannelDiscussionInbox>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updatePinnedMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updatePinnedMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->pinned) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
     if (!(this->peer)) {
-        throw std::invalid_argument("updateDeleteScheduledMessages::peer must not be null");
+        throw std::invalid_argument("updatePinnedMessages::peer must not be null");
     }
     (this->peer)->serialize(_ag_writer);
     _ag_writer.write_uint32(0x1cb5c415U);
@@ -3910,17 +4600,13 @@ void updateDeleteScheduledMessages::serialize_body(mtproto::BinaryWriter& _ag_wr
     for (const auto& _ag_item_0 : this->messages) {
         _ag_writer.write_int32(_ag_item_0);
     }
-    if (this->sent_messages.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->sent_messages).size()));
-        for (const auto& _ag_item_0 : *this->sent_messages) {
-            _ag_writer.write_int32(_ag_item_0);
-        }
-    }
+    _ag_writer.write_int32(this->pts);
+    _ag_writer.write_int32(this->pts_count);
 }
 
-void updateDeleteScheduledMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updatePinnedMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
+    this->pinned = (this->flags & (1U << 0)) != 0;
     this->peer = deserialize_as<IPeer>(_ag_reader);
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
@@ -3934,6 +4620,628 @@ void updateDeleteScheduledMessages::deserialize_body(mtproto::BinaryReader& _ag_
         }
         this->messages = std::move(_ag_tmp_0);
     }
+    this->pts = _ag_reader.read_int32();
+    this->pts_count = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updatePinnedMessages> updatePinnedMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updatePinnedMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updatePinnedMessages>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateGroupCall::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateGroupCall::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000006U);
+    if (this->peer.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->live_story) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->peer.has_value()) {
+        if (!(*this->peer)) {
+            throw std::invalid_argument("updateGroupCall::peer must not be null");
+        }
+        (*this->peer)->serialize(_ag_writer);
+    }
+    if (!(this->call)) {
+        throw std::invalid_argument("updateGroupCall::call must not be null");
+    }
+    (this->call)->serialize(_ag_writer);
+}
+
+void updateGroupCall::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->live_story = (this->flags & (1U << 2)) != 0;
+    if (this->flags & (1U << 1)) {
+        this->peer = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->peer.reset();
+    }
+    this->call = deserialize_as<IGroupCall>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateGroupCall> updateGroupCall::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateGroupCall constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateGroupCall>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotStopped::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotStopped::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->user_id);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_bool(this->stopped);
+    _ag_writer.write_int32(this->qts);
+}
+
+void updateBotStopped::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = _ag_reader.read_int64();
+    this->date = _ag_reader.read_int32();
+    this->stopped = _ag_reader.read_bool();
+    this->qts = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateBotStopped> updateBotStopped::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotStopped constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotStopped>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotChatInviteRequester::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotChatInviteRequester::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->query_id.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateBotChatInviteRequester::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_int64(this->user_id);
+    _ag_writer.write_string(this->about);
+    if (!(this->invite)) {
+        throw std::invalid_argument("updateBotChatInviteRequester::invite must not be null");
+    }
+    (this->invite)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->qts);
+    if (this->query_id.has_value()) {
+        _ag_writer.write_int64(*this->query_id);
+    }
+}
+
+void updateBotChatInviteRequester::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->date = _ag_reader.read_int32();
+    this->user_id = _ag_reader.read_int64();
+    this->about = _ag_reader.read_string();
+    this->invite = deserialize_as<IExportedChatInvite>(_ag_reader);
+    this->qts = _ag_reader.read_int32();
+    if (this->flags & (1U << 0)) {
+        this->query_id = _ag_reader.read_int64();
+    } else {
+        this->query_id.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::updateBotChatInviteRequester> updateBotChatInviteRequester::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotChatInviteRequester constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotChatInviteRequester>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotMenuButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotMenuButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->bot_id);
+    if (!(this->button)) {
+        throw std::invalid_argument("updateBotMenuButton::button must not be null");
+    }
+    (this->button)->serialize(_ag_writer);
+}
+
+void updateBotMenuButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->bot_id = _ag_reader.read_int64();
+    this->button = deserialize_as<IBotMenuButton>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateBotMenuButton> updateBotMenuButton::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotMenuButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotMenuButton>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateUserEmojiStatus::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateUserEmojiStatus::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->user_id);
+    if (!(this->emoji_status)) {
+        throw std::invalid_argument("updateUserEmojiStatus::emoji_status must not be null");
+    }
+    (this->emoji_status)->serialize(_ag_writer);
+}
+
+void updateUserEmojiStatus::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = _ag_reader.read_int64();
+    this->emoji_status = deserialize_as<IEmojiStatus>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateUserEmojiStatus> updateUserEmojiStatus::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateUserEmojiStatus constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateUserEmojiStatus>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateMessageExtendedMedia::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateMessageExtendedMedia::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateMessageExtendedMedia::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->extended_media).size()));
+    for (const auto& _ag_item_0 : this->extended_media) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("updateMessageExtendedMedia::extended_media element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void updateMessageExtendedMedia::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IMessageExtendedMedia>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IMessageExtendedMedia>(_ag_reader));
+        }
+        this->extended_media = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::updateMessageExtendedMedia> updateMessageExtendedMedia::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateMessageExtendedMedia constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateMessageExtendedMedia>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateReadStories::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateReadStories::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateReadStories::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->max_id);
+}
+
+void updateReadStories::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->max_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateReadStories> updateReadStories::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateReadStories constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateReadStories>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotChatBoost::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotChatBoost::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateBotChatBoost::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (!(this->boost)) {
+        throw std::invalid_argument("updateBotChatBoost::boost must not be null");
+    }
+    (this->boost)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->qts);
+}
+
+void updateBotChatBoost::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->boost = deserialize_as<IBoost>(_ag_reader);
+    this->qts = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateBotChatBoost> updateBotChatBoost::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotChatBoost constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotChatBoost>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotMessageReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotMessageReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateBotMessageReactions::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->reactions).size()));
+    for (const auto& _ag_item_0 : this->reactions) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("updateBotMessageReactions::reactions element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_int32(this->qts);
+}
+
+void updateBotMessageReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+    this->date = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IReactionCount>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IReactionCount>(_ag_reader));
+        }
+        this->reactions = std::move(_ag_tmp_0);
+    }
+    this->qts = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateBotMessageReactions> updateBotMessageReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotMessageReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotMessageReactions>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateSmsJob::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateSmsJob::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->job_id);
+}
+
+void updateSmsJob::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->job_id = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::updateSmsJob> updateSmsJob::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateSmsJob constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateSmsJob>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateQuickReplyMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateQuickReplyMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->message)) {
+        throw std::invalid_argument("updateQuickReplyMessage::message must not be null");
+    }
+    (this->message)->serialize(_ag_writer);
+}
+
+void updateQuickReplyMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->message = deserialize_as<IMessage>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateQuickReplyMessage> updateQuickReplyMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateQuickReplyMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateQuickReplyMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotEditBusinessMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotEditBusinessMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->reply_to_message.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->connection_id);
+    if (!(this->message)) {
+        throw std::invalid_argument("updateBotEditBusinessMessage::message must not be null");
+    }
+    (this->message)->serialize(_ag_writer);
+    if (this->reply_to_message.has_value()) {
+        if (!(*this->reply_to_message)) {
+            throw std::invalid_argument("updateBotEditBusinessMessage::reply_to_message must not be null");
+        }
+        (*this->reply_to_message)->serialize(_ag_writer);
+    }
+    _ag_writer.write_int32(this->qts);
+}
+
+void updateBotEditBusinessMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->connection_id = _ag_reader.read_string();
+    this->message = deserialize_as<IMessage>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        this->reply_to_message = deserialize_as<IMessage>(_ag_reader);
+    } else {
+        this->reply_to_message.reset();
+    }
+    this->qts = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateBotEditBusinessMessage> updateBotEditBusinessMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotEditBusinessMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotEditBusinessMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBusinessBotCallbackQuery::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBusinessBotCallbackQuery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000005U);
+    if (this->data.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->reply_to_message.has_value()) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->query_id);
+    _ag_writer.write_int64(this->user_id);
+    _ag_writer.write_string(this->connection_id);
+    if (!(this->message)) {
+        throw std::invalid_argument("updateBusinessBotCallbackQuery::message must not be null");
+    }
+    (this->message)->serialize(_ag_writer);
+    if (this->reply_to_message.has_value()) {
+        if (!(*this->reply_to_message)) {
+            throw std::invalid_argument("updateBusinessBotCallbackQuery::reply_to_message must not be null");
+        }
+        (*this->reply_to_message)->serialize(_ag_writer);
+    }
+    _ag_writer.write_int64(this->chat_instance);
+    if (this->data.has_value()) {
+        _ag_writer.write_bytes(*this->data);
+    }
+}
+
+void updateBusinessBotCallbackQuery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->query_id = _ag_reader.read_int64();
+    this->user_id = _ag_reader.read_int64();
+    this->connection_id = _ag_reader.read_string();
+    this->message = deserialize_as<IMessage>(_ag_reader);
+    if (this->flags & (1U << 2)) {
+        this->reply_to_message = deserialize_as<IMessage>(_ag_reader);
+    } else {
+        this->reply_to_message.reset();
+    }
+    this->chat_instance = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->data = _ag_reader.read_bytes();
+    } else {
+        this->data.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::updateBusinessBotCallbackQuery> updateBusinessBotCallbackQuery::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBusinessBotCallbackQuery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBusinessBotCallbackQuery>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateSentPhoneCode::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateSentPhoneCode::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->sent_code)) {
+        throw std::invalid_argument("updateSentPhoneCode::sent_code must not be null");
+    }
+    (this->sent_code)->serialize(_ag_writer);
+}
+
+void updateSentPhoneCode::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->sent_code = deserialize_as<Iauth_SentCode>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateSentPhoneCode> updateSentPhoneCode::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateSentPhoneCode constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateSentPhoneCode>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateMonoForumNoPaidException::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateMonoForumNoPaidException::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->exception) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->channel_id);
+    if (!(this->saved_peer_id)) {
+        throw std::invalid_argument("updateMonoForumNoPaidException::saved_peer_id must not be null");
+    }
+    (this->saved_peer_id)->serialize(_ag_writer);
+}
+
+void updateMonoForumNoPaidException::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->exception = (this->flags & (1U << 0)) != 0;
+    this->channel_id = _ag_reader.read_int64();
+    this->saved_peer_id = deserialize_as<IPeer>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::updateMonoForumNoPaidException> updateMonoForumNoPaidException::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateMonoForumNoPaidException constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateMonoForumNoPaidException>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updatePinnedForumTopics::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updatePinnedForumTopics::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->order.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("updatePinnedForumTopics::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (this->order.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->order).size()));
+        for (const auto& _ag_item_0 : *this->order) {
+            _ag_writer.write_int32(_ag_item_0);
+        }
+    }
+}
+
+void updatePinnedForumTopics::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->peer = deserialize_as<IPeer>(_ag_reader);
     if (this->flags & (1U << 0)) {
         {
             const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
@@ -3945,521 +5253,6 @@ void updateDeleteScheduledMessages::deserialize_body(mtproto::BinaryReader& _ag_
             for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
                 _ag_tmp_0.push_back(_ag_reader.read_int32());
             }
-            this->sent_messages = std::move(_ag_tmp_0);
-        }
-    } else {
-        this->sent_messages.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::updateDeleteScheduledMessages> updateDeleteScheduledMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateDeleteScheduledMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateDeleteScheduledMessages>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateMessagePollVote::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateMessagePollVote::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->poll_id);
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateMessagePollVote::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->options).size()));
-    for (const auto& _ag_item_0 : this->options) {
-        _ag_writer.write_bytes(_ag_item_0);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->positions).size()));
-    for (const auto& _ag_item_0 : this->positions) {
-        _ag_writer.write_int32(_ag_item_0);
-    }
-    _ag_writer.write_int32(this->qts);
-}
-
-void updateMessagePollVote::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->poll_id = _ag_reader.read_int64();
-    this->peer = deserialize_as<IPeer>(_ag_reader);
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::vector<uint8_t>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_bytes());
-        }
-        this->options = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int32_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int32());
-        }
-        this->positions = std::move(_ag_tmp_0);
-    }
-    this->qts = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateMessagePollVote> updateMessagePollVote::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateMessagePollVote constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateMessagePollVote>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updatePhoneCallSignalingData::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updatePhoneCallSignalingData::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->phone_call_id);
-    _ag_writer.write_bytes(this->data);
-}
-
-void updatePhoneCallSignalingData::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->phone_call_id = _ag_reader.read_int64();
-    this->data = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::updatePhoneCallSignalingData> updatePhoneCallSignalingData::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updatePhoneCallSignalingData constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updatePhoneCallSignalingData>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updatePeerBlocked::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updatePeerBlocked::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->blocked) _ag_eff_flags |= (1U << 0);
-    if (this->blocked_my_stories_from) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer_id)) {
-        throw std::invalid_argument("updatePeerBlocked::peer_id must not be null");
-    }
-    (this->peer_id)->serialize(_ag_writer);
-}
-
-void updatePeerBlocked::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->blocked = (this->flags & (1U << 0)) != 0;
-    this->blocked_my_stories_from = (this->flags & (1U << 1)) != 0;
-    this->peer_id = deserialize_as<IPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updatePeerBlocked> updatePeerBlocked::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updatePeerBlocked constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updatePeerBlocked>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateChat::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateChat::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->chat_id);
-}
-
-void updateChat::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->chat_id = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::updateChat> updateChat::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateChat constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateChat>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateChatParticipant::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateChatParticipant::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->prev_participant.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->new_participant.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->invite.has_value()) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->chat_id);
-    _ag_writer.write_int32(this->date);
-    _ag_writer.write_int64(this->actor_id);
-    _ag_writer.write_int64(this->user_id);
-    if (this->prev_participant.has_value()) {
-        if (!(*this->prev_participant)) {
-            throw std::invalid_argument("updateChatParticipant::prev_participant must not be null");
-        }
-        (*this->prev_participant)->serialize(_ag_writer);
-    }
-    if (this->new_participant.has_value()) {
-        if (!(*this->new_participant)) {
-            throw std::invalid_argument("updateChatParticipant::new_participant must not be null");
-        }
-        (*this->new_participant)->serialize(_ag_writer);
-    }
-    if (this->invite.has_value()) {
-        if (!(*this->invite)) {
-            throw std::invalid_argument("updateChatParticipant::invite must not be null");
-        }
-        (*this->invite)->serialize(_ag_writer);
-    }
-    _ag_writer.write_int32(this->qts);
-}
-
-void updateChatParticipant::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->chat_id = _ag_reader.read_int64();
-    this->date = _ag_reader.read_int32();
-    this->actor_id = _ag_reader.read_int64();
-    this->user_id = _ag_reader.read_int64();
-    if (this->flags & (1U << 0)) {
-        this->prev_participant = deserialize_as<IChatParticipant>(_ag_reader);
-    } else {
-        this->prev_participant.reset();
-    }
-    if (this->flags & (1U << 1)) {
-        this->new_participant = deserialize_as<IChatParticipant>(_ag_reader);
-    } else {
-        this->new_participant.reset();
-    }
-    if (this->flags & (1U << 2)) {
-        this->invite = deserialize_as<IExportedChatInvite>(_ag_reader);
-    } else {
-        this->invite.reset();
-    }
-    this->qts = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateChatParticipant> updateChatParticipant::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateChatParticipant constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateChatParticipant>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateBotCommands::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateBotCommands::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateBotCommands::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int64(this->bot_id);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->commands).size()));
-    for (const auto& _ag_item_0 : this->commands) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("updateBotCommands::commands element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void updateBotCommands::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IPeer>(_ag_reader);
-    this->bot_id = _ag_reader.read_int64();
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IBotCommand>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IBotCommand>(_ag_reader));
-        }
-        this->commands = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::updateBotCommands> updateBotCommands::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateBotCommands constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateBotCommands>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateAttachMenuBots::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateAttachMenuBots::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void updateAttachMenuBots::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::updateAttachMenuBots> updateAttachMenuBots::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateAttachMenuBots constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateAttachMenuBots>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateTranscribedAudio::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateTranscribedAudio::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->pending) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateTranscribedAudio::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->msg_id);
-    _ag_writer.write_int64(this->transcription_id);
-    _ag_writer.write_string(this->text);
-}
-
-void updateTranscribedAudio::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->pending = (this->flags & (1U << 0)) != 0;
-    this->peer = deserialize_as<IPeer>(_ag_reader);
-    this->msg_id = _ag_reader.read_int32();
-    this->transcription_id = _ag_reader.read_int64();
-    this->text = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::updateTranscribedAudio> updateTranscribedAudio::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateTranscribedAudio constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateTranscribedAudio>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateRecentReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateRecentReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void updateRecentReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::updateRecentReactions> updateRecentReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateRecentReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateRecentReactions>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateAutoSaveSettings::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateAutoSaveSettings::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void updateAutoSaveSettings::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::updateAutoSaveSettings> updateAutoSaveSettings::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateAutoSaveSettings constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateAutoSaveSettings>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateStoriesStealthMode::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateStoriesStealthMode::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->stealth_mode)) {
-        throw std::invalid_argument("updateStoriesStealthMode::stealth_mode must not be null");
-    }
-    (this->stealth_mode)->serialize(_ag_writer);
-}
-
-void updateStoriesStealthMode::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->stealth_mode = deserialize_as<IStoriesStealthMode>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updateStoriesStealthMode> updateStoriesStealthMode::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateStoriesStealthMode constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateStoriesStealthMode>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updatePeerWallpaper::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updatePeerWallpaper::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->wallpaper.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->wallpaper_overridden) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("updatePeerWallpaper::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (this->wallpaper.has_value()) {
-        if (!(*this->wallpaper)) {
-            throw std::invalid_argument("updatePeerWallpaper::wallpaper must not be null");
-        }
-        (*this->wallpaper)->serialize(_ag_writer);
-    }
-}
-
-void updatePeerWallpaper::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->wallpaper_overridden = (this->flags & (1U << 1)) != 0;
-    this->peer = deserialize_as<IPeer>(_ag_reader);
-    if (this->flags & (1U << 0)) {
-        this->wallpaper = deserialize_as<IWallPaper>(_ag_reader);
-    } else {
-        this->wallpaper.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::updatePeerWallpaper> updatePeerWallpaper::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updatePeerWallpaper constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updatePeerWallpaper>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updatePinnedSavedDialogs::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updatePinnedSavedDialogs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->order.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->order.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->order).size()));
-        for (const auto& _ag_item_0 : *this->order) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("updatePinnedSavedDialogs::order element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
-        }
-    }
-}
-
-void updatePinnedSavedDialogs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 0)) {
-        {
-            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-            const int32_t _ag_count_0 = _ag_reader.read_int32();
-            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IDialogPeer>> _ag_tmp_0;
-            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IDialogPeer>(_ag_reader));
-            }
             this->order = std::move(_ag_tmp_0);
         }
     } else {
@@ -4467,2006 +5260,885 @@ void updatePinnedSavedDialogs::deserialize_body(mtproto::BinaryReader& _ag_reade
     }
 }
 
-std::shared_ptr<::auragram::api::updatePinnedSavedDialogs> updatePinnedSavedDialogs::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updatePinnedForumTopics> updatePinnedForumTopics::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updatePinnedSavedDialogs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updatePinnedForumTopics constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updatePinnedSavedDialogs>();
+    auto _ag_obj = std::make_shared<::auragram::api::updatePinnedForumTopics>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateNewQuickReply::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateEmojiGameInfo::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateNewQuickReply::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->quick_reply)) {
-        throw std::invalid_argument("updateNewQuickReply::quick_reply must not be null");
+void updateEmojiGameInfo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->info)) {
+        throw std::invalid_argument("updateEmojiGameInfo::info must not be null");
     }
-    (this->quick_reply)->serialize(_ag_writer);
+    (this->info)->serialize(_ag_writer);
 }
 
-void updateNewQuickReply::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->quick_reply = deserialize_as<IQuickReply>(_ag_reader);
+void updateEmojiGameInfo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->info = deserialize_as<Imessages_EmojiGameInfo>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::updateNewQuickReply> updateNewQuickReply::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateEmojiGameInfo> updateEmojiGameInfo::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateNewQuickReply constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateEmojiGameInfo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateNewQuickReply>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateEmojiGameInfo>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateBotBusinessConnect::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateBotGuestChatQuery::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateBotBusinessConnect::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->connection)) {
-        throw std::invalid_argument("updateBotBusinessConnect::connection must not be null");
-    }
-    (this->connection)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->qts);
-}
-
-void updateBotBusinessConnect::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->connection = deserialize_as<IBotBusinessConnection>(_ag_reader);
-    this->qts = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateBotBusinessConnect> updateBotBusinessConnect::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateBotBusinessConnect constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateBotBusinessConnect>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateNewStoryReaction::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateNewStoryReaction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->story_id);
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateNewStoryReaction::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (!(this->reaction)) {
-        throw std::invalid_argument("updateNewStoryReaction::reaction must not be null");
-    }
-    (this->reaction)->serialize(_ag_writer);
-}
-
-void updateNewStoryReaction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->story_id = _ag_reader.read_int32();
-    this->peer = deserialize_as<IPeer>(_ag_reader);
-    this->reaction = deserialize_as<IReaction>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updateNewStoryReaction> updateNewStoryReaction::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateNewStoryReaction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateNewStoryReaction>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateBotPurchasedPaidMedia::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateBotPurchasedPaidMedia::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->user_id);
-    _ag_writer.write_string(this->payload);
-    _ag_writer.write_int32(this->qts);
-}
-
-void updateBotPurchasedPaidMedia::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->user_id = _ag_reader.read_int64();
-    this->payload = _ag_reader.read_string();
-    this->qts = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateBotPurchasedPaidMedia> updateBotPurchasedPaidMedia::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateBotPurchasedPaidMedia constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateBotPurchasedPaidMedia>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateReadMonoForumInbox::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateReadMonoForumInbox::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->channel_id);
-    if (!(this->saved_peer_id)) {
-        throw std::invalid_argument("updateReadMonoForumInbox::saved_peer_id must not be null");
-    }
-    (this->saved_peer_id)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->read_max_id);
-}
-
-void updateReadMonoForumInbox::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->channel_id = _ag_reader.read_int64();
-    this->saved_peer_id = deserialize_as<IPeer>(_ag_reader);
-    this->read_max_id = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateReadMonoForumInbox> updateReadMonoForumInbox::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateReadMonoForumInbox constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateReadMonoForumInbox>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateGroupCallEncryptedMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateGroupCallEncryptedMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->call)) {
-        throw std::invalid_argument("updateGroupCallEncryptedMessage::call must not be null");
-    }
-    (this->call)->serialize(_ag_writer);
-    if (!(this->from_id)) {
-        throw std::invalid_argument("updateGroupCallEncryptedMessage::from_id must not be null");
-    }
-    (this->from_id)->serialize(_ag_writer);
-    _ag_writer.write_bytes(this->encrypted_message);
-}
-
-void updateGroupCallEncryptedMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->call = deserialize_as<IInputGroupCall>(_ag_reader);
-    this->from_id = deserialize_as<IPeer>(_ag_reader);
-    this->encrypted_message = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::updateGroupCallEncryptedMessage> updateGroupCallEncryptedMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateGroupCallEncryptedMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateGroupCallEncryptedMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateStarGiftAuctionState::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateStarGiftAuctionState::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->gift_id);
-    if (!(this->state)) {
-        throw std::invalid_argument("updateStarGiftAuctionState::state must not be null");
-    }
-    (this->state)->serialize(_ag_writer);
-}
-
-void updateStarGiftAuctionState::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->gift_id = _ag_reader.read_int64();
-    this->state = deserialize_as<IStarGiftAuctionState>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updateStarGiftAuctionState> updateStarGiftAuctionState::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateStarGiftAuctionState constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateStarGiftAuctionState>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateChatParticipantRank::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateChatParticipantRank::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->chat_id);
-    _ag_writer.write_int64(this->user_id);
-    _ag_writer.write_string(this->rank);
-    _ag_writer.write_int32(this->version);
-}
-
-void updateChatParticipantRank::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->chat_id = _ag_reader.read_int64();
-    this->user_id = _ag_reader.read_int64();
-    this->rank = _ag_reader.read_string();
-    this->version = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::updateChatParticipantRank> updateChatParticipantRank::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateChatParticipantRank constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateChatParticipantRank>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateJoinChatWebViewDecision::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateJoinChatWebViewDecision::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("updateJoinChatWebViewDecision::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
+void updateBotGuestChatQuery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->reference_messages.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
     _ag_writer.write_int64(this->query_id);
-    if (!(this->result)) {
-        throw std::invalid_argument("updateJoinChatWebViewDecision::result must not be null");
+    if (!(this->message)) {
+        throw std::invalid_argument("updateBotGuestChatQuery::message must not be null");
     }
-    (this->result)->serialize(_ag_writer);
+    (this->message)->serialize(_ag_writer);
+    if (this->reference_messages.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->reference_messages).size()));
+        for (const auto& _ag_item_0 : *this->reference_messages) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("updateBotGuestChatQuery::reference_messages element must not be null");
+            }
+            (_ag_item_0)->serialize(_ag_writer);
+        }
+    }
+    _ag_writer.write_int32(this->qts);
 }
 
-void updateJoinChatWebViewDecision::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IPeer>(_ag_reader);
+void updateBotGuestChatQuery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
     this->query_id = _ag_reader.read_int64();
-    this->result = deserialize_as<IJoinChatBotResult>(_ag_reader);
+    this->message = deserialize_as<IMessage>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        {
+            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+            const int32_t _ag_count_0 = _ag_reader.read_int32();
+            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+            std::vector<std::shared_ptr<IMessage>> _ag_tmp_0;
+            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+                _ag_tmp_0.push_back(deserialize_as<IMessage>(_ag_reader));
+            }
+            this->reference_messages = std::move(_ag_tmp_0);
+        }
+    } else {
+        this->reference_messages.reset();
+    }
+    this->qts = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::updateJoinChatWebViewDecision> updateJoinChatWebViewDecision::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateBotGuestChatQuery> updateBotGuestChatQuery::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateJoinChatWebViewDecision constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateBotGuestChatQuery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateJoinChatWebViewDecision>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotGuestChatQuery>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateNewEphemeralMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateWebBrowserSettings::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateNewEphemeralMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void updateWebBrowserSettings::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->open_external_browser) _ag_eff_flags |= (1U << 0);
+    if (this->display_close_button) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+}
+
+void updateWebBrowserSettings::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->open_external_browser = (this->flags & (1U << 0)) != 0;
+    this->display_close_button = (this->flags & (1U << 1)) != 0;
+}
+
+std::shared_ptr<::auragram::api::updateWebBrowserSettings> updateWebBrowserSettings::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateWebBrowserSettings constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateWebBrowserSettings>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateEditEphemeralMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateEditEphemeralMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->message)) {
-        throw std::invalid_argument("updateNewEphemeralMessage::message must not be null");
+        throw std::invalid_argument("updateEditEphemeralMessage::message must not be null");
     }
     (this->message)->serialize(_ag_writer);
 }
 
-void updateNewEphemeralMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updateEditEphemeralMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->message = deserialize_as<IEphemeralMessage>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::updateNewEphemeralMessage> updateNewEphemeralMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateEditEphemeralMessage> updateEditEphemeralMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateNewEphemeralMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateEditEphemeralMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateNewEphemeralMessage>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateEditEphemeralMessage>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateBotStarsSubscription::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateSentWalletTransaction::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateBotStarsSubscription::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->canceled) _ag_eff_flags |= (1U << 0);
-    if (this->payment_failed) _ag_eff_flags |= (1U << 1);
-    if (this->restored) _ag_eff_flags |= (1U << 2);
+void updateSentWalletTransaction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->gasless) _ag_eff_flags |= (1U << 0);
+    if (this->transaction.has_value()) _ag_eff_flags |= (1U << 1);
     _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->user_id);
-    _ag_writer.write_bytes(this->payload);
-    _ag_writer.write_int32(this->qts);
+    _ag_writer.write_string(this->msg_hash);
+    if (this->transaction.has_value()) {
+        if (!(*this->transaction)) {
+            throw std::invalid_argument("updateSentWalletTransaction::transaction must not be null");
+        }
+        (*this->transaction)->serialize(_ag_writer);
+    }
 }
 
-void updateBotStarsSubscription::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updateSentWalletTransaction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->canceled = (this->flags & (1U << 0)) != 0;
-    this->payment_failed = (this->flags & (1U << 1)) != 0;
-    this->restored = (this->flags & (1U << 2)) != 0;
-    this->user_id = _ag_reader.read_int64();
-    this->payload = _ag_reader.read_bytes();
-    this->qts = _ag_reader.read_int32();
+    this->gasless = (this->flags & (1U << 0)) != 0;
+    this->msg_hash = _ag_reader.read_string();
+    if (this->flags & (1U << 1)) {
+        this->transaction = deserialize_as<IWalletTransaction>(_ag_reader);
+    } else {
+        this->transaction.reset();
+    }
 }
 
-std::shared_ptr<::auragram::api::updateBotStarsSubscription> updateBotStarsSubscription::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateSentWalletTransaction> updateSentWalletTransaction::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateBotStarsSubscription constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateSentWalletTransaction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateBotStarsSubscription>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateSentWalletTransaction>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updates_differenceSlice::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateEditForumTopic::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updates_differenceSlice::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->new_messages).size()));
-    for (const auto& _ag_item_0 : this->new_messages) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("updates_differenceSlice::new_messages element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->new_encrypted_messages).size()));
-    for (const auto& _ag_item_0 : this->new_encrypted_messages) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("updates_differenceSlice::new_encrypted_messages element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->other_updates).size()));
-    for (const auto& _ag_item_0 : this->other_updates) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("updates_differenceSlice::other_updates element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->chats).size()));
-    for (const auto& _ag_item_0 : this->chats) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("updates_differenceSlice::chats element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
-    for (const auto& _ag_item_0 : this->users) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("updates_differenceSlice::users element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    if (!(this->intermediate_state)) {
-        throw std::invalid_argument("updates_differenceSlice::intermediate_state must not be null");
-    }
-    (this->intermediate_state)->serialize(_ag_writer);
-}
-
-void updates_differenceSlice::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IMessage>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IMessage>(_ag_reader));
-        }
-        this->new_messages = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IEncryptedMessage>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IEncryptedMessage>(_ag_reader));
-        }
-        this->new_encrypted_messages = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IUpdate>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IUpdate>(_ag_reader));
-        }
-        this->other_updates = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IChat>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IChat>(_ag_reader));
-        }
-        this->chats = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
-        }
-        this->users = std::move(_ag_tmp_0);
-    }
-    this->intermediate_state = deserialize_as<Iupdates_State>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::updates_differenceSlice> updates_differenceSlice::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updates_differenceSlice constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updates_differenceSlice>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void updateShortChatMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void updateShortChatMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x020028beU);
-    if (this->out) _ag_eff_flags |= (1U << 1);
-    if (this->fwd_from.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->reply_to.has_value()) _ag_eff_flags |= (1U << 3);
-    if (this->mentioned) _ag_eff_flags |= (1U << 4);
-    if (this->media_unread) _ag_eff_flags |= (1U << 5);
-    if (this->entities.has_value()) _ag_eff_flags |= (1U << 7);
-    if (this->via_bot_id.has_value()) _ag_eff_flags |= (1U << 11);
-    if (this->silent) _ag_eff_flags |= (1U << 13);
-    if (this->ttl_period.has_value()) _ag_eff_flags |= (1U << 25);
+void updateEditForumTopic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->title.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->icon_emoji_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->closed.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->hidden.has_value()) _ag_eff_flags |= (1U << 3);
     _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int32(this->id);
-    _ag_writer.write_int64(this->from_id);
-    _ag_writer.write_int64(this->chat_id);
-    _ag_writer.write_string(this->message);
-    _ag_writer.write_int32(this->pts);
-    _ag_writer.write_int32(this->pts_count);
-    _ag_writer.write_int32(this->date);
-    if (this->fwd_from.has_value()) {
-        if (!(*this->fwd_from)) {
-            throw std::invalid_argument("updateShortChatMessage::fwd_from must not be null");
-        }
-        (*this->fwd_from)->serialize(_ag_writer);
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateEditForumTopic::peer must not be null");
     }
-    if (this->via_bot_id.has_value()) {
-        _ag_writer.write_int64(*this->via_bot_id);
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->topic_id);
+    if (this->title.has_value()) {
+        _ag_writer.write_string(*this->title);
     }
-    if (this->reply_to.has_value()) {
-        if (!(*this->reply_to)) {
-            throw std::invalid_argument("updateShortChatMessage::reply_to must not be null");
-        }
-        (*this->reply_to)->serialize(_ag_writer);
+    if (this->icon_emoji_id.has_value()) {
+        _ag_writer.write_int64(*this->icon_emoji_id);
     }
-    if (this->entities.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->entities).size()));
-        for (const auto& _ag_item_0 : *this->entities) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("updateShortChatMessage::entities element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
-        }
+    if (this->closed.has_value()) {
+        _ag_writer.write_bool(*this->closed);
     }
-    if (this->ttl_period.has_value()) {
-        _ag_writer.write_int32(*this->ttl_period);
+    if (this->hidden.has_value()) {
+        _ag_writer.write_bool(*this->hidden);
     }
 }
 
-void updateShortChatMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updateEditForumTopic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->out = (this->flags & (1U << 1)) != 0;
-    this->mentioned = (this->flags & (1U << 4)) != 0;
-    this->media_unread = (this->flags & (1U << 5)) != 0;
-    this->silent = (this->flags & (1U << 13)) != 0;
-    this->id = _ag_reader.read_int32();
-    this->from_id = _ag_reader.read_int64();
-    this->chat_id = _ag_reader.read_int64();
-    this->message = _ag_reader.read_string();
-    this->pts = _ag_reader.read_int32();
-    this->pts_count = _ag_reader.read_int32();
-    this->date = _ag_reader.read_int32();
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->topic_id = _ag_reader.read_int32();
+    if (this->flags & (1U << 0)) {
+        this->title = _ag_reader.read_string();
+    } else {
+        this->title.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->icon_emoji_id = _ag_reader.read_int64();
+    } else {
+        this->icon_emoji_id.reset();
+    }
     if (this->flags & (1U << 2)) {
-        this->fwd_from = deserialize_as<IMessageFwdHeader>(_ag_reader);
+        this->closed = _ag_reader.read_bool();
     } else {
-        this->fwd_from.reset();
-    }
-    if (this->flags & (1U << 11)) {
-        this->via_bot_id = _ag_reader.read_int64();
-    } else {
-        this->via_bot_id.reset();
+        this->closed.reset();
     }
     if (this->flags & (1U << 3)) {
-        this->reply_to = deserialize_as<IMessageReplyHeader>(_ag_reader);
+        this->hidden = _ag_reader.read_bool();
     } else {
-        this->reply_to.reset();
-    }
-    if (this->flags & (1U << 7)) {
-        {
-            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-            const int32_t _ag_count_0 = _ag_reader.read_int32();
-            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IMessageEntity>> _ag_tmp_0;
-            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IMessageEntity>(_ag_reader));
-            }
-            this->entities = std::move(_ag_tmp_0);
-        }
-    } else {
-        this->entities.reset();
-    }
-    if (this->flags & (1U << 25)) {
-        this->ttl_period = _ag_reader.read_int32();
-    } else {
-        this->ttl_period.reset();
+        this->hidden.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::updateShortChatMessage> updateShortChatMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::updateEditForumTopic> updateEditForumTopic::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateShortChatMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected updateEditForumTopic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::updateShortChatMessage>();
+    auto _ag_obj = std::make_shared<::auragram::api::updateEditForumTopic>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void updateShortSentMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void updateMessageWidgetData::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void updateShortSentMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x02000282U);
-    if (this->out) _ag_eff_flags |= (1U << 1);
-    if (this->entities.has_value()) _ag_eff_flags |= (1U << 7);
-    if (this->media.has_value()) _ag_eff_flags |= (1U << 9);
-    if (this->ttl_period.has_value()) _ag_eff_flags |= (1U << 25);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int32(this->id);
-    _ag_writer.write_int32(this->pts);
-    _ag_writer.write_int32(this->pts_count);
-    _ag_writer.write_int32(this->date);
-    if (this->media.has_value()) {
-        if (!(*this->media)) {
-            throw std::invalid_argument("updateShortSentMessage::media must not be null");
-        }
-        (*this->media)->serialize(_ag_writer);
-    }
-    if (this->entities.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->entities).size()));
-        for (const auto& _ag_item_0 : *this->entities) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("updateShortSentMessage::entities element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
-        }
-    }
-    if (this->ttl_period.has_value()) {
-        _ag_writer.write_int32(*this->ttl_period);
-    }
-}
-
-void updateShortSentMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->out = (this->flags & (1U << 1)) != 0;
-    this->id = _ag_reader.read_int32();
-    this->pts = _ag_reader.read_int32();
-    this->pts_count = _ag_reader.read_int32();
-    this->date = _ag_reader.read_int32();
-    if (this->flags & (1U << 9)) {
-        this->media = deserialize_as<IMessageMedia>(_ag_reader);
-    } else {
-        this->media.reset();
-    }
-    if (this->flags & (1U << 7)) {
-        {
-            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-            const int32_t _ag_count_0 = _ag_reader.read_int32();
-            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IMessageEntity>> _ag_tmp_0;
-            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IMessageEntity>(_ag_reader));
-            }
-            this->entities = std::move(_ag_tmp_0);
-        }
-    } else {
-        this->entities.reset();
-    }
-    if (this->flags & (1U << 25)) {
-        this->ttl_period = _ag_reader.read_int32();
-    } else {
-        this->ttl_period.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::updateShortSentMessage> updateShortSentMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected updateShortSentMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::updateShortSentMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void upload_file::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void upload_file::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->type)) {
-        throw std::invalid_argument("upload_file::type must not be null");
-    }
-    (this->type)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->mtime);
-    _ag_writer.write_bytes(this->bytes);
-}
-
-void upload_file::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->type = deserialize_as<Istorage_FileType>(_ag_reader);
-    this->mtime = _ag_reader.read_int32();
-    this->bytes = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::upload_file> upload_file::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected upload_file constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::upload_file>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void nearestDc::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void nearestDc::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->country);
-    _ag_writer.write_int32(this->this_dc);
-    _ag_writer.write_int32(this->nearest_dc);
-}
-
-void nearestDc::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->country = _ag_reader.read_string();
-    this->this_dc = _ag_reader.read_int32();
-    this->nearest_dc = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::nearestDc> nearestDc::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected nearestDc constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::nearestDc>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void encryptedChatEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void encryptedChatEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->id);
-}
-
-void encryptedChatEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::encryptedChatEmpty> encryptedChatEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected encryptedChatEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::encryptedChatEmpty>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void encryptedChatDiscarded::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void encryptedChatDiscarded::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->history_deleted) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int32(this->id);
-}
-
-void encryptedChatDiscarded::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->history_deleted = (this->flags & (1U << 0)) != 0;
-    this->id = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::encryptedChatDiscarded> encryptedChatDiscarded::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected encryptedChatDiscarded constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::encryptedChatDiscarded>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputEncryptedFileEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputEncryptedFileEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputEncryptedFileEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputEncryptedFileEmpty> inputEncryptedFileEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputEncryptedFileEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputEncryptedFileEmpty>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void encryptedMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void encryptedMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->random_id);
-    _ag_writer.write_int32(this->chat_id);
-    _ag_writer.write_int32(this->date);
-    _ag_writer.write_bytes(this->bytes);
-    if (!(this->file)) {
-        throw std::invalid_argument("encryptedMessage::file must not be null");
-    }
-    (this->file)->serialize(_ag_writer);
-}
-
-void encryptedMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->random_id = _ag_reader.read_int64();
-    this->chat_id = _ag_reader.read_int32();
-    this->date = _ag_reader.read_int32();
-    this->bytes = _ag_reader.read_bytes();
-    this->file = deserialize_as<IEncryptedFile>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::encryptedMessage> encryptedMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected encryptedMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::encryptedMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_sentEncryptedMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_sentEncryptedMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->date);
-}
-
-void messages_sentEncryptedMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->date = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_sentEncryptedMessage> messages_sentEncryptedMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_sentEncryptedMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_sentEncryptedMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void documentEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void documentEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->id);
-}
-
-void documentEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::documentEmpty> documentEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected documentEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::documentEmpty>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void notifyUsers::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void notifyUsers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void notifyUsers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::notifyUsers> notifyUsers::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected notifyUsers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::notifyUsers>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void notifyCommunity::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void notifyCommunity::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->community_id);
-}
-
-void notifyCommunity::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->community_id = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::notifyCommunity> notifyCommunity::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected notifyCommunity constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::notifyCommunity>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void sendMessageUploadVideoAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void sendMessageUploadVideoAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->progress);
-}
-
-void sendMessageUploadVideoAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->progress = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::sendMessageUploadVideoAction> sendMessageUploadVideoAction::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected sendMessageUploadVideoAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::sendMessageUploadVideoAction>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void sendMessageUploadDocumentAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void sendMessageUploadDocumentAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->progress);
-}
-
-void sendMessageUploadDocumentAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->progress = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::sendMessageUploadDocumentAction> sendMessageUploadDocumentAction::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected sendMessageUploadDocumentAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::sendMessageUploadDocumentAction>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void sendMessageRecordRoundAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void sendMessageRecordRoundAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void sendMessageRecordRoundAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::sendMessageRecordRoundAction> sendMessageRecordRoundAction::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected sendMessageRecordRoundAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::sendMessageRecordRoundAction>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void sendMessageChooseStickerAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void sendMessageChooseStickerAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void sendMessageChooseStickerAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::sendMessageChooseStickerAction> sendMessageChooseStickerAction::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected sendMessageChooseStickerAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::sendMessageChooseStickerAction>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputSendMessageRichMessageDraftAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputSendMessageRichMessageDraftAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void updateMessageWidgetData::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->can_stop) _ag_eff_flags |= (1U << 0);
-    if (this->keep_on_stop) _ag_eff_flags |= (1U << 1);
+    if (this->public_data.has_value() || this->public_data_hash.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->chat_data.has_value()) _ag_eff_flags |= (1U << 1);
     _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->random_id);
-    if (!(this->rich_message)) {
-        throw std::invalid_argument("inputSendMessageRichMessageDraftAction::rich_message must not be null");
+    if (!(this->peer)) {
+        throw std::invalid_argument("updateMessageWidgetData::peer must not be null");
     }
-    (this->rich_message)->serialize(_ag_writer);
-}
-
-void inputSendMessageRichMessageDraftAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->can_stop = (this->flags & (1U << 0)) != 0;
-    this->keep_on_stop = (this->flags & (1U << 1)) != 0;
-    this->random_id = _ag_reader.read_int64();
-    this->rich_message = deserialize_as<IInputRichMessage>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::inputSendMessageRichMessageDraftAction> inputSendMessageRichMessageDraftAction::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputSendMessageRichMessageDraftAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputSendMessageRichMessageDraftAction>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPrivacyKeyStatusTimestamp::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPrivacyKeyStatusTimestamp::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputPrivacyKeyStatusTimestamp::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputPrivacyKeyStatusTimestamp> inputPrivacyKeyStatusTimestamp::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPrivacyKeyStatusTimestamp constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeyStatusTimestamp>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPrivacyKeyForwards::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPrivacyKeyForwards::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputPrivacyKeyForwards::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputPrivacyKeyForwards> inputPrivacyKeyForwards::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPrivacyKeyForwards constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeyForwards>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPrivacyKeyVoiceMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPrivacyKeyVoiceMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputPrivacyKeyVoiceMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputPrivacyKeyVoiceMessages> inputPrivacyKeyVoiceMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPrivacyKeyVoiceMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeyVoiceMessages>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPrivacyKeyNoPaidMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPrivacyKeyNoPaidMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputPrivacyKeyNoPaidMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputPrivacyKeyNoPaidMessages> inputPrivacyKeyNoPaidMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPrivacyKeyNoPaidMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeyNoPaidMessages>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void privacyKeyPhoneCall::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void privacyKeyPhoneCall::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void privacyKeyPhoneCall::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::privacyKeyPhoneCall> privacyKeyPhoneCall::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected privacyKeyPhoneCall constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::privacyKeyPhoneCall>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void privacyKeyPhoneNumber::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void privacyKeyPhoneNumber::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void privacyKeyPhoneNumber::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::privacyKeyPhoneNumber> privacyKeyPhoneNumber::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected privacyKeyPhoneNumber constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::privacyKeyPhoneNumber>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void privacyKeyBirthday::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void privacyKeyBirthday::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void privacyKeyBirthday::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::privacyKeyBirthday> privacyKeyBirthday::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected privacyKeyBirthday constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::privacyKeyBirthday>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPrivacyValueAllowContacts::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPrivacyValueAllowContacts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputPrivacyValueAllowContacts::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputPrivacyValueAllowContacts> inputPrivacyValueAllowContacts::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPrivacyValueAllowContacts constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyValueAllowContacts>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPrivacyValueDisallowAll::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPrivacyValueDisallowAll::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputPrivacyValueDisallowAll::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputPrivacyValueDisallowAll> inputPrivacyValueDisallowAll::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPrivacyValueDisallowAll constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyValueDisallowAll>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputPrivacyValueAllowCloseFriends::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputPrivacyValueAllowCloseFriends::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void inputPrivacyValueAllowCloseFriends::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::inputPrivacyValueAllowCloseFriends> inputPrivacyValueAllowCloseFriends::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputPrivacyValueAllowCloseFriends constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyValueAllowCloseFriends>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void privacyValueAllowContacts::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void privacyValueAllowContacts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void privacyValueAllowContacts::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::privacyValueAllowContacts> privacyValueAllowContacts::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected privacyValueAllowContacts constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::privacyValueAllowContacts>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void privacyValueDisallowAll::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void privacyValueDisallowAll::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void privacyValueDisallowAll::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::privacyValueDisallowAll> privacyValueDisallowAll::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected privacyValueDisallowAll constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::privacyValueDisallowAll>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void privacyValueAllowCloseFriends::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void privacyValueAllowCloseFriends::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void privacyValueAllowCloseFriends::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::privacyValueAllowCloseFriends> privacyValueAllowCloseFriends::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected privacyValueAllowCloseFriends constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::privacyValueAllowCloseFriends>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void account_privacyRules::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void account_privacyRules::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->rules).size()));
-    for (const auto& _ag_item_0 : this->rules) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("account_privacyRules::rules element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->chats).size()));
-    for (const auto& _ag_item_0 : this->chats) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("account_privacyRules::chats element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
-    for (const auto& _ag_item_0 : this->users) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("account_privacyRules::users element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void account_privacyRules::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IPrivacyRule>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IPrivacyRule>(_ag_reader));
-        }
-        this->rules = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IChat>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IChat>(_ag_reader));
-        }
-        this->chats = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
-        }
-        this->users = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::account_privacyRules> account_privacyRules::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected account_privacyRules constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::account_privacyRules>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void documentAttributeSticker::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void documentAttributeSticker::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->mask_coords.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->mask) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_string(this->alt);
-    if (!(this->stickerset)) {
-        throw std::invalid_argument("documentAttributeSticker::stickerset must not be null");
-    }
-    (this->stickerset)->serialize(_ag_writer);
-    if (this->mask_coords.has_value()) {
-        if (!(*this->mask_coords)) {
-            throw std::invalid_argument("documentAttributeSticker::mask_coords must not be null");
-        }
-        (*this->mask_coords)->serialize(_ag_writer);
-    }
-}
-
-void documentAttributeSticker::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->mask = (this->flags & (1U << 1)) != 0;
-    this->alt = _ag_reader.read_string();
-    this->stickerset = deserialize_as<IInputStickerSet>(_ag_reader);
-    if (this->flags & (1U << 0)) {
-        this->mask_coords = deserialize_as<IMaskCoords>(_ag_reader);
-    } else {
-        this->mask_coords.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::documentAttributeSticker> documentAttributeSticker::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected documentAttributeSticker constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::documentAttributeSticker>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void documentAttributeHasStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void documentAttributeHasStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void documentAttributeHasStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::documentAttributeHasStickers> documentAttributeHasStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected documentAttributeHasStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::documentAttributeHasStickers>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void stickerPack::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void stickerPack::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->emoticon);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->documents).size()));
-    for (const auto& _ag_item_0 : this->documents) {
-        _ag_writer.write_int64(_ag_item_0);
-    }
-}
-
-void stickerPack::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->emoticon = _ag_reader.read_string();
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int64_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int64());
-        }
-        this->documents = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::stickerPack> stickerPack::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected stickerPack constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::stickerPack>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void webPageEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void webPageEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->url.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->id);
-    if (this->url.has_value()) {
-        _ag_writer.write_string(*this->url);
-    }
-}
-
-void webPageEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->id = _ag_reader.read_int64();
-    if (this->flags & (1U << 0)) {
-        this->url = _ag_reader.read_string();
-    } else {
-        this->url.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::webPageEmpty> webPageEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected webPageEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::webPageEmpty>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void authorization::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void authorization::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
-    if (this->current) _ag_eff_flags |= (1U << 0);
-    if (this->official_app) _ag_eff_flags |= (1U << 1);
-    if (this->password_pending) _ag_eff_flags |= (1U << 2);
-    if (this->encrypted_requests_disabled) _ag_eff_flags |= (1U << 3);
-    if (this->call_requests_disabled) _ag_eff_flags |= (1U << 4);
-    if (this->unconfirmed) _ag_eff_flags |= (1U << 5);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->hash);
-    _ag_writer.write_string(this->device_model);
-    _ag_writer.write_string(this->platform);
-    _ag_writer.write_string(this->system_version);
-    _ag_writer.write_int32(this->api_id);
-    _ag_writer.write_string(this->app_name);
-    _ag_writer.write_string(this->app_version);
-    _ag_writer.write_int32(this->date_created);
-    _ag_writer.write_int32(this->date_active);
-    _ag_writer.write_string(this->ip);
-    _ag_writer.write_string(this->country);
-    _ag_writer.write_string(this->region);
-}
-
-void authorization::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->current = (this->flags & (1U << 0)) != 0;
-    this->official_app = (this->flags & (1U << 1)) != 0;
-    this->password_pending = (this->flags & (1U << 2)) != 0;
-    this->encrypted_requests_disabled = (this->flags & (1U << 3)) != 0;
-    this->call_requests_disabled = (this->flags & (1U << 4)) != 0;
-    this->unconfirmed = (this->flags & (1U << 5)) != 0;
-    this->hash = _ag_reader.read_int64();
-    this->device_model = _ag_reader.read_string();
-    this->platform = _ag_reader.read_string();
-    this->system_version = _ag_reader.read_string();
-    this->api_id = _ag_reader.read_int32();
-    this->app_name = _ag_reader.read_string();
-    this->app_version = _ag_reader.read_string();
-    this->date_created = _ag_reader.read_int32();
-    this->date_active = _ag_reader.read_int32();
-    this->ip = _ag_reader.read_string();
-    this->country = _ag_reader.read_string();
-    this->region = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::authorization> authorization::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected authorization constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::authorization>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void account_passwordInputSettings::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void account_passwordInputSettings::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->new_algo.has_value() || this->new_password_hash.has_value() || this->hint.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->email.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->new_secure_settings.has_value()) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
     if (_ag_eff_flags & (1U << 0)) {
-        if (this->new_algo.has_value()) {
-            if (!(*this->new_algo)) {
-                throw std::invalid_argument("account_passwordInputSettings::new_algo must not be null");
-            }
-            (*this->new_algo)->serialize(_ag_writer);
-        } else {
-            throw std::invalid_argument("account_passwordInputSettings::new_algo must be set when shared flag bit is active");
-        }
-    }
-    if (_ag_eff_flags & (1U << 0)) {
-        if (this->new_password_hash.has_value()) {
-            _ag_writer.write_bytes(*this->new_password_hash);
-        } else {
-            _ag_writer.write_bytes(std::vector<uint8_t>{});
-        }
-    }
-    if (_ag_eff_flags & (1U << 0)) {
-        if (this->hint.has_value()) {
-            _ag_writer.write_string(*this->hint);
+        if (this->public_data.has_value()) {
+            _ag_writer.write_string(*this->public_data);
         } else {
             _ag_writer.write_string(std::string{});
         }
     }
-    if (this->email.has_value()) {
-        _ag_writer.write_string(*this->email);
-    }
-    if (this->new_secure_settings.has_value()) {
-        if (!(*this->new_secure_settings)) {
-            throw std::invalid_argument("account_passwordInputSettings::new_secure_settings must not be null");
+    if (_ag_eff_flags & (1U << 0)) {
+        if (this->public_data_hash.has_value()) {
+            _ag_writer.write_int64(*this->public_data_hash);
+        } else {
+            _ag_writer.write_int64(0);
         }
-        (*this->new_secure_settings)->serialize(_ag_writer);
     }
+    if (this->chat_data.has_value()) {
+        _ag_writer.write_string(*this->chat_data);
+    }
+    _ag_writer.write_int32(this->pts);
+    _ag_writer.write_int32(this->pts_count);
 }
 
-void account_passwordInputSettings::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void updateMessageWidgetData::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
     if (this->flags & (1U << 0)) {
-        this->new_algo = deserialize_as<IPasswordKdfAlgo>(_ag_reader);
+        this->public_data = _ag_reader.read_string();
     } else {
-        this->new_algo.reset();
+        this->public_data.reset();
     }
     if (this->flags & (1U << 0)) {
-        this->new_password_hash = _ag_reader.read_bytes();
+        this->public_data_hash = _ag_reader.read_int64();
     } else {
-        this->new_password_hash.reset();
-    }
-    if (this->flags & (1U << 0)) {
-        this->hint = _ag_reader.read_string();
-    } else {
-        this->hint.reset();
+        this->public_data_hash.reset();
     }
     if (this->flags & (1U << 1)) {
-        this->email = _ag_reader.read_string();
+        this->chat_data = _ag_reader.read_string();
     } else {
-        this->email.reset();
+        this->chat_data.reset();
+    }
+    this->pts = _ag_reader.read_int32();
+    this->pts_count = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateMessageWidgetData> updateMessageWidgetData::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateMessageWidgetData constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateMessageWidgetData>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateBotProfileWidget::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateBotProfileWidget::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->widget.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->bot_id);
+    if (this->widget.has_value()) {
+        if (!(*this->widget)) {
+            throw std::invalid_argument("updateBotProfileWidget::widget must not be null");
+        }
+        (*this->widget)->serialize(_ag_writer);
+    }
+}
+
+void updateBotProfileWidget::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->bot_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->widget = deserialize_as<IBotProfileWidget>(_ag_reader);
+    } else {
+        this->widget.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::updateBotProfileWidget> updateBotProfileWidget::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateBotProfileWidget constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateBotProfileWidget>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updates_state::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updates_state::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->pts);
+    _ag_writer.write_int32(this->qts);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_int32(this->seq);
+    _ag_writer.write_int32(this->unread_count);
+}
+
+void updates_state::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->pts = _ag_reader.read_int32();
+    this->qts = _ag_reader.read_int32();
+    this->date = _ag_reader.read_int32();
+    this->seq = _ag_reader.read_int32();
+    this->unread_count = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updates_state> updates_state::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updates_state constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updates_state>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updates_differenceTooLong::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updates_differenceTooLong::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->pts);
+}
+
+void updates_differenceTooLong::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->pts = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updates_differenceTooLong> updates_differenceTooLong::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updates_differenceTooLong constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updates_differenceTooLong>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void updateShort::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void updateShort::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->update)) {
+        throw std::invalid_argument("updateShort::update must not be null");
+    }
+    (this->update)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->date);
+}
+
+void updateShort::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->update = deserialize_as<IUpdate>(_ag_reader);
+    this->date = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::updateShort> updateShort::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected updateShort constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::updateShort>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void photos_photos::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void photos_photos::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->photos).size()));
+    for (const auto& _ag_item_0 : this->photos) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("photos_photos::photos element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
+    for (const auto& _ag_item_0 : this->users) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("photos_photos::users element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void photos_photos::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IPhoto>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IPhoto>(_ag_reader));
+        }
+        this->photos = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
+        }
+        this->users = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::photos_photos> photos_photos::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected photos_photos constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::photos_photos>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void upload_fileCdnRedirect::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void upload_fileCdnRedirect::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->dc_id);
+    _ag_writer.write_bytes(this->file_token);
+    _ag_writer.write_bytes(this->encryption_key);
+    _ag_writer.write_bytes(this->encryption_iv);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->file_hashes).size()));
+    for (const auto& _ag_item_0 : this->file_hashes) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("upload_fileCdnRedirect::file_hashes element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void upload_fileCdnRedirect::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->dc_id = _ag_reader.read_int32();
+    this->file_token = _ag_reader.read_bytes();
+    this->encryption_key = _ag_reader.read_bytes();
+    this->encryption_iv = _ag_reader.read_bytes();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IFileHash>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IFileHash>(_ag_reader));
+        }
+        this->file_hashes = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::upload_fileCdnRedirect> upload_fileCdnRedirect::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected upload_fileCdnRedirect constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::upload_fileCdnRedirect>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void help_appUpdate::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void help_appUpdate::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->can_not_skip) _ag_eff_flags |= (1U << 0);
+    if (this->document.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->url.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->sticker.has_value()) _ag_eff_flags |= (1U << 3);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int32(this->id);
+    _ag_writer.write_string(this->version);
+    _ag_writer.write_string(this->text);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->entities).size()));
+    for (const auto& _ag_item_0 : this->entities) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("help_appUpdate::entities element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    if (this->document.has_value()) {
+        if (!(*this->document)) {
+            throw std::invalid_argument("help_appUpdate::document must not be null");
+        }
+        (*this->document)->serialize(_ag_writer);
+    }
+    if (this->url.has_value()) {
+        _ag_writer.write_string(*this->url);
+    }
+    if (this->sticker.has_value()) {
+        if (!(*this->sticker)) {
+            throw std::invalid_argument("help_appUpdate::sticker must not be null");
+        }
+        (*this->sticker)->serialize(_ag_writer);
+    }
+}
+
+void help_appUpdate::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->can_not_skip = (this->flags & (1U << 0)) != 0;
+    this->id = _ag_reader.read_int32();
+    this->version = _ag_reader.read_string();
+    this->text = _ag_reader.read_string();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IMessageEntity>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IMessageEntity>(_ag_reader));
+        }
+        this->entities = std::move(_ag_tmp_0);
+    }
+    if (this->flags & (1U << 1)) {
+        this->document = deserialize_as<IDocument>(_ag_reader);
+    } else {
+        this->document.reset();
     }
     if (this->flags & (1U << 2)) {
-        this->new_secure_settings = deserialize_as<ISecureSecretSettings>(_ag_reader);
+        this->url = _ag_reader.read_string();
     } else {
-        this->new_secure_settings.reset();
+        this->url.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->sticker = deserialize_as<IDocument>(_ag_reader);
+    } else {
+        this->sticker.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::account_passwordInputSettings> account_passwordInputSettings::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::help_appUpdate> help_appUpdate::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected account_passwordInputSettings constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected help_appUpdate constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::account_passwordInputSettings>();
+    auto _ag_obj = std::make_shared<::auragram::api::help_appUpdate>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void chatInvitePublicJoinRequests::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void encryptedChatWaiting::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void chatInvitePublicJoinRequests::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
+void encryptedChatWaiting::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->id);
+    _ag_writer.write_int64(this->access_hash);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_int64(this->admin_id);
+    _ag_writer.write_int64(this->participant_id);
 }
 
-void chatInvitePublicJoinRequests::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
+void encryptedChatWaiting::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = _ag_reader.read_int32();
+    this->access_hash = _ag_reader.read_int64();
+    this->date = _ag_reader.read_int32();
+    this->admin_id = _ag_reader.read_int64();
+    this->participant_id = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::chatInvitePublicJoinRequests> chatInvitePublicJoinRequests::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::encryptedChatWaiting> encryptedChatWaiting::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected chatInvitePublicJoinRequests constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected encryptedChatWaiting constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::chatInvitePublicJoinRequests>();
+    auto _ag_obj = std::make_shared<::auragram::api::encryptedChatWaiting>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputStickerSetEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputEncryptedChat::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputStickerSetEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
+void inputEncryptedChat::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->chat_id);
+    _ag_writer.write_int64(this->access_hash);
 }
 
-void inputStickerSetEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
+void inputEncryptedChat::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->chat_id = _ag_reader.read_int32();
+    this->access_hash = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::inputStickerSetEmpty> inputStickerSetEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputEncryptedChat> inputEncryptedChat::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputStickerSetEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputEncryptedChat constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputStickerSetEmpty>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputEncryptedChat>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputStickerSetDice::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputEncryptedFileUploaded::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputStickerSetDice::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->emoticon);
+void inputEncryptedFileUploaded::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->id);
+    _ag_writer.write_int32(this->parts);
+    _ag_writer.write_string(this->md5_checksum);
+    _ag_writer.write_int32(this->key_fingerprint);
 }
 
-void inputStickerSetDice::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->emoticon = _ag_reader.read_string();
+void inputEncryptedFileUploaded::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = _ag_reader.read_int64();
+    this->parts = _ag_reader.read_int32();
+    this->md5_checksum = _ag_reader.read_string();
+    this->key_fingerprint = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::inputStickerSetDice> inputStickerSetDice::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputEncryptedFileUploaded> inputEncryptedFileUploaded::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputStickerSetDice constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputEncryptedFileUploaded constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputStickerSetDice>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputEncryptedFileUploaded>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputStickerSetEmojiDefaultStatuses::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void encryptedMessageService::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputStickerSetEmojiDefaultStatuses::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
+void encryptedMessageService::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->random_id);
+    _ag_writer.write_int32(this->chat_id);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_bytes(this->bytes);
 }
 
-void inputStickerSetEmojiDefaultStatuses::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
+void encryptedMessageService::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->random_id = _ag_reader.read_int64();
+    this->chat_id = _ag_reader.read_int32();
+    this->date = _ag_reader.read_int32();
+    this->bytes = _ag_reader.read_bytes();
 }
 
-std::shared_ptr<::auragram::api::inputStickerSetEmojiDefaultStatuses> inputStickerSetEmojiDefaultStatuses::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::encryptedMessageService> encryptedMessageService::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputStickerSetEmojiDefaultStatuses constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected encryptedMessageService constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputStickerSetEmojiDefaultStatuses>();
+    auto _ag_obj = std::make_shared<::auragram::api::encryptedMessageService>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void stickerSet::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_sentEncryptedFile::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void stickerSet::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000f9fU);
-    if (this->installed_date.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->archived) _ag_eff_flags |= (1U << 1);
-    if (this->official) _ag_eff_flags |= (1U << 2);
-    if (this->masks) _ag_eff_flags |= (1U << 3);
-    if (this->thumbs.has_value() || this->thumb_dc_id.has_value() || this->thumb_version.has_value()) _ag_eff_flags |= (1U << 4);
-    if (this->emojis) _ag_eff_flags |= (1U << 7);
-    if (this->thumb_document_id.has_value()) _ag_eff_flags |= (1U << 8);
-    if (this->text_color) _ag_eff_flags |= (1U << 9);
-    if (this->channel_emoji_status) _ag_eff_flags |= (1U << 10);
-    if (this->creator) _ag_eff_flags |= (1U << 11);
+void messages_sentEncryptedFile::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->date);
+    if (!(this->file)) {
+        throw std::invalid_argument("messages_sentEncryptedFile::file must not be null");
+    }
+    (this->file)->serialize(_ag_writer);
+}
+
+void messages_sentEncryptedFile::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->date = _ag_reader.read_int32();
+    this->file = deserialize_as<IEncryptedFile>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_sentEncryptedFile> messages_sentEncryptedFile::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_sentEncryptedFile constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_sentEncryptedFile>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void document::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void document::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->thumbs.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->video_thumbs.has_value()) _ag_eff_flags |= (1U << 1);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->installed_date.has_value()) {
-        _ag_writer.write_int32(*this->installed_date);
-    }
     _ag_writer.write_int64(this->id);
     _ag_writer.write_int64(this->access_hash);
-    _ag_writer.write_string(this->title);
-    _ag_writer.write_string(this->short_name);
-    if (_ag_eff_flags & (1U << 4)) {
-        if (this->thumbs.has_value()) {
-            _ag_writer.write_uint32(0x1cb5c415U);
-            _ag_writer.write_int32(static_cast<int32_t>((*this->thumbs).size()));
-            for (const auto& _ag_item_0 : *this->thumbs) {
-                if (!(_ag_item_0)) {
-                    throw std::invalid_argument("stickerSet::thumbs element must not be null");
-                }
-                (_ag_item_0)->serialize(_ag_writer);
+    _ag_writer.write_bytes(this->file_reference);
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_string(this->mime_type);
+    _ag_writer.write_int64(this->size);
+    if (this->thumbs.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->thumbs).size()));
+        for (const auto& _ag_item_0 : *this->thumbs) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("document::thumbs element must not be null");
             }
-        } else {
-            _ag_writer.write_uint32(0x1cb5c415U);
-            _ag_writer.write_int32(static_cast<int32_t>((std::vector<std::shared_ptr<IPhotoSize>>{}).size()));
-            for (const auto& _ag_item_0 : std::vector<std::shared_ptr<IPhotoSize>>{}) {
-                if (!(_ag_item_0)) {
-                    throw std::invalid_argument("stickerSet::thumbs element must not be null");
-                }
-                (_ag_item_0)->serialize(_ag_writer);
+            (_ag_item_0)->serialize(_ag_writer);
+        }
+    }
+    if (this->video_thumbs.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->video_thumbs).size()));
+        for (const auto& _ag_item_0 : *this->video_thumbs) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("document::video_thumbs element must not be null");
             }
+            (_ag_item_0)->serialize(_ag_writer);
         }
     }
-    if (_ag_eff_flags & (1U << 4)) {
-        if (this->thumb_dc_id.has_value()) {
-            _ag_writer.write_int32(*this->thumb_dc_id);
-        } else {
-            _ag_writer.write_int32(0);
+    _ag_writer.write_int32(this->dc_id);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->attributes).size()));
+    for (const auto& _ag_item_0 : this->attributes) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("document::attributes element must not be null");
         }
+        (_ag_item_0)->serialize(_ag_writer);
     }
-    if (_ag_eff_flags & (1U << 4)) {
-        if (this->thumb_version.has_value()) {
-            _ag_writer.write_int32(*this->thumb_version);
-        } else {
-            _ag_writer.write_int32(0);
-        }
-    }
-    if (this->thumb_document_id.has_value()) {
-        _ag_writer.write_int64(*this->thumb_document_id);
-    }
-    _ag_writer.write_int32(this->count);
-    _ag_writer.write_int32(this->hash);
 }
 
-void stickerSet::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void document::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->archived = (this->flags & (1U << 1)) != 0;
-    this->official = (this->flags & (1U << 2)) != 0;
-    this->masks = (this->flags & (1U << 3)) != 0;
-    this->emojis = (this->flags & (1U << 7)) != 0;
-    this->text_color = (this->flags & (1U << 9)) != 0;
-    this->channel_emoji_status = (this->flags & (1U << 10)) != 0;
-    this->creator = (this->flags & (1U << 11)) != 0;
-    if (this->flags & (1U << 0)) {
-        this->installed_date = _ag_reader.read_int32();
-    } else {
-        this->installed_date.reset();
-    }
     this->id = _ag_reader.read_int64();
     this->access_hash = _ag_reader.read_int64();
-    this->title = _ag_reader.read_string();
-    this->short_name = _ag_reader.read_string();
-    if (this->flags & (1U << 4)) {
+    this->file_reference = _ag_reader.read_bytes();
+    this->date = _ag_reader.read_int32();
+    this->mime_type = _ag_reader.read_string();
+    this->size = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
         {
             const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
             if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -6482,199 +6154,1146 @@ void stickerSet::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     } else {
         this->thumbs.reset();
     }
-    if (this->flags & (1U << 4)) {
-        this->thumb_dc_id = _ag_reader.read_int32();
-    } else {
-        this->thumb_dc_id.reset();
-    }
-    if (this->flags & (1U << 4)) {
-        this->thumb_version = _ag_reader.read_int32();
-    } else {
-        this->thumb_version.reset();
-    }
-    if (this->flags & (1U << 8)) {
-        this->thumb_document_id = _ag_reader.read_int64();
-    } else {
-        this->thumb_document_id.reset();
-    }
-    this->count = _ag_reader.read_int32();
-    this->hash = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::stickerSet> stickerSet::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected stickerSet constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::stickerSet>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void botInfo::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void botInfo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x000003ffU);
-    if (this->user_id.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->description.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->commands.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->menu_button.has_value()) _ag_eff_flags |= (1U << 3);
-    if (this->description_photo.has_value()) _ag_eff_flags |= (1U << 4);
-    if (this->description_document.has_value()) _ag_eff_flags |= (1U << 5);
-    if (this->has_preview_medias) _ag_eff_flags |= (1U << 6);
-    if (this->privacy_policy_url.has_value()) _ag_eff_flags |= (1U << 7);
-    if (this->app_settings.has_value()) _ag_eff_flags |= (1U << 8);
-    if (this->verifier_settings.has_value()) _ag_eff_flags |= (1U << 9);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->user_id.has_value()) {
-        _ag_writer.write_int64(*this->user_id);
-    }
-    if (this->description.has_value()) {
-        _ag_writer.write_string(*this->description);
-    }
-    if (this->description_photo.has_value()) {
-        if (!(*this->description_photo)) {
-            throw std::invalid_argument("botInfo::description_photo must not be null");
-        }
-        (*this->description_photo)->serialize(_ag_writer);
-    }
-    if (this->description_document.has_value()) {
-        if (!(*this->description_document)) {
-            throw std::invalid_argument("botInfo::description_document must not be null");
-        }
-        (*this->description_document)->serialize(_ag_writer);
-    }
-    if (this->commands.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->commands).size()));
-        for (const auto& _ag_item_0 : *this->commands) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("botInfo::commands element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
-        }
-    }
-    if (this->menu_button.has_value()) {
-        if (!(*this->menu_button)) {
-            throw std::invalid_argument("botInfo::menu_button must not be null");
-        }
-        (*this->menu_button)->serialize(_ag_writer);
-    }
-    if (this->privacy_policy_url.has_value()) {
-        _ag_writer.write_string(*this->privacy_policy_url);
-    }
-    if (this->app_settings.has_value()) {
-        if (!(*this->app_settings)) {
-            throw std::invalid_argument("botInfo::app_settings must not be null");
-        }
-        (*this->app_settings)->serialize(_ag_writer);
-    }
-    if (this->verifier_settings.has_value()) {
-        if (!(*this->verifier_settings)) {
-            throw std::invalid_argument("botInfo::verifier_settings must not be null");
-        }
-        (*this->verifier_settings)->serialize(_ag_writer);
-    }
-}
-
-void botInfo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->has_preview_medias = (this->flags & (1U << 6)) != 0;
-    if (this->flags & (1U << 0)) {
-        this->user_id = _ag_reader.read_int64();
-    } else {
-        this->user_id.reset();
-    }
     if (this->flags & (1U << 1)) {
-        this->description = _ag_reader.read_string();
-    } else {
-        this->description.reset();
-    }
-    if (this->flags & (1U << 4)) {
-        this->description_photo = deserialize_as<IPhoto>(_ag_reader);
-    } else {
-        this->description_photo.reset();
-    }
-    if (this->flags & (1U << 5)) {
-        this->description_document = deserialize_as<IDocument>(_ag_reader);
-    } else {
-        this->description_document.reset();
-    }
-    if (this->flags & (1U << 2)) {
         {
             const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
             if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
             const int32_t _ag_count_0 = _ag_reader.read_int32();
             if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IBotCommand>> _ag_tmp_0;
+            std::vector<std::shared_ptr<IVideoSize>> _ag_tmp_0;
             _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
             for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IBotCommand>(_ag_reader));
+                _ag_tmp_0.push_back(deserialize_as<IVideoSize>(_ag_reader));
             }
-            this->commands = std::move(_ag_tmp_0);
+            this->video_thumbs = std::move(_ag_tmp_0);
         }
     } else {
-        this->commands.reset();
+        this->video_thumbs.reset();
     }
-    if (this->flags & (1U << 3)) {
-        this->menu_button = deserialize_as<IBotMenuButton>(_ag_reader);
-    } else {
-        this->menu_button.reset();
-    }
-    if (this->flags & (1U << 7)) {
-        this->privacy_policy_url = _ag_reader.read_string();
-    } else {
-        this->privacy_policy_url.reset();
-    }
-    if (this->flags & (1U << 8)) {
-        this->app_settings = deserialize_as<IBotAppSettings>(_ag_reader);
-    } else {
-        this->app_settings.reset();
-    }
-    if (this->flags & (1U << 9)) {
-        this->verifier_settings = deserialize_as<IBotVerifierSettings>(_ag_reader);
-    } else {
-        this->verifier_settings.reset();
+    this->dc_id = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IDocumentAttribute>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IDocumentAttribute>(_ag_reader));
+        }
+        this->attributes = std::move(_ag_tmp_0);
     }
 }
 
-std::shared_ptr<::auragram::api::botInfo> botInfo::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::document> document::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected botInfo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected document constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::botInfo>();
+    auto _ag_obj = std::make_shared<::auragram::api::document>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void replyKeyboardForceReply::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void notifyChats::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void replyKeyboardForceReply::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000000eU);
+void notifyChats::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void notifyChats::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::notifyChats> notifyChats::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected notifyChats constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::notifyChats>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void sendMessageTypingAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void sendMessageTypingAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void sendMessageTypingAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::sendMessageTypingAction> sendMessageTypingAction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected sendMessageTypingAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::sendMessageTypingAction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void sendMessageRecordAudioAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void sendMessageRecordAudioAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void sendMessageRecordAudioAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::sendMessageRecordAudioAction> sendMessageRecordAudioAction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected sendMessageRecordAudioAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::sendMessageRecordAudioAction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void sendMessageGeoLocationAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void sendMessageGeoLocationAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void sendMessageGeoLocationAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::sendMessageGeoLocationAction> sendMessageGeoLocationAction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected sendMessageGeoLocationAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::sendMessageGeoLocationAction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void sendMessageUploadRoundAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void sendMessageUploadRoundAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->progress);
+}
+
+void sendMessageUploadRoundAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->progress = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::sendMessageUploadRoundAction> sendMessageUploadRoundAction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected sendMessageUploadRoundAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::sendMessageUploadRoundAction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void sendMessageEmojiInteraction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void sendMessageEmojiInteraction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->emoticon);
+    _ag_writer.write_int32(this->msg_id);
+    if (!(this->interaction)) {
+        throw std::invalid_argument("sendMessageEmojiInteraction::interaction must not be null");
+    }
+    (this->interaction)->serialize(_ag_writer);
+}
+
+void sendMessageEmojiInteraction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->emoticon = _ag_reader.read_string();
+    this->msg_id = _ag_reader.read_int32();
+    this->interaction = deserialize_as<IDataJSON>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::sendMessageEmojiInteraction> sendMessageEmojiInteraction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected sendMessageEmojiInteraction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::sendMessageEmojiInteraction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void sendMessageRichMessageDraftAction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void sendMessageRichMessageDraftAction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->can_stop) _ag_eff_flags |= (1U << 0);
+    if (this->keep_on_stop) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->random_id);
+    if (!(this->rich_message)) {
+        throw std::invalid_argument("sendMessageRichMessageDraftAction::rich_message must not be null");
+    }
+    (this->rich_message)->serialize(_ag_writer);
+}
+
+void sendMessageRichMessageDraftAction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->can_stop = (this->flags & (1U << 0)) != 0;
+    this->keep_on_stop = (this->flags & (1U << 1)) != 0;
+    this->random_id = _ag_reader.read_int64();
+    this->rich_message = deserialize_as<IRichMessage>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::sendMessageRichMessageDraftAction> sendMessageRichMessageDraftAction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected sendMessageRichMessageDraftAction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::sendMessageRichMessageDraftAction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputPrivacyKeyChatInvite::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputPrivacyKeyChatInvite::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputPrivacyKeyChatInvite::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputPrivacyKeyChatInvite> inputPrivacyKeyChatInvite::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPrivacyKeyChatInvite constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeyChatInvite>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputPrivacyKeyProfilePhoto::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputPrivacyKeyProfilePhoto::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputPrivacyKeyProfilePhoto::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputPrivacyKeyProfilePhoto> inputPrivacyKeyProfilePhoto::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPrivacyKeyProfilePhoto constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeyProfilePhoto>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputPrivacyKeyAbout::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputPrivacyKeyAbout::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputPrivacyKeyAbout::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputPrivacyKeyAbout> inputPrivacyKeyAbout::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPrivacyKeyAbout constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeyAbout>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputPrivacyKeySavedMusic::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputPrivacyKeySavedMusic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputPrivacyKeySavedMusic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputPrivacyKeySavedMusic> inputPrivacyKeySavedMusic::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPrivacyKeySavedMusic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyKeySavedMusic>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void privacyKeyPhoneP2P::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void privacyKeyPhoneP2P::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void privacyKeyPhoneP2P::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::privacyKeyPhoneP2P> privacyKeyPhoneP2P::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected privacyKeyPhoneP2P constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::privacyKeyPhoneP2P>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void privacyKeyAddedByPhone::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void privacyKeyAddedByPhone::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void privacyKeyAddedByPhone::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::privacyKeyAddedByPhone> privacyKeyAddedByPhone::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected privacyKeyAddedByPhone constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::privacyKeyAddedByPhone>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void privacyKeyStarGiftsAutoSave::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void privacyKeyStarGiftsAutoSave::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void privacyKeyStarGiftsAutoSave::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::privacyKeyStarGiftsAutoSave> privacyKeyStarGiftsAutoSave::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected privacyKeyStarGiftsAutoSave constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::privacyKeyStarGiftsAutoSave>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputPrivacyValueAllowAll::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputPrivacyValueAllowAll::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputPrivacyValueAllowAll::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputPrivacyValueAllowAll> inputPrivacyValueAllowAll::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPrivacyValueAllowAll constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyValueAllowAll>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputPrivacyValueDisallowUsers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputPrivacyValueDisallowUsers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
+    for (const auto& _ag_item_0 : this->users) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("inputPrivacyValueDisallowUsers::users element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void inputPrivacyValueDisallowUsers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IInputUser>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IInputUser>(_ag_reader));
+        }
+        this->users = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::inputPrivacyValueDisallowUsers> inputPrivacyValueDisallowUsers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPrivacyValueDisallowUsers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyValueDisallowUsers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputPrivacyValueAllowPremium::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputPrivacyValueAllowPremium::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputPrivacyValueAllowPremium::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputPrivacyValueAllowPremium> inputPrivacyValueAllowPremium::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputPrivacyValueAllowPremium constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputPrivacyValueAllowPremium>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void privacyValueAllowAll::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void privacyValueAllowAll::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void privacyValueAllowAll::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::privacyValueAllowAll> privacyValueAllowAll::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected privacyValueAllowAll constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::privacyValueAllowAll>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void privacyValueDisallowUsers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void privacyValueDisallowUsers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
+    for (const auto& _ag_item_0 : this->users) {
+        _ag_writer.write_int64(_ag_item_0);
+    }
+}
+
+void privacyValueDisallowUsers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int64_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int64());
+        }
+        this->users = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::privacyValueDisallowUsers> privacyValueDisallowUsers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected privacyValueDisallowUsers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::privacyValueDisallowUsers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void privacyValueAllowPremium::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void privacyValueAllowPremium::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void privacyValueAllowPremium::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::privacyValueAllowPremium> privacyValueAllowPremium::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected privacyValueAllowPremium constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::privacyValueAllowPremium>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void accountDaysTTL::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void accountDaysTTL::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->days);
+}
+
+void accountDaysTTL::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->days = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::accountDaysTTL> accountDaysTTL::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected accountDaysTTL constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::accountDaysTTL>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void documentAttributeVideo::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void documentAttributeVideo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
+    if (this->round_message) _ag_eff_flags |= (1U << 0);
+    if (this->supports_streaming) _ag_eff_flags |= (1U << 1);
+    if (this->preload_prefix_size.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->nosound) _ag_eff_flags |= (1U << 3);
+    if (this->video_start_ts.has_value()) _ag_eff_flags |= (1U << 4);
+    if (this->video_codec.has_value()) _ag_eff_flags |= (1U << 5);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_double(this->duration);
+    _ag_writer.write_int32(this->w);
+    _ag_writer.write_int32(this->h);
+    if (this->preload_prefix_size.has_value()) {
+        _ag_writer.write_int32(*this->preload_prefix_size);
+    }
+    if (this->video_start_ts.has_value()) {
+        _ag_writer.write_double(*this->video_start_ts);
+    }
+    if (this->video_codec.has_value()) {
+        _ag_writer.write_string(*this->video_codec);
+    }
+}
+
+void documentAttributeVideo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->round_message = (this->flags & (1U << 0)) != 0;
+    this->supports_streaming = (this->flags & (1U << 1)) != 0;
+    this->nosound = (this->flags & (1U << 3)) != 0;
+    this->duration = _ag_reader.read_double();
+    this->w = _ag_reader.read_int32();
+    this->h = _ag_reader.read_int32();
+    if (this->flags & (1U << 2)) {
+        this->preload_prefix_size = _ag_reader.read_int32();
+    } else {
+        this->preload_prefix_size.reset();
+    }
+    if (this->flags & (1U << 4)) {
+        this->video_start_ts = _ag_reader.read_double();
+    } else {
+        this->video_start_ts.reset();
+    }
+    if (this->flags & (1U << 5)) {
+        this->video_codec = _ag_reader.read_string();
+    } else {
+        this->video_codec.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::documentAttributeVideo> documentAttributeVideo::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected documentAttributeVideo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::documentAttributeVideo>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void documentAttributeCustomEmoji::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void documentAttributeCustomEmoji::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->free) _ag_eff_flags |= (1U << 0);
+    if (this->text_color) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->alt);
+    if (!(this->stickerset)) {
+        throw std::invalid_argument("documentAttributeCustomEmoji::stickerset must not be null");
+    }
+    (this->stickerset)->serialize(_ag_writer);
+}
+
+void documentAttributeCustomEmoji::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->free = (this->flags & (1U << 0)) != 0;
+    this->text_color = (this->flags & (1U << 1)) != 0;
+    this->alt = _ag_reader.read_string();
+    this->stickerset = deserialize_as<IInputStickerSet>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::documentAttributeCustomEmoji> documentAttributeCustomEmoji::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected documentAttributeCustomEmoji constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::documentAttributeCustomEmoji>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_allStickersNotModified::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_allStickersNotModified::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void messages_allStickersNotModified::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::messages_allStickersNotModified> messages_allStickersNotModified::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_allStickersNotModified constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_allStickersNotModified>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void webPagePending::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void webPagePending::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->url.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->id);
+    if (this->url.has_value()) {
+        _ag_writer.write_string(*this->url);
+    }
+    _ag_writer.write_int32(this->date);
+}
+
+void webPagePending::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->id = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->url = _ag_reader.read_string();
+    } else {
+        this->url.reset();
+    }
+    this->date = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::webPagePending> webPagePending::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected webPagePending constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::webPagePending>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void account_authorizations::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void account_authorizations::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->authorization_ttl_days);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->authorizations).size()));
+    for (const auto& _ag_item_0 : this->authorizations) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("account_authorizations::authorizations element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void account_authorizations::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->authorization_ttl_days = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IAuthorization>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IAuthorization>(_ag_reader));
+        }
+        this->authorizations = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::account_authorizations> account_authorizations::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected account_authorizations constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::account_authorizations>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void auth_passwordRecovery::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void auth_passwordRecovery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->email_pattern);
+}
+
+void auth_passwordRecovery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->email_pattern = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::auth_passwordRecovery> auth_passwordRecovery::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected auth_passwordRecovery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::auth_passwordRecovery>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void chatInviteAlready::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void chatInviteAlready::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->chat)) {
+        throw std::invalid_argument("chatInviteAlready::chat must not be null");
+    }
+    (this->chat)->serialize(_ag_writer);
+}
+
+void chatInviteAlready::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->chat = deserialize_as<IChat>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::chatInviteAlready> chatInviteAlready::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected chatInviteAlready constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::chatInviteAlready>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputStickerSetID::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputStickerSetID::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->id);
+    _ag_writer.write_int64(this->access_hash);
+}
+
+void inputStickerSetID::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = _ag_reader.read_int64();
+    this->access_hash = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::inputStickerSetID> inputStickerSetID::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputStickerSetID constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputStickerSetID>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputStickerSetAnimatedEmojiAnimations::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputStickerSetAnimatedEmojiAnimations::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputStickerSetAnimatedEmojiAnimations::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputStickerSetAnimatedEmojiAnimations> inputStickerSetAnimatedEmojiAnimations::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputStickerSetAnimatedEmojiAnimations constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputStickerSetAnimatedEmojiAnimations>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputStickerSetEmojiDefaultTopicIcons::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputStickerSetEmojiDefaultTopicIcons::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inputStickerSetEmojiDefaultTopicIcons::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inputStickerSetEmojiDefaultTopicIcons> inputStickerSetEmojiDefaultTopicIcons::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputStickerSetEmojiDefaultTopicIcons constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputStickerSetEmojiDefaultTopicIcons>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_stickerSet::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_stickerSet::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->set)) {
+        throw std::invalid_argument("messages_stickerSet::set must not be null");
+    }
+    (this->set)->serialize(_ag_writer);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->packs).size()));
+    for (const auto& _ag_item_0 : this->packs) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_stickerSet::packs element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->keywords).size()));
+    for (const auto& _ag_item_0 : this->keywords) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_stickerSet::keywords element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->documents).size()));
+    for (const auto& _ag_item_0 : this->documents) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_stickerSet::documents element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void messages_stickerSet::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->set = deserialize_as<IStickerSet>(_ag_reader);
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IStickerPack>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IStickerPack>(_ag_reader));
+        }
+        this->packs = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IStickerKeyword>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IStickerKeyword>(_ag_reader));
+        }
+        this->keywords = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IDocument>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IDocument>(_ag_reader));
+        }
+        this->documents = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_stickerSet> messages_stickerSet::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_stickerSet constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_stickerSet>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void keyboardButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void keyboardButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000400U);
+    if (this->style.has_value()) _ag_eff_flags |= (1U << 10);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->style.has_value()) {
+        if (!(*this->style)) {
+            throw std::invalid_argument("keyboardButton::style must not be null");
+        }
+        (*this->style)->serialize(_ag_writer);
+    }
+    _ag_writer.write_string(this->text);
+    if (!(this->type)) {
+        throw std::invalid_argument("keyboardButton::type must not be null");
+    }
+    (this->type)->serialize(_ag_writer);
+}
+
+void keyboardButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 10)) {
+        this->style = deserialize_as<IKeyboardButtonStyle>(_ag_reader);
+    } else {
+        this->style.reset();
+    }
+    this->text = _ag_reader.read_string();
+    this->type = deserialize_as<IButtonType>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::keyboardButton> keyboardButton::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected keyboardButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::keyboardButton>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void replyKeyboardMarkup::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void replyKeyboardMarkup::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
+    if (this->resize) _ag_eff_flags |= (1U << 0);
     if (this->single_use) _ag_eff_flags |= (1U << 1);
     if (this->selective) _ag_eff_flags |= (1U << 2);
     if (this->placeholder.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->persistent) _ag_eff_flags |= (1U << 4);
+    if (this->force_reply) _ag_eff_flags |= (1U << 5);
     _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->rows).size()));
+    for (const auto& _ag_item_0 : this->rows) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("replyKeyboardMarkup::rows element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
     if (this->placeholder.has_value()) {
         _ag_writer.write_string(*this->placeholder);
     }
 }
 
-void replyKeyboardForceReply::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void replyKeyboardMarkup::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
+    this->resize = (this->flags & (1U << 0)) != 0;
     this->single_use = (this->flags & (1U << 1)) != 0;
     this->selective = (this->flags & (1U << 2)) != 0;
+    this->persistent = (this->flags & (1U << 4)) != 0;
+    this->force_reply = (this->flags & (1U << 5)) != 0;
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IKeyboardButtonRow>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IKeyboardButtonRow>(_ag_reader));
+        }
+        this->rows = std::move(_ag_tmp_0);
+    }
     if (this->flags & (1U << 3)) {
         this->placeholder = _ag_reader.read_string();
     } else {
@@ -6682,195 +7301,178 @@ void replyKeyboardForceReply::deserialize_body(mtproto::BinaryReader& _ag_reader
     }
 }
 
-std::shared_ptr<::auragram::api::replyKeyboardForceReply> replyKeyboardForceReply::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::replyKeyboardMarkup> replyKeyboardMarkup::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected replyKeyboardForceReply constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected replyKeyboardMarkup constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::replyKeyboardForceReply>();
+    auto _ag_obj = std::make_shared<::auragram::api::replyKeyboardMarkup>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageEntityMention::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityHashtag::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageEntityMention::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityHashtag::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->offset);
     _ag_writer.write_int32(this->length);
 }
 
-void messageEntityMention::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageEntityHashtag::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->offset = _ag_reader.read_int32();
     this->length = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messageEntityMention> messageEntityMention::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageEntityHashtag> messageEntityHashtag::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageEntityMention constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageEntityHashtag constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageEntityMention>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageEntityHashtag>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageEntityEmail::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityBold::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageEntityEmail::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityBold::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->offset);
     _ag_writer.write_int32(this->length);
 }
 
-void messageEntityEmail::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageEntityBold::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->offset = _ag_reader.read_int32();
     this->length = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messageEntityEmail> messageEntityEmail::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageEntityBold> messageEntityBold::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageEntityEmail constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageEntityBold constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageEntityEmail>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageEntityBold>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageEntityPre::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityTextUrl::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageEntityPre::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityTextUrl::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->offset);
     _ag_writer.write_int32(this->length);
-    _ag_writer.write_string(this->language);
+    _ag_writer.write_string(this->url);
 }
 
-void messageEntityPre::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageEntityTextUrl::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->offset = _ag_reader.read_int32();
     this->length = _ag_reader.read_int32();
-    this->language = _ag_reader.read_string();
+    this->url = _ag_reader.read_string();
 }
 
-std::shared_ptr<::auragram::api::messageEntityPre> messageEntityPre::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageEntityTextUrl> messageEntityTextUrl::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageEntityPre constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageEntityTextUrl constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageEntityPre>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageEntityTextUrl>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageEntityPhone::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityCashtag::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageEntityPhone::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityCashtag::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->offset);
     _ag_writer.write_int32(this->length);
 }
 
-void messageEntityPhone::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageEntityCashtag::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->offset = _ag_reader.read_int32();
     this->length = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messageEntityPhone> messageEntityPhone::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageEntityCashtag> messageEntityCashtag::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageEntityPhone constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageEntityCashtag constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageEntityPhone>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageEntityCashtag>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageEntityBankCard::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntitySpoiler::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageEntityBankCard::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntitySpoiler::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->offset);
     _ag_writer.write_int32(this->length);
 }
 
-void messageEntityBankCard::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messageEntitySpoiler::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->offset = _ag_reader.read_int32();
     this->length = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messageEntityBankCard> messageEntityBankCard::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageEntitySpoiler> messageEntitySpoiler::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageEntityBankCard constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageEntitySpoiler constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageEntityBankCard>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageEntitySpoiler>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messageEntityFormattedDate::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messageEntityDiffInsert::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messageEntityFormattedDate::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
-    if (this->relative) _ag_eff_flags |= (1U << 0);
-    if (this->short_time) _ag_eff_flags |= (1U << 1);
-    if (this->long_time) _ag_eff_flags |= (1U << 2);
-    if (this->short_date) _ag_eff_flags |= (1U << 3);
-    if (this->long_date) _ag_eff_flags |= (1U << 4);
-    if (this->day_of_week) _ag_eff_flags |= (1U << 5);
-    _ag_writer.write_uint32(_ag_eff_flags);
+void messageEntityDiffInsert::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->offset);
     _ag_writer.write_int32(this->length);
-    _ag_writer.write_int32(this->date);
 }
 
-void messageEntityFormattedDate::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->relative = (this->flags & (1U << 0)) != 0;
-    this->short_time = (this->flags & (1U << 1)) != 0;
-    this->long_time = (this->flags & (1U << 2)) != 0;
-    this->short_date = (this->flags & (1U << 3)) != 0;
-    this->long_date = (this->flags & (1U << 4)) != 0;
-    this->day_of_week = (this->flags & (1U << 5)) != 0;
+void messageEntityDiffInsert::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->offset = _ag_reader.read_int32();
     this->length = _ag_reader.read_int32();
-    this->date = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messageEntityFormattedDate> messageEntityFormattedDate::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messageEntityDiffInsert> messageEntityDiffInsert::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messageEntityFormattedDate constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messageEntityDiffInsert constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messageEntityFormattedDate>();
+    auto _ag_obj = std::make_shared<::auragram::api::messageEntityDiffInsert>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
@@ -7292,80 +7894,57 @@ std::shared_ptr<::auragram::api::inputBotInlineMessageMediaInvoice> inputBotInli
     return _ag_obj;
 }
 
-void inputBotInlineResultPhoto::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputBotInlineMessageWidgetId::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputBotInlineResultPhoto::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->id);
-    _ag_writer.write_string(this->type);
-    if (!(this->photo)) {
-        throw std::invalid_argument("inputBotInlineResultPhoto::photo must not be null");
-    }
-    (this->photo)->serialize(_ag_writer);
-    if (!(this->send_message)) {
-        throw std::invalid_argument("inputBotInlineResultPhoto::send_message must not be null");
-    }
-    (this->send_message)->serialize(_ag_writer);
-}
-
-void inputBotInlineResultPhoto::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = _ag_reader.read_string();
-    this->type = _ag_reader.read_string();
-    this->photo = deserialize_as<IInputPhoto>(_ag_reader);
-    this->send_message = deserialize_as<IInputBotInlineMessage>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::inputBotInlineResultPhoto> inputBotInlineResultPhoto::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputBotInlineResultPhoto constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputBotInlineResultPhoto>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void botInlineMessageText::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void botInlineMessageText::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void inputBotInlineMessageWidgetId::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
-    if (this->no_webpage) _ag_eff_flags |= (1U << 0);
-    if (this->entities.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->reply_markup.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->chat_data.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->reply_markup.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->entities.has_value()) _ag_eff_flags |= (1U << 2);
     if (this->invert_media) _ag_eff_flags |= (1U << 3);
     _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->widget_id);
+    if (this->chat_data.has_value()) {
+        _ag_writer.write_string(*this->chat_data);
+    }
+    if (this->reply_markup.has_value()) {
+        if (!(*this->reply_markup)) {
+            throw std::invalid_argument("inputBotInlineMessageWidgetId::reply_markup must not be null");
+        }
+        (*this->reply_markup)->serialize(_ag_writer);
+    }
     _ag_writer.write_string(this->message);
     if (this->entities.has_value()) {
         _ag_writer.write_uint32(0x1cb5c415U);
         _ag_writer.write_int32(static_cast<int32_t>((*this->entities).size()));
         for (const auto& _ag_item_0 : *this->entities) {
             if (!(_ag_item_0)) {
-                throw std::invalid_argument("botInlineMessageText::entities element must not be null");
+                throw std::invalid_argument("inputBotInlineMessageWidgetId::entities element must not be null");
             }
             (_ag_item_0)->serialize(_ag_writer);
         }
     }
-    if (this->reply_markup.has_value()) {
-        if (!(*this->reply_markup)) {
-            throw std::invalid_argument("botInlineMessageText::reply_markup must not be null");
-        }
-        (*this->reply_markup)->serialize(_ag_writer);
-    }
 }
 
-void botInlineMessageText::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void inputBotInlineMessageWidgetId::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->no_webpage = (this->flags & (1U << 0)) != 0;
     this->invert_media = (this->flags & (1U << 3)) != 0;
-    this->message = _ag_reader.read_string();
+    this->widget_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->chat_data = _ag_reader.read_string();
+    } else {
+        this->chat_data.reset();
+    }
     if (this->flags & (1U << 1)) {
+        this->reply_markup = deserialize_as<IReplyMarkup>(_ag_reader);
+    } else {
+        this->reply_markup.reset();
+    }
+    this->message = _ag_reader.read_string();
+    if (this->flags & (1U << 2)) {
         {
             const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
             if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -7381,68 +7960,86 @@ void botInlineMessageText::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     } else {
         this->entities.reset();
     }
-    if (this->flags & (1U << 2)) {
-        this->reply_markup = deserialize_as<IReplyMarkup>(_ag_reader);
-    } else {
-        this->reply_markup.reset();
-    }
 }
 
-std::shared_ptr<::auragram::api::botInlineMessageText> botInlineMessageText::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::inputBotInlineMessageWidgetId> inputBotInlineMessageWidgetId::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected botInlineMessageText constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected inputBotInlineMessageWidgetId constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::botInlineMessageText>();
+    auto _ag_obj = std::make_shared<::auragram::api::inputBotInlineMessageWidgetId>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void botInlineMessageMediaInvoice::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void inputBotInlineResultGame::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void botInlineMessageMediaInvoice::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
-    if (this->photo.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->shipping_address_requested) _ag_eff_flags |= (1U << 1);
-    if (this->reply_markup.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->test) _ag_eff_flags |= (1U << 3);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_string(this->title);
-    _ag_writer.write_string(this->description);
-    if (this->photo.has_value()) {
-        if (!(*this->photo)) {
-            throw std::invalid_argument("botInlineMessageMediaInvoice::photo must not be null");
-        }
-        (*this->photo)->serialize(_ag_writer);
+void inputBotInlineResultGame::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->id);
+    _ag_writer.write_string(this->short_name);
+    if (!(this->send_message)) {
+        throw std::invalid_argument("inputBotInlineResultGame::send_message must not be null");
     }
-    _ag_writer.write_string(this->currency);
-    _ag_writer.write_int64(this->total_amount);
+    (this->send_message)->serialize(_ag_writer);
+}
+
+void inputBotInlineResultGame::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = _ag_reader.read_string();
+    this->short_name = _ag_reader.read_string();
+    this->send_message = deserialize_as<IInputBotInlineMessage>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::inputBotInlineResultGame> inputBotInlineResultGame::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputBotInlineResultGame constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputBotInlineResultGame>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void botInlineMessageMediaVenue::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void botInlineMessageMediaVenue::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000004U);
+    if (this->reply_markup.has_value()) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->geo)) {
+        throw std::invalid_argument("botInlineMessageMediaVenue::geo must not be null");
+    }
+    (this->geo)->serialize(_ag_writer);
+    _ag_writer.write_string(this->title);
+    _ag_writer.write_string(this->address);
+    _ag_writer.write_string(this->provider);
+    _ag_writer.write_string(this->venue_id);
+    _ag_writer.write_string(this->venue_type);
     if (this->reply_markup.has_value()) {
         if (!(*this->reply_markup)) {
-            throw std::invalid_argument("botInlineMessageMediaInvoice::reply_markup must not be null");
+            throw std::invalid_argument("botInlineMessageMediaVenue::reply_markup must not be null");
         }
         (*this->reply_markup)->serialize(_ag_writer);
     }
 }
 
-void botInlineMessageMediaInvoice::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void botInlineMessageMediaVenue::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->shipping_address_requested = (this->flags & (1U << 1)) != 0;
-    this->test = (this->flags & (1U << 3)) != 0;
+    this->geo = deserialize_as<IGeoPoint>(_ag_reader);
     this->title = _ag_reader.read_string();
-    this->description = _ag_reader.read_string();
-    if (this->flags & (1U << 0)) {
-        this->photo = deserialize_as<IWebDocument>(_ag_reader);
-    } else {
-        this->photo.reset();
-    }
-    this->currency = _ag_reader.read_string();
-    this->total_amount = _ag_reader.read_int64();
+    this->address = _ag_reader.read_string();
+    this->provider = _ag_reader.read_string();
+    this->venue_id = _ag_reader.read_string();
+    this->venue_type = _ag_reader.read_string();
     if (this->flags & (1U << 2)) {
         this->reply_markup = deserialize_as<IReplyMarkup>(_ag_reader);
     } else {
@@ -7450,407 +8047,685 @@ void botInlineMessageMediaInvoice::deserialize_body(mtproto::BinaryReader& _ag_r
     }
 }
 
-std::shared_ptr<::auragram::api::botInlineMessageMediaInvoice> botInlineMessageMediaInvoice::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::botInlineMessageMediaVenue> botInlineMessageMediaVenue::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected botInlineMessageMediaInvoice constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected botInlineMessageMediaVenue constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::botInlineMessageMediaInvoice>();
+    auto _ag_obj = std::make_shared<::auragram::api::botInlineMessageMediaVenue>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void botInlineMediaResult::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void botInlineMessageRichMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void botInlineMediaResult::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
-    if (this->photo.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->document.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->title.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->description.has_value()) _ag_eff_flags |= (1U << 3);
+void botInlineMessageRichMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000004U);
+    if (this->reply_markup.has_value()) _ag_eff_flags |= (1U << 2);
     _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_string(this->id);
-    _ag_writer.write_string(this->type);
-    if (this->photo.has_value()) {
-        if (!(*this->photo)) {
-            throw std::invalid_argument("botInlineMediaResult::photo must not be null");
+    if (this->reply_markup.has_value()) {
+        if (!(*this->reply_markup)) {
+            throw std::invalid_argument("botInlineMessageRichMessage::reply_markup must not be null");
         }
-        (*this->photo)->serialize(_ag_writer);
+        (*this->reply_markup)->serialize(_ag_writer);
     }
-    if (this->document.has_value()) {
-        if (!(*this->document)) {
-            throw std::invalid_argument("botInlineMediaResult::document must not be null");
-        }
-        (*this->document)->serialize(_ag_writer);
+    if (!(this->rich_message)) {
+        throw std::invalid_argument("botInlineMessageRichMessage::rich_message must not be null");
     }
-    if (this->title.has_value()) {
-        _ag_writer.write_string(*this->title);
-    }
-    if (this->description.has_value()) {
-        _ag_writer.write_string(*this->description);
-    }
-    if (!(this->send_message)) {
-        throw std::invalid_argument("botInlineMediaResult::send_message must not be null");
-    }
-    (this->send_message)->serialize(_ag_writer);
+    (this->rich_message)->serialize(_ag_writer);
 }
 
-void botInlineMediaResult::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void botInlineMessageRichMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->id = _ag_reader.read_string();
-    this->type = _ag_reader.read_string();
-    if (this->flags & (1U << 0)) {
-        this->photo = deserialize_as<IPhoto>(_ag_reader);
+    if (this->flags & (1U << 2)) {
+        this->reply_markup = deserialize_as<IReplyMarkup>(_ag_reader);
     } else {
-        this->photo.reset();
+        this->reply_markup.reset();
     }
+    this->rich_message = deserialize_as<IRichMessage>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::botInlineMessageRichMessage> botInlineMessageRichMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected botInlineMessageRichMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::botInlineMessageRichMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_botResults::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_botResults::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->gallery) _ag_eff_flags |= (1U << 0);
+    if (this->next_offset.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->switch_pm.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->switch_webview.has_value()) _ag_eff_flags |= (1U << 3);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->query_id);
+    if (this->next_offset.has_value()) {
+        _ag_writer.write_string(*this->next_offset);
+    }
+    if (this->switch_pm.has_value()) {
+        if (!(*this->switch_pm)) {
+            throw std::invalid_argument("messages_botResults::switch_pm must not be null");
+        }
+        (*this->switch_pm)->serialize(_ag_writer);
+    }
+    if (this->switch_webview.has_value()) {
+        if (!(*this->switch_webview)) {
+            throw std::invalid_argument("messages_botResults::switch_webview must not be null");
+        }
+        (*this->switch_webview)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->results).size()));
+    for (const auto& _ag_item_0 : this->results) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_botResults::results element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_int32(this->cache_time);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
+    for (const auto& _ag_item_0 : this->users) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_botResults::users element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void messages_botResults::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->gallery = (this->flags & (1U << 0)) != 0;
+    this->query_id = _ag_reader.read_int64();
     if (this->flags & (1U << 1)) {
-        this->document = deserialize_as<IDocument>(_ag_reader);
+        this->next_offset = _ag_reader.read_string();
     } else {
-        this->document.reset();
+        this->next_offset.reset();
     }
     if (this->flags & (1U << 2)) {
-        this->title = _ag_reader.read_string();
+        this->switch_pm = deserialize_as<IInlineBotSwitchPM>(_ag_reader);
     } else {
-        this->title.reset();
+        this->switch_pm.reset();
     }
     if (this->flags & (1U << 3)) {
-        this->description = _ag_reader.read_string();
+        this->switch_webview = deserialize_as<IInlineBotWebView>(_ag_reader);
     } else {
-        this->description.reset();
+        this->switch_webview.reset();
     }
-    this->send_message = deserialize_as<IBotInlineMessage>(_ag_reader);
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IBotInlineResult>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IBotInlineResult>(_ag_reader));
+        }
+        this->results = std::move(_ag_tmp_0);
+    }
+    this->cache_time = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
+        }
+        this->users = std::move(_ag_tmp_0);
+    }
 }
 
-std::shared_ptr<::auragram::api::botInlineMediaResult> botInlineMediaResult::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_botResults> messages_botResults::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected botInlineMediaResult constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_botResults constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::botInlineMediaResult>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_botResults>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void auth_codeTypeSms::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void auth_codeTypeCall::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void auth_codeTypeSms::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void auth_codeTypeCall::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void auth_codeTypeSms::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void auth_codeTypeCall::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::auth_codeTypeSms> auth_codeTypeSms::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::auth_codeTypeCall> auth_codeTypeCall::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_codeTypeSms constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected auth_codeTypeCall constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_codeTypeSms>();
+    auto _ag_obj = std::make_shared<::auragram::api::auth_codeTypeCall>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void auth_codeTypeFragmentSms::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void auth_sentCodeTypeApp::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void auth_codeTypeFragmentSms::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void auth_codeTypeFragmentSms::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::auth_codeTypeFragmentSms> auth_codeTypeFragmentSms::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_codeTypeFragmentSms constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_codeTypeFragmentSms>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_sentCodeTypeFlashCall::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_sentCodeTypeFlashCall::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->pattern);
-}
-
-void auth_sentCodeTypeFlashCall::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->pattern = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::auth_sentCodeTypeFlashCall> auth_sentCodeTypeFlashCall::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_sentCodeTypeFlashCall constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_sentCodeTypeFlashCall>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_sentCodeTypeFragmentSms::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_sentCodeTypeFragmentSms::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->url);
+void auth_sentCodeTypeApp::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->length);
 }
 
-void auth_sentCodeTypeFragmentSms::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->url = _ag_reader.read_string();
+void auth_sentCodeTypeApp::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->length = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::auth_sentCodeTypeFragmentSms> auth_sentCodeTypeFragmentSms::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::auth_sentCodeTypeApp> auth_sentCodeTypeApp::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_sentCodeTypeFragmentSms constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected auth_sentCodeTypeApp constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_sentCodeTypeFragmentSms>();
+    auto _ag_obj = std::make_shared<::auragram::api::auth_sentCodeTypeApp>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_botCallbackAnswer::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void auth_sentCodeTypeMissedCall::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_botCallbackAnswer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
-    if (this->message.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->alert) _ag_eff_flags |= (1U << 1);
-    if (this->url.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->has_url) _ag_eff_flags |= (1U << 3);
-    if (this->native_ui) _ag_eff_flags |= (1U << 4);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->message.has_value()) {
-        _ag_writer.write_string(*this->message);
-    }
-    if (this->url.has_value()) {
-        _ag_writer.write_string(*this->url);
-    }
-    _ag_writer.write_int32(this->cache_time);
+void auth_sentCodeTypeMissedCall::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->prefix);
+    _ag_writer.write_int32(this->length);
 }
 
-void messages_botCallbackAnswer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void auth_sentCodeTypeMissedCall::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->prefix = _ag_reader.read_string();
+    this->length = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::auth_sentCodeTypeMissedCall> auth_sentCodeTypeMissedCall::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected auth_sentCodeTypeMissedCall constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::auth_sentCodeTypeMissedCall>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void auth_sentCodeTypeFirebaseSms::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void auth_sentCodeTypeFirebaseSms::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+    if (this->nonce.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->receipt.has_value() || this->push_timeout.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->play_integrity_project_id.has_value() || this->play_integrity_nonce.has_value()) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->nonce.has_value()) {
+        _ag_writer.write_bytes(*this->nonce);
+    }
+    if (_ag_eff_flags & (1U << 2)) {
+        if (this->play_integrity_project_id.has_value()) {
+            _ag_writer.write_int64(*this->play_integrity_project_id);
+        } else {
+            _ag_writer.write_int64(0);
+        }
+    }
+    if (_ag_eff_flags & (1U << 2)) {
+        if (this->play_integrity_nonce.has_value()) {
+            _ag_writer.write_bytes(*this->play_integrity_nonce);
+        } else {
+            _ag_writer.write_bytes(std::vector<uint8_t>{});
+        }
+    }
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->receipt.has_value()) {
+            _ag_writer.write_string(*this->receipt);
+        } else {
+            _ag_writer.write_string(std::string{});
+        }
+    }
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->push_timeout.has_value()) {
+            _ag_writer.write_int32(*this->push_timeout);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    _ag_writer.write_int32(this->length);
+}
+
+void auth_sentCodeTypeFirebaseSms::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->alert = (this->flags & (1U << 1)) != 0;
-    this->has_url = (this->flags & (1U << 3)) != 0;
-    this->native_ui = (this->flags & (1U << 4)) != 0;
     if (this->flags & (1U << 0)) {
-        this->message = _ag_reader.read_string();
+        this->nonce = _ag_reader.read_bytes();
     } else {
-        this->message.reset();
+        this->nonce.reset();
     }
     if (this->flags & (1U << 2)) {
-        this->url = _ag_reader.read_string();
+        this->play_integrity_project_id = _ag_reader.read_int64();
     } else {
-        this->url.reset();
+        this->play_integrity_project_id.reset();
     }
-    this->cache_time = _ag_reader.read_int32();
+    if (this->flags & (1U << 2)) {
+        this->play_integrity_nonce = _ag_reader.read_bytes();
+    } else {
+        this->play_integrity_nonce.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->receipt = _ag_reader.read_string();
+    } else {
+        this->receipt.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->push_timeout = _ag_reader.read_int32();
+    } else {
+        this->push_timeout.reset();
+    }
+    this->length = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messages_botCallbackAnswer> messages_botCallbackAnswer::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::auth_sentCodeTypeFirebaseSms> auth_sentCodeTypeFirebaseSms::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_botCallbackAnswer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected auth_sentCodeTypeFirebaseSms constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_botCallbackAnswer>();
+    auto _ag_obj = std::make_shared<::auragram::api::auth_sentCodeTypeFirebaseSms>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inlineBotSwitchPM::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_messageEditData::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inlineBotSwitchPM::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->text);
-    _ag_writer.write_string(this->start_param);
-}
-
-void inlineBotSwitchPM::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = _ag_reader.read_string();
-    this->start_param = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::inlineBotSwitchPM> inlineBotSwitchPM::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inlineBotSwitchPM constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inlineBotSwitchPM>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void topPeerCategoryBotsInline::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void topPeerCategoryBotsInline::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void topPeerCategoryBotsInline::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::topPeerCategoryBotsInline> topPeerCategoryBotsInline::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected topPeerCategoryBotsInline constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::topPeerCategoryBotsInline>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void topPeerCategoryPhoneCalls::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void topPeerCategoryPhoneCalls::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void topPeerCategoryPhoneCalls::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::topPeerCategoryPhoneCalls> topPeerCategoryPhoneCalls::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected topPeerCategoryPhoneCalls constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::topPeerCategoryPhoneCalls>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void topPeerCategoryBotsGuestChat::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void topPeerCategoryBotsGuestChat::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void topPeerCategoryBotsGuestChat::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::topPeerCategoryBotsGuestChat> topPeerCategoryBotsGuestChat::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected topPeerCategoryBotsGuestChat constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::topPeerCategoryBotsGuestChat>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_topPeersDisabled::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_topPeersDisabled::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void contacts_topPeersDisabled::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::contacts_topPeersDisabled> contacts_topPeersDisabled::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_topPeersDisabled constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_topPeersDisabled>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_featuredStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_featuredStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void messages_messageEditData::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->premium) _ag_eff_flags |= (1U << 0);
+    if (this->caption) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->hash);
-    _ag_writer.write_int32(this->count);
+}
+
+void messages_messageEditData::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->caption = (this->flags & (1U << 0)) != 0;
+}
+
+std::shared_ptr<::auragram::api::messages_messageEditData> messages_messageEditData::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_messageEditData constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_messageEditData>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_peerDialogs::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_peerDialogs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->topics.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->topics.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->topics).size()));
+        for (const auto& _ag_item_0 : *this->topics) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("messages_peerDialogs::topics element must not be null");
+            }
+            (_ag_item_0)->serialize(_ag_writer);
+        }
+    }
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->sets).size()));
-    for (const auto& _ag_item_0 : this->sets) {
+    _ag_writer.write_int32(static_cast<int32_t>((this->dialogs).size()));
+    for (const auto& _ag_item_0 : this->dialogs) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_featuredStickers::sets element must not be null");
+            throw std::invalid_argument("messages_peerDialogs::dialogs element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->unread).size()));
-    for (const auto& _ag_item_0 : this->unread) {
-        _ag_writer.write_int64(_ag_item_0);
+    _ag_writer.write_int32(static_cast<int32_t>((this->messages).size()));
+    for (const auto& _ag_item_0 : this->messages) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_peerDialogs::messages element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->chats).size()));
+    for (const auto& _ag_item_0 : this->chats) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_peerDialogs::chats element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
+    for (const auto& _ag_item_0 : this->users) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_peerDialogs::users element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    if (!(this->state)) {
+        throw std::invalid_argument("messages_peerDialogs::state must not be null");
+    }
+    (this->state)->serialize(_ag_writer);
+}
+
+void messages_peerDialogs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 0)) {
+        {
+            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+            const int32_t _ag_count_0 = _ag_reader.read_int32();
+            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+            std::vector<std::shared_ptr<IForumTopic>> _ag_tmp_0;
+            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+                _ag_tmp_0.push_back(deserialize_as<IForumTopic>(_ag_reader));
+            }
+            this->topics = std::move(_ag_tmp_0);
+        }
+    } else {
+        this->topics.reset();
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IDialog>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IDialog>(_ag_reader));
+        }
+        this->dialogs = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IMessage>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IMessage>(_ag_reader));
+        }
+        this->messages = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IChat>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IChat>(_ag_reader));
+        }
+        this->chats = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
+        }
+        this->users = std::move(_ag_tmp_0);
+    }
+    this->state = deserialize_as<Iupdates_State>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_peerDialogs> messages_peerDialogs::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_peerDialogs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_peerDialogs>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void topPeerCategoryCorrespondents::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void topPeerCategoryCorrespondents::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void topPeerCategoryCorrespondents::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::topPeerCategoryCorrespondents> topPeerCategoryCorrespondents::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected topPeerCategoryCorrespondents constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::topPeerCategoryCorrespondents>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void topPeerCategoryForwardUsers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void topPeerCategoryForwardUsers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void topPeerCategoryForwardUsers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::topPeerCategoryForwardUsers> topPeerCategoryForwardUsers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected topPeerCategoryForwardUsers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::topPeerCategoryForwardUsers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void topPeerCategoryPeers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void topPeerCategoryPeers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->category)) {
+        throw std::invalid_argument("topPeerCategoryPeers::category must not be null");
+    }
+    (this->category)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->count);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->peers).size()));
+    for (const auto& _ag_item_0 : this->peers) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("topPeerCategoryPeers::peers element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void messages_featuredStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->premium = (this->flags & (1U << 0)) != 0;
-    this->hash = _ag_reader.read_int64();
+void topPeerCategoryPeers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->category = deserialize_as<ITopPeerCategory>(_ag_reader);
     this->count = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<ITopPeer>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<ITopPeer>(_ag_reader));
+        }
+        this->peers = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::topPeerCategoryPeers> topPeerCategoryPeers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected topPeerCategoryPeers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::topPeerCategoryPeers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void draftMessageEmpty::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void draftMessageEmpty::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->date.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->ai_style.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->date.has_value()) {
+        _ag_writer.write_int32(*this->date);
+    }
+    if (this->ai_style.has_value()) {
+        if (!(*this->ai_style)) {
+            throw std::invalid_argument("draftMessageEmpty::ai_style must not be null");
+        }
+        (*this->ai_style)->serialize(_ag_writer);
+    }
+}
+
+void draftMessageEmpty::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 0)) {
+        this->date = _ag_reader.read_int32();
+    } else {
+        this->date.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->ai_style = deserialize_as<IInputAiComposeStyle>(_ag_reader);
+    } else {
+        this->ai_style.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::draftMessageEmpty> draftMessageEmpty::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected draftMessageEmpty constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::draftMessageEmpty>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_recentStickersNotModified::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_recentStickersNotModified::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void messages_recentStickersNotModified::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::messages_recentStickersNotModified> messages_recentStickersNotModified::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_recentStickersNotModified constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_recentStickersNotModified>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_stickerSetInstallResultArchive::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_stickerSetInstallResultArchive::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->sets).size()));
+    for (const auto& _ag_item_0 : this->sets) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_stickerSetInstallResultArchive::sets element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void messages_stickerSetInstallResultArchive::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -7863,443 +8738,392 @@ void messages_featuredStickers::deserialize_body(mtproto::BinaryReader& _ag_read
         }
         this->sets = std::move(_ag_tmp_0);
     }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int64_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int64());
-        }
-        this->unread = std::move(_ag_tmp_0);
-    }
 }
 
-std::shared_ptr<::auragram::api::messages_featuredStickers> messages_featuredStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_stickerSetInstallResultArchive> messages_stickerSetInstallResultArchive::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_featuredStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_stickerSetInstallResultArchive constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_featuredStickers>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_stickerSetInstallResultArchive>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_stickerSetInstallResultSuccess::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void stickerSetNoCovered::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_stickerSetInstallResultSuccess::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void messages_stickerSetInstallResultSuccess::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::messages_stickerSetInstallResultSuccess> messages_stickerSetInstallResultSuccess::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_stickerSetInstallResultSuccess constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_stickerSetInstallResultSuccess>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void stickerSetFullCovered::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void stickerSetFullCovered::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void stickerSetNoCovered::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->set)) {
-        throw std::invalid_argument("stickerSetFullCovered::set must not be null");
+        throw std::invalid_argument("stickerSetNoCovered::set must not be null");
     }
     (this->set)->serialize(_ag_writer);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->packs).size()));
-    for (const auto& _ag_item_0 : this->packs) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("stickerSetFullCovered::packs element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->keywords).size()));
-    for (const auto& _ag_item_0 : this->keywords) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("stickerSetFullCovered::keywords element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->documents).size()));
-    for (const auto& _ag_item_0 : this->documents) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("stickerSetFullCovered::documents element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
 }
 
-void stickerSetFullCovered::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void stickerSetNoCovered::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->set = deserialize_as<IStickerSet>(_ag_reader);
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IStickerPack>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IStickerPack>(_ag_reader));
-        }
-        this->packs = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IStickerKeyword>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IStickerKeyword>(_ag_reader));
-        }
-        this->keywords = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IDocument>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IDocument>(_ag_reader));
-        }
-        this->documents = std::move(_ag_tmp_0);
-    }
 }
 
-std::shared_ptr<::auragram::api::stickerSetFullCovered> stickerSetFullCovered::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::stickerSetNoCovered> stickerSetNoCovered::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected stickerSetFullCovered constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected stickerSetNoCovered constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::stickerSetFullCovered>();
+    auto _ag_obj = std::make_shared<::auragram::api::stickerSetNoCovered>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void inputStickeredMediaDocument::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void game::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void inputStickeredMediaDocument::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->id)) {
-        throw std::invalid_argument("inputStickeredMediaDocument::id must not be null");
-    }
-    (this->id)->serialize(_ag_writer);
-}
-
-void inputStickeredMediaDocument::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = deserialize_as<IInputDocument>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::inputStickeredMediaDocument> inputStickeredMediaDocument::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputStickeredMediaDocument constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputStickeredMediaDocument>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void highScore::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void highScore::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->pos);
-    _ag_writer.write_int64(this->user_id);
-    _ag_writer.write_int32(this->score);
-}
-
-void highScore::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->pos = _ag_reader.read_int32();
-    this->user_id = _ag_reader.read_int64();
-    this->score = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::highScore> highScore::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected highScore constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::highScore>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textBold::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textBold::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->text)) {
-        throw std::invalid_argument("textBold::text must not be null");
-    }
-    (this->text)->serialize(_ag_writer);
-}
-
-void textBold::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = deserialize_as<IRichText>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::textBold> textBold::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected textBold constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::textBold>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textFixed::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textFixed::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->text)) {
-        throw std::invalid_argument("textFixed::text must not be null");
-    }
-    (this->text)->serialize(_ag_writer);
-}
-
-void textFixed::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = deserialize_as<IRichText>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::textFixed> textFixed::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected textFixed constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::textFixed>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textSubscript::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textSubscript::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->text)) {
-        throw std::invalid_argument("textSubscript::text must not be null");
-    }
-    (this->text)->serialize(_ag_writer);
-}
-
-void textSubscript::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = deserialize_as<IRichText>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::textSubscript> textSubscript::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected textSubscript constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::textSubscript>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textImage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textImage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->document_id);
-    _ag_writer.write_int32(this->w);
-    _ag_writer.write_int32(this->h);
-}
-
-void textImage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->document_id = _ag_reader.read_int64();
-    this->w = _ag_reader.read_int32();
-    this->h = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::textImage> textImage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected textImage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::textImage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textSpoiler::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textSpoiler::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->text)) {
-        throw std::invalid_argument("textSpoiler::text must not be null");
-    }
-    (this->text)->serialize(_ag_writer);
-}
-
-void textSpoiler::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = deserialize_as<IRichText>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::textSpoiler> textSpoiler::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected textSpoiler constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::textSpoiler>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textCashtag::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textCashtag::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->text)) {
-        throw std::invalid_argument("textCashtag::text must not be null");
-    }
-    (this->text)->serialize(_ag_writer);
-}
-
-void textCashtag::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = deserialize_as<IRichText>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::textCashtag> textCashtag::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected textCashtag constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::textCashtag>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textBankCard::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textBankCard::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->text)) {
-        throw std::invalid_argument("textBankCard::text must not be null");
-    }
-    (this->text)->serialize(_ag_writer);
-}
-
-void textBankCard::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->text = deserialize_as<IRichText>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::textBankCard> textBankCard::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected textBankCard constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::textBankCard>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void textButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void textButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void game::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->style.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->document.has_value()) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->text)) {
-        throw std::invalid_argument("textButton::text must not be null");
+    _ag_writer.write_int64(this->id);
+    _ag_writer.write_int64(this->access_hash);
+    _ag_writer.write_string(this->short_name);
+    _ag_writer.write_string(this->title);
+    _ag_writer.write_string(this->description);
+    if (!(this->photo)) {
+        throw std::invalid_argument("game::photo must not be null");
     }
-    (this->text)->serialize(_ag_writer);
-    if (!(this->type)) {
-        throw std::invalid_argument("textButton::type must not be null");
-    }
-    (this->type)->serialize(_ag_writer);
-    if (this->style.has_value()) {
-        if (!(*this->style)) {
-            throw std::invalid_argument("textButton::style must not be null");
+    (this->photo)->serialize(_ag_writer);
+    if (this->document.has_value()) {
+        if (!(*this->document)) {
+            throw std::invalid_argument("game::document must not be null");
         }
-        (*this->style)->serialize(_ag_writer);
+        (*this->document)->serialize(_ag_writer);
     }
 }
 
-void textButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void game::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->text = deserialize_as<IRichText>(_ag_reader);
-    this->type = deserialize_as<IInlineButtonType>(_ag_reader);
+    this->id = _ag_reader.read_int64();
+    this->access_hash = _ag_reader.read_int64();
+    this->short_name = _ag_reader.read_string();
+    this->title = _ag_reader.read_string();
+    this->description = _ag_reader.read_string();
+    this->photo = deserialize_as<IPhoto>(_ag_reader);
     if (this->flags & (1U << 0)) {
-        this->style = deserialize_as<IRichButtonStyle>(_ag_reader);
+        this->document = deserialize_as<IDocument>(_ag_reader);
     } else {
-        this->style.reset();
+        this->document.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::textButton> textButton::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::game> game::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected textButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected game constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::textButton>();
+    auto _ag_obj = std::make_shared<::auragram::api::game>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_highScores::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_highScores::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->scores).size()));
+    for (const auto& _ag_item_0 : this->scores) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_highScores::scores element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
+    for (const auto& _ag_item_0 : this->users) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_highScores::users element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void messages_highScores::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IHighScore>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IHighScore>(_ag_reader));
+        }
+        this->scores = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
+        }
+        this->users = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_highScores> messages_highScores::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_highScores constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_highScores>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textItalic::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textItalic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textItalic::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+}
+
+void textItalic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::textItalic> textItalic::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textItalic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textItalic>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textUrl::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textUrl::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textUrl::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+    _ag_writer.write_string(this->url);
+    _ag_writer.write_int64(this->webpage_id);
+}
+
+void textUrl::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+    this->url = _ag_reader.read_string();
+    this->webpage_id = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::textUrl> textUrl::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textUrl constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textUrl>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textSuperscript::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textSuperscript::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textSuperscript::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+}
+
+void textSuperscript::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::textSuperscript> textSuperscript::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textSuperscript constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textSuperscript>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textAnchor::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textAnchor::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textAnchor::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+    _ag_writer.write_string(this->name);
+}
+
+void textAnchor::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+    this->name = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::textAnchor> textAnchor::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textAnchor constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textAnchor>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textMention::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textMention::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textMention::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+}
+
+void textMention::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::textMention> textMention::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textMention constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textMention>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textAutoUrl::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textAutoUrl::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textAutoUrl::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+}
+
+void textAutoUrl::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::textAutoUrl> textAutoUrl::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textAutoUrl constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textAutoUrl>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textMentionName::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textMentionName::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textMentionName::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+    _ag_writer.write_int64(this->user_id);
+}
+
+void textMentionName::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+    this->user_id = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::textMentionName> textMentionName::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textMentionName constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textMentionName>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void textTonAddress::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void textTonAddress::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->text)) {
+        throw std::invalid_argument("textTonAddress::text must not be null");
+    }
+    (this->text)->serialize(_ag_writer);
+}
+
+void textTonAddress::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->text = deserialize_as<IRichText>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::textTonAddress> textTonAddress::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected textTonAddress constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::textTonAddress>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
@@ -13754,7 +14578,7 @@ void inputReplyToMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
 }
 
 void inputReplyToMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x000000ffU);
+    uint32_t _ag_eff_flags = (this->flags & ~0x000001ffU);
     if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
     if (this->reply_to_peer_id.has_value()) _ag_eff_flags |= (1U << 1);
     if (this->quote_text.has_value()) _ag_eff_flags |= (1U << 2);
@@ -13763,6 +14587,7 @@ void inputReplyToMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) cons
     if (this->monoforum_peer_id.has_value()) _ag_eff_flags |= (1U << 5);
     if (this->todo_item_id.has_value()) _ag_eff_flags |= (1U << 6);
     if (this->poll_option.has_value()) _ag_eff_flags |= (1U << 7);
+    if (this->quote_rich.has_value()) _ag_eff_flags |= (1U << 8);
     _ag_writer.write_uint32(_ag_eff_flags);
     _ag_writer.write_int32(this->reply_to_msg_id);
     if (this->top_msg_id.has_value()) {
@@ -13801,6 +14626,16 @@ void inputReplyToMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) cons
     }
     if (this->poll_option.has_value()) {
         _ag_writer.write_bytes(*this->poll_option);
+    }
+    if (this->quote_rich.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->quote_rich).size()));
+        for (const auto& _ag_item_0 : *this->quote_rich) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("inputReplyToMessage::quote_rich element must not be null");
+            }
+            (_ag_item_0)->serialize(_ag_writer);
+        }
     }
 }
 
@@ -13857,6 +14692,22 @@ void inputReplyToMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
         this->poll_option = _ag_reader.read_bytes();
     } else {
         this->poll_option.reset();
+    }
+    if (this->flags & (1U << 8)) {
+        {
+            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+            const int32_t _ag_count_0 = _ag_reader.read_int32();
+            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+            std::vector<std::shared_ptr<IRichText>> _ag_tmp_0;
+            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+                _ag_tmp_0.push_back(deserialize_as<IRichText>(_ag_reader));
+            }
+            this->quote_rich = std::move(_ag_tmp_0);
+        }
+    } else {
+        this->quote_rich.reset();
     }
 }
 
@@ -15713,7 +16564,7 @@ void starGift::serialize(mtproto::BinaryWriter& _ag_writer) const {
 }
 
 void starGift::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00003fffU);
+    uint32_t _ag_eff_flags = (this->flags & ~0x00007fffU);
     if (this->limited || this->availability_remains.has_value() || this->availability_total.has_value()) _ag_eff_flags |= (1U << 0);
     if (this->sold_out || this->first_sale_date.has_value() || this->last_sale_date.has_value()) _ag_eff_flags |= (1U << 1);
     if (this->birthday) _ag_eff_flags |= (1U << 2);
@@ -15728,6 +16579,7 @@ void starGift::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (this->auction || this->auction_slug.has_value() || this->gifts_per_round.has_value() || this->auction_start_date.has_value()) _ag_eff_flags |= (1U << 11);
     if (this->upgrade_variants.has_value()) _ag_eff_flags |= (1U << 12);
     if (this->background.has_value()) _ag_eff_flags |= (1U << 13);
+    if (this->new_) _ag_eff_flags |= (1U << 14);
     _ag_writer.write_uint32(_ag_eff_flags);
     _ag_writer.write_int64(this->id);
     if (!(this->sticker)) {
@@ -15848,6 +16700,7 @@ void starGift::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->limited_per_user = (this->flags & (1U << 8)) != 0;
     this->peer_color_available = (this->flags & (1U << 10)) != 0;
     this->auction = (this->flags & (1U << 11)) != 0;
+    this->new_ = (this->flags & (1U << 14)) != 0;
     this->id = _ag_reader.read_int64();
     this->sticker = deserialize_as<IDocument>(_ag_reader);
     this->stars = _ag_reader.read_int64();
@@ -16087,13 +16940,16 @@ void botVerification::serialize(mtproto::BinaryWriter& _ag_writer) const {
 void botVerification::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int64(this->bot_id);
     _ag_writer.write_int64(this->icon);
-    _ag_writer.write_string(this->description);
+    if (!(this->description)) {
+        throw std::invalid_argument("botVerification::description must not be null");
+    }
+    (this->description)->serialize(_ag_writer);
 }
 
 void botVerification::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->bot_id = _ag_reader.read_int64();
     this->icon = _ag_reader.read_int64();
-    this->description = _ag_reader.read_string();
+    this->description = deserialize_as<ITextWithEntities>(_ag_reader);
 }
 
 std::shared_ptr<::auragram::api::botVerification> botVerification::deserialize(mtproto::BinaryReader& _ag_reader) {
@@ -17199,412 +18055,1054 @@ std::shared_ptr<::auragram::api::inputPasskeyResponseLogin> inputPasskeyResponse
     return _ag_obj;
 }
 
-void starGiftAuctionRound::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void starGiftAuctionRoundExtendable::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void starGiftAuctionRound::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void starGiftAuctionRoundExtendable::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_int32(this->num);
     _ag_writer.write_int32(this->duration);
+    _ag_writer.write_int32(this->extend_top);
+    _ag_writer.write_int32(this->extend_window);
 }
 
-void starGiftAuctionRound::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void starGiftAuctionRoundExtendable::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->num = _ag_reader.read_int32();
     this->duration = _ag_reader.read_int32();
+    this->extend_top = _ag_reader.read_int32();
+    this->extend_window = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::starGiftAuctionRound> starGiftAuctionRound::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::starGiftAuctionRoundExtendable> starGiftAuctionRoundExtendable::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected starGiftAuctionRound constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected starGiftAuctionRoundExtendable constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::starGiftAuctionRound>();
+    auto _ag_obj = std::make_shared<::auragram::api::starGiftAuctionRoundExtendable>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_emojiGameUnavailable::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_emojiGameDiceInfo::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_emojiGameUnavailable::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void messages_emojiGameUnavailable::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::messages_emojiGameUnavailable> messages_emojiGameUnavailable::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_emojiGameUnavailable constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_emojiGameUnavailable>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void starGiftAttributeRarityRare::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void starGiftAttributeRarityRare::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void starGiftAttributeRarityRare::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::starGiftAttributeRarityRare> starGiftAttributeRarityRare::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected starGiftAttributeRarityRare constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::starGiftAttributeRarityRare>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputMessageReadMetric::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputMessageReadMetric::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->msg_id);
-    _ag_writer.write_int64(this->view_id);
-    _ag_writer.write_int32(this->time_in_view_ms);
-    _ag_writer.write_int32(this->active_time_in_view_ms);
-    _ag_writer.write_int32(this->height_to_viewport_ratio_permille);
-    _ag_writer.write_int32(this->seen_range_ratio_permille);
-}
-
-void inputMessageReadMetric::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->msg_id = _ag_reader.read_int32();
-    this->view_id = _ag_reader.read_int64();
-    this->time_in_view_ms = _ag_reader.read_int32();
-    this->active_time_in_view_ms = _ag_reader.read_int32();
-    this->height_to_viewport_ratio_permille = _ag_reader.read_int32();
-    this->seen_range_ratio_permille = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::inputMessageReadMetric> inputMessageReadMetric::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputMessageReadMetric constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputMessageReadMetric>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void stats_pollStats::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void stats_pollStats::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->votes_graph)) {
-        throw std::invalid_argument("stats_pollStats::votes_graph must not be null");
-    }
-    (this->votes_graph)->serialize(_ag_writer);
-}
-
-void stats_pollStats::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->votes_graph = deserialize_as<IStatsGraph>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::stats_pollStats> stats_pollStats::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected stats_pollStats constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::stats_pollStats>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputAiComposeToneSingleUse::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputAiComposeToneSingleUse::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->custom_prompt);
-}
-
-void inputAiComposeToneSingleUse::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->custom_prompt = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::inputAiComposeToneSingleUse> inputAiComposeToneSingleUse::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputAiComposeToneSingleUse constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputAiComposeToneSingleUse>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void aicompose_tones::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void aicompose_tones::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->hash);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->tones).size()));
-    for (const auto& _ag_item_0 : this->tones) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("aicompose_tones::tones element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
-    for (const auto& _ag_item_0 : this->users) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("aicompose_tones::users element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void aicompose_tones::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->hash = _ag_reader.read_int64();
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IAiComposeTone>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IAiComposeTone>(_ag_reader));
-        }
-        this->tones = std::move(_ag_tmp_0);
-    }
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
-        }
-        this->users = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::aicompose_tones> aicompose_tones::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected aicompose_tones constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::aicompose_tones>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_chatInviteJoinResultWebView::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_chatInviteJoinResultWebView::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->bot_id);
-    _ag_writer.write_int64(this->query_id);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
-    for (const auto& _ag_item_0 : this->users) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_chatInviteJoinResultWebView::users element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void messages_chatInviteJoinResultWebView::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->bot_id = _ag_reader.read_int64();
-    this->query_id = _ag_reader.read_int64();
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IUser>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IUser>(_ag_reader));
-        }
-        this->users = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_chatInviteJoinResultWebView> messages_chatInviteJoinResultWebView::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_chatInviteJoinResultWebView constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_chatInviteJoinResultWebView>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void joinChatBotResultWebView::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void joinChatBotResultWebView::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->url);
-}
-
-void joinChatBotResultWebView::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->url = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::joinChatBotResultWebView> joinChatBotResultWebView::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected joinChatBotResultWebView constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::joinChatBotResultWebView>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputRichFilePhoto::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputRichFilePhoto::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->id);
-    if (!(this->photo)) {
-        throw std::invalid_argument("inputRichFilePhoto::photo must not be null");
-    }
-    (this->photo)->serialize(_ag_writer);
-}
-
-void inputRichFilePhoto::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->id = _ag_reader.read_string();
-    this->photo = deserialize_as<IInputPhoto>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::inputRichFilePhoto> inputRichFilePhoto::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputRichFilePhoto constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inputRichFilePhoto>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inputRichMessageMarkdown::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inputRichMessageMarkdown::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->rtl) _ag_eff_flags |= (1U << 0);
-    if (this->noautolink) _ag_eff_flags |= (1U << 1);
-    if (this->files.has_value()) _ag_eff_flags |= (1U << 2);
+void messages_emojiGameDiceInfo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->plays_left.has_value()) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_string(this->markdown);
-    if (this->files.has_value()) {
+    _ag_writer.write_string(this->game_hash);
+    _ag_writer.write_int64(this->prev_stake);
+    _ag_writer.write_int32(this->current_streak);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->params).size()));
+    for (const auto& _ag_item_0 : this->params) {
+        _ag_writer.write_int32(_ag_item_0);
+    }
+    if (this->plays_left.has_value()) {
+        _ag_writer.write_int32(*this->plays_left);
+    }
+}
+
+void messages_emojiGameDiceInfo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->game_hash = _ag_reader.read_string();
+    this->prev_stake = _ag_reader.read_int64();
+    this->current_streak = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->params = std::move(_ag_tmp_0);
+    }
+    if (this->flags & (1U << 0)) {
+        this->plays_left = _ag_reader.read_int32();
+    } else {
+        this->plays_left.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_emojiGameDiceInfo> messages_emojiGameDiceInfo::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_emojiGameDiceInfo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_emojiGameDiceInfo>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void starGiftAttributeRarityEpic::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void starGiftAttributeRarityEpic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void starGiftAttributeRarityEpic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::starGiftAttributeRarityEpic> starGiftAttributeRarityEpic::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected starGiftAttributeRarityEpic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::starGiftAttributeRarityEpic>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void bots_exportedBotToken::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void bots_exportedBotToken::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->token);
+}
+
+void bots_exportedBotToken::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->token = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::bots_exportedBotToken> bots_exportedBotToken::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected bots_exportedBotToken constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::bots_exportedBotToken>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputAiComposeToneDefault::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputAiComposeToneDefault::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->tone);
+}
+
+void inputAiComposeToneDefault::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->tone = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::inputAiComposeToneDefault> inputAiComposeToneDefault::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputAiComposeToneDefault constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputAiComposeToneDefault>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void aiComposeTone::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void aiComposeTone::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
+    if (this->creator) _ag_eff_flags |= (1U << 0);
+    if (this->emoji_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->installs_count.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->author_id.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->prompt.has_value()) _ag_eff_flags |= (1U << 4);
+    if (this->example_english.has_value()) _ag_eff_flags |= (1U << 5);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->id);
+    _ag_writer.write_int64(this->access_hash);
+    _ag_writer.write_string(this->slug);
+    _ag_writer.write_string(this->title);
+    if (this->emoji_id.has_value()) {
+        _ag_writer.write_int64(*this->emoji_id);
+    }
+    if (this->prompt.has_value()) {
+        _ag_writer.write_string(*this->prompt);
+    }
+    if (this->installs_count.has_value()) {
+        _ag_writer.write_int32(*this->installs_count);
+    }
+    if (this->author_id.has_value()) {
+        _ag_writer.write_int64(*this->author_id);
+    }
+    if (this->example_english.has_value()) {
+        if (!(*this->example_english)) {
+            throw std::invalid_argument("aiComposeTone::example_english must not be null");
+        }
+        (*this->example_english)->serialize(_ag_writer);
+    }
+}
+
+void aiComposeTone::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->creator = (this->flags & (1U << 0)) != 0;
+    this->id = _ag_reader.read_int64();
+    this->access_hash = _ag_reader.read_int64();
+    this->slug = _ag_reader.read_string();
+    this->title = _ag_reader.read_string();
+    if (this->flags & (1U << 1)) {
+        this->emoji_id = _ag_reader.read_int64();
+    } else {
+        this->emoji_id.reset();
+    }
+    if (this->flags & (1U << 4)) {
+        this->prompt = _ag_reader.read_string();
+    } else {
+        this->prompt.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->installs_count = _ag_reader.read_int32();
+    } else {
+        this->installs_count.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->author_id = _ag_reader.read_int64();
+    } else {
+        this->author_id.reset();
+    }
+    if (this->flags & (1U << 5)) {
+        this->example_english = deserialize_as<IAiComposeToneExample>(_ag_reader);
+    } else {
+        this->example_english.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::aiComposeTone> aiComposeTone::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected aiComposeTone constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::aiComposeTone>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void aiComposeToneExample::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void aiComposeToneExample::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->from)) {
+        throw std::invalid_argument("aiComposeToneExample::from must not be null");
+    }
+    (this->from)->serialize(_ag_writer);
+    if (!(this->to)) {
+        throw std::invalid_argument("aiComposeToneExample::to must not be null");
+    }
+    (this->to)->serialize(_ag_writer);
+}
+
+void aiComposeToneExample::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->from = deserialize_as<ITextWithEntities>(_ag_reader);
+    this->to = deserialize_as<ITextWithEntities>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::aiComposeToneExample> aiComposeToneExample::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected aiComposeToneExample constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::aiComposeToneExample>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void joinChatBotResultApproved::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void joinChatBotResultApproved::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void joinChatBotResultApproved::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::joinChatBotResultApproved> joinChatBotResultApproved::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected joinChatBotResultApproved constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::joinChatBotResultApproved>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void webDomainException::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void webDomainException::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->favicon.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->domain);
+    _ag_writer.write_string(this->url);
+    _ag_writer.write_string(this->title);
+    if (this->favicon.has_value()) {
+        _ag_writer.write_int64(*this->favicon);
+    }
+}
+
+void webDomainException::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->domain = _ag_reader.read_string();
+    this->url = _ag_reader.read_string();
+    this->title = _ag_reader.read_string();
+    if (this->flags & (1U << 0)) {
+        this->favicon = _ag_reader.read_int64();
+    } else {
+        this->favicon.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::webDomainException> webDomainException::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected webDomainException constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::webDomainException>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputRichFileDocument::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputRichFileDocument::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->id);
+    if (!(this->document)) {
+        throw std::invalid_argument("inputRichFileDocument::document must not be null");
+    }
+    (this->document)->serialize(_ag_writer);
+}
+
+void inputRichFileDocument::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = _ag_reader.read_string();
+    this->document = deserialize_as<IInputDocument>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::inputRichFileDocument> inputRichFileDocument::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputRichFileDocument constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputRichFileDocument>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void richMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void richMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->rtl) _ag_eff_flags |= (1U << 0);
+    if (this->part) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->blocks).size()));
+    for (const auto& _ag_item_0 : this->blocks) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("richMessage::blocks element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->photos).size()));
+    for (const auto& _ag_item_0 : this->photos) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("richMessage::photos element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->documents).size()));
+    for (const auto& _ag_item_0 : this->documents) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("richMessage::documents element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void richMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->rtl = (this->flags & (1U << 0)) != 0;
+    this->part = (this->flags & (1U << 1)) != 0;
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IPageBlock>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IPageBlock>(_ag_reader));
+        }
+        this->blocks = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IPhoto>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IPhoto>(_ag_reader));
+        }
+        this->photos = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IDocument>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IDocument>(_ag_reader));
+        }
+        this->documents = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::richMessage> richMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected richMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::richMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void ephemeralMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void ephemeralMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00001fffU);
+    if (this->out) _ag_eff_flags |= (1U << 0);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->entities.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->media.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->reply_markup.has_value()) _ag_eff_flags |= (1U << 4);
+    if (this->welcome_template) _ag_eff_flags |= (1U << 5);
+    if (this->reply_to.has_value()) _ag_eff_flags |= (1U << 6);
+    if (this->invert_media) _ag_eff_flags |= (1U << 7);
+    if (this->rich_message.has_value()) _ag_eff_flags |= (1U << 8);
+    if (this->peer_id.has_value()) _ag_eff_flags |= (1U << 9);
+    if (this->chat_instance.has_value()) _ag_eff_flags |= (1U << 10);
+    if (this->anchor_msg_id.has_value()) _ag_eff_flags |= (1U << 11);
+    if (this->noforwards) _ag_eff_flags |= (1U << 12);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int32(this->id);
+    if (!(this->from_id)) {
+        throw std::invalid_argument("ephemeralMessage::from_id must not be null");
+    }
+    (this->from_id)->serialize(_ag_writer);
+    if (this->peer_id.has_value()) {
+        if (!(*this->peer_id)) {
+            throw std::invalid_argument("ephemeralMessage::peer_id must not be null");
+        }
+        (*this->peer_id)->serialize(_ag_writer);
+    }
+    _ag_writer.write_int64(this->receiver_id);
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
+    }
+    _ag_writer.write_int32(this->date);
+    _ag_writer.write_string(this->message);
+    if (this->entities.has_value()) {
         _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->files).size()));
-        for (const auto& _ag_item_0 : *this->files) {
+        _ag_writer.write_int32(static_cast<int32_t>((*this->entities).size()));
+        for (const auto& _ag_item_0 : *this->entities) {
             if (!(_ag_item_0)) {
-                throw std::invalid_argument("inputRichMessageMarkdown::files element must not be null");
+                throw std::invalid_argument("ephemeralMessage::entities element must not be null");
             }
             (_ag_item_0)->serialize(_ag_writer);
         }
     }
+    if (this->media.has_value()) {
+        if (!(*this->media)) {
+            throw std::invalid_argument("ephemeralMessage::media must not be null");
+        }
+        (*this->media)->serialize(_ag_writer);
+    }
+    if (this->reply_markup.has_value()) {
+        if (!(*this->reply_markup)) {
+            throw std::invalid_argument("ephemeralMessage::reply_markup must not be null");
+        }
+        (*this->reply_markup)->serialize(_ag_writer);
+    }
+    if (this->reply_to.has_value()) {
+        if (!(*this->reply_to)) {
+            throw std::invalid_argument("ephemeralMessage::reply_to must not be null");
+        }
+        (*this->reply_to)->serialize(_ag_writer);
+    }
+    if (this->rich_message.has_value()) {
+        if (!(*this->rich_message)) {
+            throw std::invalid_argument("ephemeralMessage::rich_message must not be null");
+        }
+        (*this->rich_message)->serialize(_ag_writer);
+    }
+    if (this->chat_instance.has_value()) {
+        _ag_writer.write_int64(*this->chat_instance);
+    }
+    if (this->anchor_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->anchor_msg_id);
+    }
 }
 
-void inputRichMessageMarkdown::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void ephemeralMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->rtl = (this->flags & (1U << 0)) != 0;
-    this->noautolink = (this->flags & (1U << 1)) != 0;
-    this->markdown = _ag_reader.read_string();
+    this->out = (this->flags & (1U << 0)) != 0;
+    this->welcome_template = (this->flags & (1U << 5)) != 0;
+    this->invert_media = (this->flags & (1U << 7)) != 0;
+    this->noforwards = (this->flags & (1U << 12)) != 0;
+    this->id = _ag_reader.read_int32();
+    this->from_id = deserialize_as<IPeer>(_ag_reader);
+    if (this->flags & (1U << 9)) {
+        this->peer_id = deserialize_as<IPeer>(_ag_reader);
+    } else {
+        this->peer_id.reset();
+    }
+    this->receiver_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 1)) {
+        this->top_msg_id = _ag_reader.read_int32();
+    } else {
+        this->top_msg_id.reset();
+    }
+    this->date = _ag_reader.read_int32();
+    this->message = _ag_reader.read_string();
     if (this->flags & (1U << 2)) {
         {
             const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
             if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
             const int32_t _ag_count_0 = _ag_reader.read_int32();
             if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IInputRichFile>> _ag_tmp_0;
+            std::vector<std::shared_ptr<IMessageEntity>> _ag_tmp_0;
             _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
             for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IInputRichFile>(_ag_reader));
+                _ag_tmp_0.push_back(deserialize_as<IMessageEntity>(_ag_reader));
             }
-            this->files = std::move(_ag_tmp_0);
+            this->entities = std::move(_ag_tmp_0);
         }
     } else {
-        this->files.reset();
+        this->entities.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->media = deserialize_as<IMessageMedia>(_ag_reader);
+    } else {
+        this->media.reset();
+    }
+    if (this->flags & (1U << 4)) {
+        this->reply_markup = deserialize_as<IReplyMarkup>(_ag_reader);
+    } else {
+        this->reply_markup.reset();
+    }
+    if (this->flags & (1U << 6)) {
+        this->reply_to = deserialize_as<IMessageReplyHeader>(_ag_reader);
+    } else {
+        this->reply_to.reset();
+    }
+    if (this->flags & (1U << 8)) {
+        this->rich_message = deserialize_as<IRichMessage>(_ag_reader);
+    } else {
+        this->rich_message.reset();
+    }
+    if (this->flags & (1U << 10)) {
+        this->chat_instance = _ag_reader.read_int64();
+    } else {
+        this->chat_instance.reset();
+    }
+    if (this->flags & (1U << 11)) {
+        this->anchor_msg_id = _ag_reader.read_int32();
+    } else {
+        this->anchor_msg_id.reset();
     }
 }
 
-std::shared_ptr<::auragram::api::inputRichMessageMarkdown> inputRichMessageMarkdown::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::ephemeralMessage> ephemeralMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected inputRichMessageMarkdown constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected ephemeralMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::inputRichMessageMarkdown>();
+    auto _ag_obj = std::make_shared<::auragram::api::ephemeralMessage>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void communities_peerLinkRequests::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void buttonTypeDefault::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void communities_peerLinkRequests::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void buttonTypeDefault::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void buttonTypeDefault::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::buttonTypeDefault> buttonTypeDefault::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected buttonTypeDefault constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::buttonTypeDefault>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void buttonTypeRequestPeer::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void buttonTypeRequestPeer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000000U);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int32(this->button_id);
+    if (!(this->peer_type)) {
+        throw std::invalid_argument("buttonTypeRequestPeer::peer_type must not be null");
+    }
+    (this->peer_type)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->max_quantity);
+}
+
+void buttonTypeRequestPeer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->button_id = _ag_reader.read_int32();
+    this->peer_type = deserialize_as<IRequestPeerType>(_ag_reader);
+    this->max_quantity = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::buttonTypeRequestPeer> buttonTypeRequestPeer::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected buttonTypeRequestPeer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::buttonTypeRequestPeer>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inlineButtonTypeUrlAuth::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inlineButtonTypeUrlAuth::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->fwd_text.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->fwd_text.has_value()) {
+        _ag_writer.write_string(*this->fwd_text);
+    }
+    _ag_writer.write_string(this->url);
+    _ag_writer.write_int32(this->button_id);
+}
+
+void inlineButtonTypeUrlAuth::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 0)) {
+        this->fwd_text = _ag_reader.read_string();
+    } else {
+        this->fwd_text.reset();
+    }
+    this->url = _ag_reader.read_string();
+    this->button_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::inlineButtonTypeUrlAuth> inlineButtonTypeUrlAuth::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inlineButtonTypeUrlAuth constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inlineButtonTypeUrlAuth>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inlineButtonTypeGame::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inlineButtonTypeGame::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void inlineButtonTypeGame::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::inlineButtonTypeGame> inlineButtonTypeGame::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inlineButtonTypeGame constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inlineButtonTypeGame>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputInlineButtonTypeUserProfile::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputInlineButtonTypeUserProfile::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->user_id)) {
+        throw std::invalid_argument("inputInlineButtonTypeUserProfile::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+}
+
+void inputInlineButtonTypeUserProfile::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::inputInlineButtonTypeUserProfile> inputInlineButtonTypeUserProfile::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputInlineButtonTypeUserProfile constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputInlineButtonTypeUserProfile>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void keyboardInlineButtonRow::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void keyboardInlineButtonRow::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->buttons).size()));
+    for (const auto& _ag_item_0 : this->buttons) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("keyboardInlineButtonRow::buttons element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void keyboardInlineButtonRow::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IKeyboardInlineButton>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IKeyboardInlineButton>(_ag_reader));
+        }
+        this->buttons = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::keyboardInlineButtonRow> keyboardInlineButtonRow::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected keyboardInlineButtonRow constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::keyboardInlineButtonRow>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void ephemeral_welcomeMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void ephemeral_welcomeMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->hash);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->messages).size()));
+    for (const auto& _ag_item_0 : this->messages) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("ephemeral_welcomeMessages::messages element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void ephemeral_welcomeMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->hash = _ag_reader.read_int64();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IEphemeralMessage>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IEphemeralMessage>(_ag_reader));
+        }
+        this->messages = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::ephemeral_welcomeMessages> ephemeral_welcomeMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected ephemeral_welcomeMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::ephemeral_welcomeMessages>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void toncenter_streamingUrl::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void toncenter_streamingUrl::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->url);
+    _ag_writer.write_int32(this->expires);
+}
+
+void toncenter_streamingUrl::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->url = _ag_reader.read_string();
+    this->expires = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::toncenter_streamingUrl> toncenter_streamingUrl::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected toncenter_streamingUrl constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::toncenter_streamingUrl>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void onrampLimits::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void onrampLimits::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->base_currency);
+    _ag_writer.write_string(this->base_min_amount);
+    _ag_writer.write_string(this->base_max_amount);
+    _ag_writer.write_string(this->crypto_min_amount);
+    _ag_writer.write_string(this->crypto_max_amount);
+    _ag_writer.write_string(this->payment_method);
+}
+
+void onrampLimits::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->base_currency = _ag_reader.read_string();
+    this->base_min_amount = _ag_reader.read_string();
+    this->base_max_amount = _ag_reader.read_string();
+    this->crypto_min_amount = _ag_reader.read_string();
+    this->crypto_max_amount = _ag_reader.read_string();
+    this->payment_method = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::onrampLimits> onrampLimits::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected onrampLimits constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::onrampLimits>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void walletState::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void walletState::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+    if (this->backup_enabled) _ag_eff_flags |= (1U << 0);
+    if (this->can_export_phrase) _ag_eff_flags |= (1U << 1);
+    if (this->can_enable_backup) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->address);
+    _ag_writer.write_bytes(this->public_key);
+    _ag_writer.write_int64(this->balance);
+}
+
+void walletState::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->backup_enabled = (this->flags & (1U << 0)) != 0;
+    this->can_export_phrase = (this->flags & (1U << 1)) != 0;
+    this->can_enable_backup = (this->flags & (1U << 2)) != 0;
+    this->address = _ag_reader.read_string();
+    this->public_key = _ag_reader.read_bytes();
+    this->balance = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::walletState> walletState::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected walletState constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::walletState>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void walletTransactionPeerAddress::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void walletTransactionPeerAddress::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->domain.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->address);
+    if (this->domain.has_value()) {
+        _ag_writer.write_string(*this->domain);
+    }
+}
+
+void walletTransactionPeerAddress::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->address = _ag_reader.read_string();
+    if (this->flags & (1U << 0)) {
+        this->domain = _ag_reader.read_string();
+    } else {
+        this->domain.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::walletTransactionPeerAddress> walletTransactionPeerAddress::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected walletTransactionPeerAddress constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::walletTransactionPeerAddress>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void walletTransactionPeerTelegramGift::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void walletTransactionPeerTelegramGift::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->own_profile) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+}
+
+void walletTransactionPeerTelegramGift::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->own_profile = (this->flags & (1U << 0)) != 0;
+}
+
+std::shared_ptr<::auragram::api::walletTransactionPeerTelegramGift> walletTransactionPeerTelegramGift::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected walletTransactionPeerTelegramGift constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::walletTransactionPeerTelegramGift>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_transactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_transactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
     if (this->next_offset.has_value()) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int32(this->total_count);
+    _ag_writer.write_int64(this->balance);
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->requests).size()));
-    for (const auto& _ag_item_0 : this->requests) {
+    _ag_writer.write_int32(static_cast<int32_t>((this->transactions).size()));
+    for (const auto& _ag_item_0 : this->transactions) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("communities_peerLinkRequests::requests element must not be null");
+            throw std::invalid_argument("wallet_transactions::transactions element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
@@ -17615,7 +19113,7 @@ void communities_peerLinkRequests::serialize_body(mtproto::BinaryWriter& _ag_wri
     _ag_writer.write_int32(static_cast<int32_t>((this->chats).size()));
     for (const auto& _ag_item_0 : this->chats) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("communities_peerLinkRequests::chats element must not be null");
+            throw std::invalid_argument("wallet_transactions::chats element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
@@ -17623,26 +19121,26 @@ void communities_peerLinkRequests::serialize_body(mtproto::BinaryWriter& _ag_wri
     _ag_writer.write_int32(static_cast<int32_t>((this->users).size()));
     for (const auto& _ag_item_0 : this->users) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("communities_peerLinkRequests::users element must not be null");
+            throw std::invalid_argument("wallet_transactions::users element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void communities_peerLinkRequests::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void wallet_transactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->total_count = _ag_reader.read_int32();
+    this->balance = _ag_reader.read_int64();
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
         const int32_t _ag_count_0 = _ag_reader.read_int32();
         if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<ICommunityPeerRequest>> _ag_tmp_0;
+        std::vector<std::shared_ptr<IWalletTransaction>> _ag_tmp_0;
         _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<ICommunityPeerRequest>(_ag_reader));
+            _ag_tmp_0.push_back(deserialize_as<IWalletTransaction>(_ag_reader));
         }
-        this->requests = std::move(_ag_tmp_0);
+        this->transactions = std::move(_ag_tmp_0);
     }
     if (this->flags & (1U << 0)) {
         this->next_offset = _ag_reader.read_string();
@@ -17675,574 +19173,1071 @@ void communities_peerLinkRequests::deserialize_body(mtproto::BinaryReader& _ag_r
     }
 }
 
-std::shared_ptr<::auragram::api::communities_peerLinkRequests> communities_peerLinkRequests::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::wallet_transactions> wallet_transactions::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected communities_peerLinkRequests constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected wallet_transactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::communities_peerLinkRequests>();
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_transactions>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_composedRichMessageWithAI::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void wallet_proofChallenge::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_composedRichMessageWithAI::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->result)) {
-        throw std::invalid_argument("messages_composedRichMessageWithAI::result must not be null");
-    }
-    (this->result)->serialize(_ag_writer);
+void wallet_proofChallenge::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->payload);
+    _ag_writer.write_int32(this->expires);
+    _ag_writer.write_string(this->domain);
 }
 
-void messages_composedRichMessageWithAI::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->result = deserialize_as<IRichMessage>(_ag_reader);
+void wallet_proofChallenge::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->payload = _ag_reader.read_string();
+    this->expires = _ag_reader.read_int32();
+    this->domain = _ag_reader.read_string();
 }
 
-std::shared_ptr<::auragram::api::messages_composedRichMessageWithAI> messages_composedRichMessageWithAI::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::wallet_proofChallenge> wallet_proofChallenge::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_composedRichMessageWithAI constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected wallet_proofChallenge constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_composedRichMessageWithAI>();
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_proofChallenge>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void buttonTypeRequestPoll::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void tonConnectManifest::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void buttonTypeRequestPoll::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void tonConnectManifest::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->quiz.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->icon.has_value()) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->quiz.has_value()) {
-        _ag_writer.write_bool(*this->quiz);
-    }
-}
-
-void buttonTypeRequestPoll::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 0)) {
-        this->quiz = _ag_reader.read_bool();
-    } else {
-        this->quiz.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::buttonTypeRequestPoll> buttonTypeRequestPoll::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected buttonTypeRequestPoll constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::buttonTypeRequestPoll>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inlineButtonTypeUrl::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inlineButtonTypeUrl::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_string(this->url);
-}
-
-void inlineButtonTypeUrl::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->url = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::inlineButtonTypeUrl> inlineButtonTypeUrl::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inlineButtonTypeUrl constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inlineButtonTypeUrl>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inlineButtonTypeCallback::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inlineButtonTypeCallback::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->requires_password) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_bytes(this->data);
-}
-
-void inlineButtonTypeCallback::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->requires_password = (this->flags & (1U << 0)) != 0;
-    this->data = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::inlineButtonTypeCallback> inlineButtonTypeCallback::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inlineButtonTypeCallback constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inlineButtonTypeCallback>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void inlineButtonTypeUserProfile::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void inlineButtonTypeUserProfile::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->user_id);
-}
-
-void inlineButtonTypeUserProfile::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->user_id = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::inlineButtonTypeUserProfile> inlineButtonTypeUserProfile::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected inlineButtonTypeUserProfile constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::inlineButtonTypeUserProfile>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void keyboardInlineButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void keyboardInlineButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000400U);
-    if (this->style.has_value()) _ag_eff_flags |= (1U << 10);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->style.has_value()) {
-        if (!(*this->style)) {
-            throw std::invalid_argument("keyboardInlineButton::style must not be null");
+    _ag_writer.write_string(this->name);
+    if (this->icon.has_value()) {
+        if (!(*this->icon)) {
+            throw std::invalid_argument("tonConnectManifest::icon must not be null");
         }
-        (*this->style)->serialize(_ag_writer);
+        (*this->icon)->serialize(_ag_writer);
     }
-    _ag_writer.write_string(this->text);
-    if (!(this->type)) {
-        throw std::invalid_argument("keyboardInlineButton::type must not be null");
-    }
-    (this->type)->serialize(_ag_writer);
 }
 
-void keyboardInlineButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void tonConnectManifest::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 10)) {
-        this->style = deserialize_as<IKeyboardButtonStyle>(_ag_reader);
+    this->url = _ag_reader.read_string();
+    this->name = _ag_reader.read_string();
+    if (this->flags & (1U << 0)) {
+        this->icon = deserialize_as<IWebDocument>(_ag_reader);
     } else {
-        this->style.reset();
+        this->icon.reset();
     }
-    this->text = _ag_reader.read_string();
-    this->type = deserialize_as<IInlineButtonType>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::keyboardInlineButton> keyboardInlineButton::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::tonConnectManifest> tonConnectManifest::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected keyboardInlineButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected tonConnectManifest constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::keyboardInlineButton>();
+    auto _ag_obj = std::make_shared<::auragram::api::tonConnectManifest>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void ephemeral_welcomeMessagesNotModified::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void tonConnectRequest::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void ephemeral_welcomeMessagesNotModified::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void tonConnectRequest::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->topic.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->trace_id.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->session_id);
+    _ag_writer.write_int32(this->msg_id);
+    _ag_writer.write_bytes(this->body);
+    _ag_writer.write_int32(this->expires);
+    if (this->topic.has_value()) {
+        _ag_writer.write_string(*this->topic);
+    }
+    if (this->trace_id.has_value()) {
+        _ag_writer.write_string(*this->trace_id);
+    }
+}
+
+void tonConnectRequest::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->session_id = _ag_reader.read_int64();
+    this->msg_id = _ag_reader.read_int32();
+    this->body = _ag_reader.read_bytes();
+    this->expires = _ag_reader.read_int32();
+    if (this->flags & (1U << 0)) {
+        this->topic = _ag_reader.read_string();
+    } else {
+        this->topic.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->trace_id = _ag_reader.read_string();
+    } else {
+        this->trace_id.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::tonConnectRequest> tonConnectRequest::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected tonConnectRequest constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::tonConnectRequest>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_nftAttribute::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_nftAttribute::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->trait_type);
+    _ag_writer.write_string(this->value);
+}
+
+void wallet_nftAttribute::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->trait_type = _ag_reader.read_string();
+    this->value = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::wallet_nftAttribute> wallet_nftAttribute::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_nftAttribute constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_nftAttribute>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputTonConnectOauthSession::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputTonConnectOauthSession::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->session_id);
+    _ag_writer.write_bytes(this->challenge_answer);
+    _ag_writer.write_bytes(this->body);
+    if (!(this->proof)) {
+        throw std::invalid_argument("inputTonConnectOauthSession::proof must not be null");
+    }
+    (this->proof)->serialize(_ag_writer);
+}
+
+void inputTonConnectOauthSession::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->session_id = _ag_reader.read_int64();
+    this->challenge_answer = _ag_reader.read_bytes();
+    this->body = _ag_reader.read_bytes();
+    this->proof = deserialize_as<IWalletOwnershipProof>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::inputTonConnectOauthSession> inputTonConnectOauthSession::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputTonConnectOauthSession constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputTonConnectOauthSession>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void shareThemeGift::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void shareThemeGift::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->stargift)) {
+        throw std::invalid_argument("shareThemeGift::stargift must not be null");
+    }
+    (this->stargift)->serialize(_ag_writer);
+}
+
+void shareThemeGift::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->stargift = deserialize_as<IStarGift>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::shareThemeGift> shareThemeGift::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected shareThemeGift constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::shareThemeGift>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void shareThemeBackdrops::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void shareThemeBackdrops::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->hash);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->backdrops).size()));
+    for (const auto& _ag_item_0 : this->backdrops) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("shareThemeBackdrops::backdrops element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void shareThemeBackdrops::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->hash = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IShareThemeBackdropOption>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IShareThemeBackdropOption>(_ag_reader));
+        }
+        this->backdrops = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::shareThemeBackdrops> shareThemeBackdrops::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected shareThemeBackdrops constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::shareThemeBackdrops>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_starGiftDepositPayload::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_starGiftDepositPayload::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->nft_address);
+    _ag_writer.write_bytes(this->payload);
+    _ag_writer.write_int64(this->amount);
+}
+
+void payments_starGiftDepositPayload::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->nft_address = _ag_reader.read_string();
+    this->payload = _ag_reader.read_bytes();
+    this->amount = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::payments_starGiftDepositPayload> payments_starGiftDepositPayload::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_starGiftDepositPayload constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_starGiftDepositPayload>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void widgetQueryTypeSentTransaction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void widgetQueryTypeSentTransaction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->wallet)) {
+        throw std::invalid_argument("widgetQueryTypeSentTransaction::wallet must not be null");
+    }
+    (this->wallet)->serialize(_ag_writer);
+    _ag_writer.write_string(this->msg_hash);
+}
+
+void widgetQueryTypeSentTransaction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->wallet = deserialize_as<IUserWallet>(_ag_reader);
+    this->msg_hash = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::widgetQueryTypeSentTransaction> widgetQueryTypeSentTransaction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected widgetQueryTypeSentTransaction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::widgetQueryTypeSentTransaction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void walletOnchainGiftActionBuy::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void walletOnchainGiftActionBuy::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void ephemeral_welcomeMessagesNotModified::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void walletOnchainGiftActionBuy::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::ephemeral_welcomeMessagesNotModified> ephemeral_welcomeMessagesNotModified::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::walletOnchainGiftActionBuy> walletOnchainGiftActionBuy::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected ephemeral_welcomeMessagesNotModified constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected walletOnchainGiftActionBuy constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::ephemeral_welcomeMessagesNotModified>();
+    auto _ag_obj = std::make_shared<::auragram::api::walletOnchainGiftActionBuy>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void test_parseInputAppEvent::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    serialize_body(_ag_writer);
-}
-
-void test_parseInputAppEvent::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void test_parseInputAppEvent::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::test_parseInputAppEvent> test_parseInputAppEvent::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected test_parseInputAppEvent constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::test_parseInputAppEvent>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void invokeWithReCaptchaPrefix::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void walletOnchainGiftActionOfferAccept::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void invokeWithReCaptchaPrefix::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->token);
-}
-
-void invokeWithReCaptchaPrefix::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->token = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::invokeWithReCaptchaPrefix> invokeWithReCaptchaPrefix::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected invokeWithReCaptchaPrefix constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::invokeWithReCaptchaPrefix>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void invokeWithLayer::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void invokeWithLayer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->layer);
-    if (!(this->query)) {
-        throw std::invalid_argument("invokeWithLayer::query must not be null");
-    }
-    (this->query)->serialize(_ag_writer);
-}
-
-void invokeWithLayer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->layer = _ag_reader.read_int32();
-    this->query = ITLObject::deserialize(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::invokeWithLayer> invokeWithLayer::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected invokeWithLayer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::invokeWithLayer>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void invokeWithBusinessConnection::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void invokeWithBusinessConnection::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->connection_id);
-    if (!(this->query)) {
-        throw std::invalid_argument("invokeWithBusinessConnection::query must not be null");
-    }
-    (this->query)->serialize(_ag_writer);
-}
-
-void invokeWithBusinessConnection::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->connection_id = _ag_reader.read_string();
-    this->query = ITLObject::deserialize(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::invokeWithBusinessConnection> invokeWithBusinessConnection::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected invokeWithBusinessConnection constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::invokeWithBusinessConnection>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_sendCode::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_sendCode::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->phone_number);
-    _ag_writer.write_int32(this->api_id);
-    _ag_writer.write_string(this->api_hash);
-    if (!(this->settings)) {
-        throw std::invalid_argument("auth_sendCode::settings must not be null");
-    }
-    (this->settings)->serialize(_ag_writer);
-}
-
-void auth_sendCode::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->phone_number = _ag_reader.read_string();
-    this->api_id = _ag_reader.read_int32();
-    this->api_hash = _ag_reader.read_string();
-    this->settings = deserialize_as<ICodeSettings>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::auth_sendCode> auth_sendCode::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_sendCode constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_sendCode>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_resetAuthorizations::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_resetAuthorizations::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
-}
-
-void auth_resetAuthorizations::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
-}
-
-std::shared_ptr<::auragram::api::auth_resetAuthorizations> auth_resetAuthorizations::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_resetAuthorizations constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_resetAuthorizations>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_importBotAuthorization::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_importBotAuthorization::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->flags);
-    _ag_writer.write_int32(this->api_id);
-    _ag_writer.write_string(this->api_hash);
-    _ag_writer.write_string(this->bot_auth_token);
-}
-
-void auth_importBotAuthorization::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_int32();
-    this->api_id = _ag_reader.read_int32();
-    this->api_hash = _ag_reader.read_string();
-    this->bot_auth_token = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::auth_importBotAuthorization> auth_importBotAuthorization::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_importBotAuthorization constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_importBotAuthorization>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void auth_resendCode::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void auth_resendCode::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void walletOnchainGiftActionOfferAccept::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->reason.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->buyer) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->offer_address);
+    _ag_writer.write_string(this->counterparty_address);
+    _ag_writer.write_int64(this->price);
+    _ag_writer.write_int64(this->service_fee);
+}
+
+void walletOnchainGiftActionOfferAccept::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->buyer = (this->flags & (1U << 0)) != 0;
+    this->offer_address = _ag_reader.read_string();
+    this->counterparty_address = _ag_reader.read_string();
+    this->price = _ag_reader.read_int64();
+    this->service_fee = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::walletOnchainGiftActionOfferAccept> walletOnchainGiftActionOfferAccept::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected walletOnchainGiftActionOfferAccept constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::walletOnchainGiftActionOfferAccept>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_starGiftOnchainSalePayload::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_starGiftOnchainSalePayload::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->gasless_available) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->nft_address);
+    _ag_writer.write_int64(this->amount);
+    _ag_writer.write_bytes(this->payload);
+}
+
+void payments_starGiftOnchainSalePayload::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->gasless_available = (this->flags & (1U << 0)) != 0;
+    this->nft_address = _ag_reader.read_string();
+    this->amount = _ag_reader.read_int64();
+    this->payload = _ag_reader.read_bytes();
+}
+
+std::shared_ptr<::auragram::api::payments_starGiftOnchainSalePayload> payments_starGiftOnchainSalePayload::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_starGiftOnchainSalePayload constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_starGiftOnchainSalePayload>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_starGiftOnchainOfferTx::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_starGiftOnchainOfferTx::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->rent_budget.has_value() || this->execution_allowance.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->forward_amount.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->fine.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->gasless_message.has_value()) _ag_eff_flags |= (1U << 3);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->offer_id);
+    _ag_writer.write_string(this->offer_address);
+    _ag_writer.write_int32(this->expires_at);
+    if (!(this->message)) {
+        throw std::invalid_argument("payments_starGiftOnchainOfferTx::message must not be null");
+    }
+    (this->message)->serialize(_ag_writer);
+    if (this->gasless_message.has_value()) {
+        if (!(*this->gasless_message)) {
+            throw std::invalid_argument("payments_starGiftOnchainOfferTx::gasless_message must not be null");
+        }
+        (*this->gasless_message)->serialize(_ag_writer);
+    }
+    if (_ag_eff_flags & (1U << 0)) {
+        if (this->rent_budget.has_value()) {
+            _ag_writer.write_int64(*this->rent_budget);
+        } else {
+            _ag_writer.write_int64(0);
+        }
+    }
+    if (_ag_eff_flags & (1U << 0)) {
+        if (this->execution_allowance.has_value()) {
+            _ag_writer.write_int64(*this->execution_allowance);
+        } else {
+            _ag_writer.write_int64(0);
+        }
+    }
+    if (this->forward_amount.has_value()) {
+        _ag_writer.write_int64(*this->forward_amount);
+    }
+    if (this->fine.has_value()) {
+        _ag_writer.write_int64(*this->fine);
+    }
+}
+
+void payments_starGiftOnchainOfferTx::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->offer_id = _ag_reader.read_int64();
+    this->offer_address = _ag_reader.read_string();
+    this->expires_at = _ag_reader.read_int32();
+    this->message = deserialize_as<Ipayments_StarGiftOnchainOfferTxMessage>(_ag_reader);
+    if (this->flags & (1U << 3)) {
+        this->gasless_message = deserialize_as<Ipayments_StarGiftOnchainOfferTxMessage>(_ag_reader);
+    } else {
+        this->gasless_message.reset();
+    }
+    if (this->flags & (1U << 0)) {
+        this->rent_budget = _ag_reader.read_int64();
+    } else {
+        this->rent_budget.reset();
+    }
+    if (this->flags & (1U << 0)) {
+        this->execution_allowance = _ag_reader.read_int64();
+    } else {
+        this->execution_allowance.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->forward_amount = _ag_reader.read_int64();
+    } else {
+        this->forward_amount.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->fine = _ag_reader.read_int64();
+    } else {
+        this->fine.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::payments_starGiftOnchainOfferTx> payments_starGiftOnchainOfferTx::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_starGiftOnchainOfferTx constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_starGiftOnchainOfferTx>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void feedPosition::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void feedPosition::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->date);
+    if (!(this->peer)) {
+        throw std::invalid_argument("feedPosition::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->id);
+}
+
+void feedPosition::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->date = _ag_reader.read_int32();
+    this->peer = deserialize_as<IPeer>(_ag_reader);
+    this->id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::feedPosition> feedPosition::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected feedPosition constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::feedPosition>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void feedItemMessageGroup::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void feedItemMessageGroup::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->messages).size()));
+    for (const auto& _ag_item_0 : this->messages) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("feedItemMessageGroup::messages element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void feedItemMessageGroup::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IMessage>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IMessage>(_ag_reader));
+        }
+        this->messages = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::feedItemMessageGroup> feedItemMessageGroup::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected feedItemMessageGroup constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::feedItemMessageGroup>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void feed_interestCategoriesNotModified::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void feed_interestCategoriesNotModified::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void feed_interestCategoriesNotModified::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::feed_interestCategoriesNotModified> feed_interestCategoriesNotModified::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected feed_interestCategoriesNotModified constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::feed_interestCategoriesNotModified>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void walletStakingInfo::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void walletStakingInfo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->halted) _ag_eff_flags |= (1U << 0);
+    if (this->deposits_closed) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_double(this->apr);
+    _ag_writer.write_int64(this->staked);
+    _ag_writer.write_int64(this->available);
+    _ag_writer.write_int64(this->pending_ton);
+    _ag_writer.write_int32(this->round_closes_at);
+}
+
+void walletStakingInfo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->halted = (this->flags & (1U << 0)) != 0;
+    this->deposits_closed = (this->flags & (1U << 1)) != 0;
+    this->apr = _ag_reader.read_double();
+    this->staked = _ag_reader.read_int64();
+    this->available = _ag_reader.read_int64();
+    this->pending_ton = _ag_reader.read_int64();
+    this->round_closes_at = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::walletStakingInfo> walletStakingInfo::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected walletStakingInfo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::walletStakingInfo>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void walletStakingActionWithdrawPending::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void walletStakingActionWithdrawPending::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void walletStakingActionWithdrawPending::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::walletStakingActionWithdrawPending> walletStakingActionWithdrawPending::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected walletStakingActionWithdrawPending constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::walletStakingActionWithdrawPending>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void account_simBindState::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void account_simBindState::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
+    if (this->bound) _ag_eff_flags |= (1U << 0);
+    if (this->primary) _ag_eff_flags |= (1U << 1);
+    if (this->weak) _ag_eff_flags |= (1U << 2);
+    if (this->until_date.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->required) _ag_eff_flags |= (1U << 4);
+    if (this->restricted) _ag_eff_flags |= (1U << 5);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->until_date.has_value()) {
+        _ag_writer.write_int32(*this->until_date);
+    }
+}
+
+void account_simBindState::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->bound = (this->flags & (1U << 0)) != 0;
+    this->primary = (this->flags & (1U << 1)) != 0;
+    this->weak = (this->flags & (1U << 2)) != 0;
+    this->required = (this->flags & (1U << 4)) != 0;
+    this->restricted = (this->flags & (1U << 5)) != 0;
+    if (this->flags & (1U << 3)) {
+        this->until_date = _ag_reader.read_int32();
+    } else {
+        this->until_date.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::account_simBindState> account_simBindState::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected account_simBindState constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::account_simBindState>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void inputFeedPost::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void inputFeedPost::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("inputFeedPost::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+}
+
+void inputFeedPost::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::inputFeedPost> inputFeedPost::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected inputFeedPost constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::inputFeedPost>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void invokeAfterMsg::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void invokeAfterMsg::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->msg_id);
+    if (!(this->query)) {
+        throw std::invalid_argument("invokeAfterMsg::query must not be null");
+    }
+    (this->query)->serialize(_ag_writer);
+}
+
+void invokeAfterMsg::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->msg_id = _ag_reader.read_int64();
+    this->query = ITLObject::deserialize(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::invokeAfterMsg> invokeAfterMsg::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected invokeAfterMsg constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::invokeAfterMsg>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void invokeWithoutUpdates::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void invokeWithoutUpdates::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->query)) {
+        throw std::invalid_argument("invokeWithoutUpdates::query must not be null");
+    }
+    (this->query)->serialize(_ag_writer);
+}
+
+void invokeWithoutUpdates::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->query = ITLObject::deserialize(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::invokeWithoutUpdates> invokeWithoutUpdates::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected invokeWithoutUpdates constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::invokeWithoutUpdates>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void invokeWithGooglePlayIntegrity::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void invokeWithGooglePlayIntegrity::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->nonce);
+    _ag_writer.write_string(this->token);
+    if (!(this->query)) {
+        throw std::invalid_argument("invokeWithGooglePlayIntegrity::query must not be null");
+    }
+    (this->query)->serialize(_ag_writer);
+}
+
+void invokeWithGooglePlayIntegrity::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->nonce = _ag_reader.read_string();
+    this->token = _ag_reader.read_string();
+    this->query = ITLObject::deserialize(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::invokeWithGooglePlayIntegrity> invokeWithGooglePlayIntegrity::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected invokeWithGooglePlayIntegrity constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::invokeWithGooglePlayIntegrity>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void auth_signUp::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void auth_signUp::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->no_joined_notifications) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
     _ag_writer.write_string(this->phone_number);
     _ag_writer.write_string(this->phone_code_hash);
-    if (this->reason.has_value()) {
-        _ag_writer.write_string(*this->reason);
-    }
+    _ag_writer.write_string(this->first_name);
+    _ag_writer.write_string(this->last_name);
 }
 
-void auth_resendCode::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void auth_signUp::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
+    this->no_joined_notifications = (this->flags & (1U << 0)) != 0;
     this->phone_number = _ag_reader.read_string();
     this->phone_code_hash = _ag_reader.read_string();
-    if (this->flags & (1U << 0)) {
-        this->reason = _ag_reader.read_string();
-    } else {
-        this->reason.reset();
-    }
+    this->first_name = _ag_reader.read_string();
+    this->last_name = _ag_reader.read_string();
 }
 
-std::shared_ptr<::auragram::api::auth_resendCode> auth_resendCode::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::auth_signUp> auth_signUp::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_resendCode constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected auth_signUp constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_resendCode>();
+    auto _ag_obj = std::make_shared<::auragram::api::auth_signUp>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void auth_importLoginToken::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void auth_exportAuthorization::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void auth_importLoginToken::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void auth_exportAuthorization::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->dc_id);
+}
+
+void auth_exportAuthorization::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->dc_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::auth_exportAuthorization> auth_exportAuthorization::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected auth_exportAuthorization constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::auth_exportAuthorization>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void auth_checkPassword::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void auth_checkPassword::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->password)) {
+        throw std::invalid_argument("auth_checkPassword::password must not be null");
+    }
+    (this->password)->serialize(_ag_writer);
+}
+
+void auth_checkPassword::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->password = deserialize_as<IInputCheckPasswordSRP>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::auth_checkPassword> auth_checkPassword::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected auth_checkPassword constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::auth_checkPassword>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void auth_cancelCode::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void auth_cancelCode::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->phone_number);
+    _ag_writer.write_string(this->phone_code_hash);
+}
+
+void auth_cancelCode::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->phone_number = _ag_reader.read_string();
+    this->phone_code_hash = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::auth_cancelCode> auth_cancelCode::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected auth_cancelCode constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::auth_cancelCode>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void auth_acceptLoginToken::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void auth_acceptLoginToken::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_bytes(this->token);
 }
 
-void auth_importLoginToken::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void auth_acceptLoginToken::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->token = _ag_reader.read_bytes();
 }
 
-std::shared_ptr<::auragram::api::auth_importLoginToken> auth_importLoginToken::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::auth_acceptLoginToken> auth_acceptLoginToken::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_importLoginToken constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected auth_acceptLoginToken constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_importLoginToken>();
+    auto _ag_obj = std::make_shared<::auragram::api::auth_acceptLoginToken>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void auth_requestFirebaseSms::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void auth_resetLoginEmail::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void auth_requestFirebaseSms::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->safety_net_token.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->ios_push_secret.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->play_integrity_token.has_value()) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
+void auth_resetLoginEmail::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_string(this->phone_number);
     _ag_writer.write_string(this->phone_code_hash);
-    if (this->safety_net_token.has_value()) {
-        _ag_writer.write_string(*this->safety_net_token);
-    }
-    if (this->play_integrity_token.has_value()) {
-        _ag_writer.write_string(*this->play_integrity_token);
-    }
-    if (this->ios_push_secret.has_value()) {
-        _ag_writer.write_string(*this->ios_push_secret);
-    }
 }
 
-void auth_requestFirebaseSms::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
+void auth_resetLoginEmail::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->phone_number = _ag_reader.read_string();
     this->phone_code_hash = _ag_reader.read_string();
-    if (this->flags & (1U << 0)) {
-        this->safety_net_token = _ag_reader.read_string();
-    } else {
-        this->safety_net_token.reset();
-    }
-    if (this->flags & (1U << 2)) {
-        this->play_integrity_token = _ag_reader.read_string();
-    } else {
-        this->play_integrity_token.reset();
-    }
-    if (this->flags & (1U << 1)) {
-        this->ios_push_secret = _ag_reader.read_string();
-    } else {
-        this->ios_push_secret.reset();
-    }
 }
 
-std::shared_ptr<::auragram::api::auth_requestFirebaseSms> auth_requestFirebaseSms::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::auth_resetLoginEmail> auth_resetLoginEmail::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_requestFirebaseSms constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected auth_resetLoginEmail constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_requestFirebaseSms>();
+    auto _ag_obj = std::make_shared<::auragram::api::auth_resetLoginEmail>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void auth_initPasskeyLogin::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void auth_finishPasskeyLogin::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void auth_initPasskeyLogin::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->api_id);
-    _ag_writer.write_string(this->api_hash);
+void auth_finishPasskeyLogin::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->from_dc_id.has_value() || this->from_auth_key_id.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->credential)) {
+        throw std::invalid_argument("auth_finishPasskeyLogin::credential must not be null");
+    }
+    (this->credential)->serialize(_ag_writer);
+    if (_ag_eff_flags & (1U << 0)) {
+        if (this->from_dc_id.has_value()) {
+            _ag_writer.write_int32(*this->from_dc_id);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (_ag_eff_flags & (1U << 0)) {
+        if (this->from_auth_key_id.has_value()) {
+            _ag_writer.write_int64(*this->from_auth_key_id);
+        } else {
+            _ag_writer.write_int64(0);
+        }
+    }
 }
 
-void auth_initPasskeyLogin::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->api_id = _ag_reader.read_int32();
-    this->api_hash = _ag_reader.read_string();
+void auth_finishPasskeyLogin::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->credential = deserialize_as<IInputPasskeyCredential>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        this->from_dc_id = _ag_reader.read_int32();
+    } else {
+        this->from_dc_id.reset();
+    }
+    if (this->flags & (1U << 0)) {
+        this->from_auth_key_id = _ag_reader.read_int64();
+    } else {
+        this->from_auth_key_id.reset();
+    }
 }
 
-std::shared_ptr<::auragram::api::auth_initPasskeyLogin> auth_initPasskeyLogin::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::auth_finishPasskeyLogin> auth_finishPasskeyLogin::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected auth_initPasskeyLogin constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected auth_finishPasskeyLogin constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::auth_initPasskeyLogin>();
+    auto _ag_obj = std::make_shared<::auragram::api::auth_finishPasskeyLogin>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
@@ -19309,23 +21304,48 @@ std::shared_ptr<::auragram::api::account_deleteWebBrowserSettingsExceptions> acc
     return _ag_obj;
 }
 
-void users_getRequirementsToContact::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void account_confirmSimBindOutbound::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void users_getRequirementsToContact::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void account_confirmSimBindOutbound::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->token);
+}
+
+void account_confirmSimBindOutbound::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->token = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::account_confirmSimBindOutbound> account_confirmSimBindOutbound::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected account_confirmSimBindOutbound constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::account_confirmSimBindOutbound>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void users_getUsers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void users_getUsers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(0x1cb5c415U);
     _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
     for (const auto& _ag_item_0 : this->id) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("users_getRequirementsToContact::id element must not be null");
+            throw std::invalid_argument("users_getUsers::id element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void users_getRequirementsToContact::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void users_getUsers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -19340,1362 +21360,91 @@ void users_getRequirementsToContact::deserialize_body(mtproto::BinaryReader& _ag
     }
 }
 
-std::shared_ptr<::auragram::api::users_getRequirementsToContact> users_getRequirementsToContact::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::users_getUsers> users_getUsers::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected users_getRequirementsToContact constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected users_getUsers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::users_getRequirementsToContact>();
+    auto _ag_obj = std::make_shared<::auragram::api::users_getUsers>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void contacts_getContactIDs::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void users_getSavedMusic::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void contacts_getContactIDs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->hash);
-}
-
-void contacts_getContactIDs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->hash = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::contacts_getContactIDs> contacts_getContactIDs::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_getContactIDs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
+void users_getSavedMusic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->id)) {
+        throw std::invalid_argument("users_getSavedMusic::id must not be null");
     }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_getContactIDs>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_deleteContacts::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_deleteContacts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
-    for (const auto& _ag_item_0 : this->id) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("contacts_deleteContacts::id element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void contacts_deleteContacts::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IInputUser>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IInputUser>(_ag_reader));
-        }
-        this->id = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::contacts_deleteContacts> contacts_deleteContacts::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_deleteContacts constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_deleteContacts>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_getBlocked::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_getBlocked::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->my_stories_from) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
+    (this->id)->serialize(_ag_writer);
     _ag_writer.write_int32(this->offset);
     _ag_writer.write_int32(this->limit);
+    _ag_writer.write_int64(this->hash);
 }
 
-void contacts_getBlocked::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->my_stories_from = (this->flags & (1U << 0)) != 0;
+void users_getSavedMusic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = deserialize_as<IInputUser>(_ag_reader);
     this->offset = _ag_reader.read_int32();
     this->limit = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::contacts_getBlocked> contacts_getBlocked::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_getBlocked constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_getBlocked>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_resetTopPeerRating::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_resetTopPeerRating::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->category)) {
-        throw std::invalid_argument("contacts_resetTopPeerRating::category must not be null");
-    }
-    (this->category)->serialize(_ag_writer);
-    if (!(this->peer)) {
-        throw std::invalid_argument("contacts_resetTopPeerRating::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-}
-
-void contacts_resetTopPeerRating::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->category = deserialize_as<ITopPeerCategory>(_ag_reader);
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::contacts_resetTopPeerRating> contacts_resetTopPeerRating::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_resetTopPeerRating constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_resetTopPeerRating>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_addContact::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_addContact::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->add_phone_privacy_exception) _ag_eff_flags |= (1U << 0);
-    if (this->note.has_value()) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->id)) {
-        throw std::invalid_argument("contacts_addContact::id must not be null");
-    }
-    (this->id)->serialize(_ag_writer);
-    _ag_writer.write_string(this->first_name);
-    _ag_writer.write_string(this->last_name);
-    _ag_writer.write_string(this->phone);
-    if (this->note.has_value()) {
-        if (!(*this->note)) {
-            throw std::invalid_argument("contacts_addContact::note must not be null");
-        }
-        (*this->note)->serialize(_ag_writer);
-    }
-}
-
-void contacts_addContact::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->add_phone_privacy_exception = (this->flags & (1U << 0)) != 0;
-    this->id = deserialize_as<IInputUser>(_ag_reader);
-    this->first_name = _ag_reader.read_string();
-    this->last_name = _ag_reader.read_string();
-    this->phone = _ag_reader.read_string();
-    if (this->flags & (1U << 1)) {
-        this->note = deserialize_as<ITextWithEntities>(_ag_reader);
-    } else {
-        this->note.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::contacts_addContact> contacts_addContact::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_addContact constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_addContact>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_resolvePhone::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_resolvePhone::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->phone);
-}
-
-void contacts_resolvePhone::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->phone = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::contacts_resolvePhone> contacts_resolvePhone::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_resolvePhone constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_resolvePhone>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void contacts_setBlocked::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void contacts_setBlocked::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->my_stories_from) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
-    for (const auto& _ag_item_0 : this->id) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("contacts_setBlocked::id element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-    _ag_writer.write_int32(this->limit);
-}
-
-void contacts_setBlocked::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->my_stories_from = (this->flags & (1U << 0)) != 0;
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IInputPeer>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IInputPeer>(_ag_reader));
-        }
-        this->id = std::move(_ag_tmp_0);
-    }
-    this->limit = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::contacts_setBlocked> contacts_setBlocked::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected contacts_setBlocked constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::contacts_setBlocked>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
-    for (const auto& _ag_item_0 : this->id) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_getMessages::id element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void messages_getMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IInputMessage>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IInputMessage>(_ag_reader));
-        }
-        this->id = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_getMessages> messages_getMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getMessages>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_readHistory::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_readHistory::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_readHistory::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->max_id);
-}
-
-void messages_readHistory::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->max_id = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_readHistory> messages_readHistory::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_readHistory constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_readHistory>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_setTyping::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_setTyping::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_setTyping::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (this->top_msg_id.has_value()) {
-        _ag_writer.write_int32(*this->top_msg_id);
-    }
-    if (!(this->action)) {
-        throw std::invalid_argument("messages_setTyping::action must not be null");
-    }
-    (this->action)->serialize(_ag_writer);
-}
-
-void messages_setTyping::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    if (this->flags & (1U << 0)) {
-        this->top_msg_id = _ag_reader.read_int32();
-    } else {
-        this->top_msg_id.reset();
-    }
-    this->action = deserialize_as<ISendMessageAction>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_setTyping> messages_setTyping::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_setTyping constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_setTyping>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_reportSpam::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_reportSpam::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_reportSpam::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-}
-
-void messages_reportSpam::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_reportSpam> messages_reportSpam::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_reportSpam constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_reportSpam>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getFullChat::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getFullChat::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->chat_id);
-}
-
-void messages_getFullChat::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->chat_id = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::messages_getFullChat> messages_getFullChat::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getFullChat constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getFullChat>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_deleteChatUser::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_deleteChatUser::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->revoke_history) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->chat_id);
-    if (!(this->user_id)) {
-        throw std::invalid_argument("messages_deleteChatUser::user_id must not be null");
-    }
-    (this->user_id)->serialize(_ag_writer);
-}
-
-void messages_deleteChatUser::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->revoke_history = (this->flags & (1U << 0)) != 0;
-    this->chat_id = _ag_reader.read_int64();
-    this->user_id = deserialize_as<IInputUser>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_deleteChatUser> messages_deleteChatUser::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_deleteChatUser constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_deleteChatUser>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_acceptEncryption::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_acceptEncryption::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_acceptEncryption::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_bytes(this->g_b);
-    _ag_writer.write_int64(this->key_fingerprint);
-}
-
-void messages_acceptEncryption::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputEncryptedChat>(_ag_reader);
-    this->g_b = _ag_reader.read_bytes();
-    this->key_fingerprint = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::messages_acceptEncryption> messages_acceptEncryption::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_acceptEncryption constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_acceptEncryption>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_sendEncrypted::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_sendEncrypted::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->silent) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_sendEncrypted::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int64(this->random_id);
-    _ag_writer.write_bytes(this->data);
-}
-
-void messages_sendEncrypted::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->silent = (this->flags & (1U << 0)) != 0;
-    this->peer = deserialize_as<IInputEncryptedChat>(_ag_reader);
-    this->random_id = _ag_reader.read_int64();
-    this->data = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::messages_sendEncrypted> messages_sendEncrypted::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_sendEncrypted constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_sendEncrypted>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_reportEncryptedSpam::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_reportEncryptedSpam::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_reportEncryptedSpam::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-}
-
-void messages_reportEncryptedSpam::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputEncryptedChat>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_reportEncryptedSpam> messages_reportEncryptedSpam::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_reportEncryptedSpam constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_reportEncryptedSpam>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getWebPagePreview::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getWebPagePreview::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000008U);
-    if (this->entities.has_value()) _ag_eff_flags |= (1U << 3);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_string(this->message);
-    if (this->entities.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->entities).size()));
-        for (const auto& _ag_item_0 : *this->entities) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("messages_getWebPagePreview::entities element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
-        }
-    }
-}
-
-void messages_getWebPagePreview::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->message = _ag_reader.read_string();
-    if (this->flags & (1U << 3)) {
-        {
-            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-            const int32_t _ag_count_0 = _ag_reader.read_int32();
-            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IMessageEntity>> _ag_tmp_0;
-            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IMessageEntity>(_ag_reader));
-            }
-            this->entities = std::move(_ag_tmp_0);
-        }
-    } else {
-        this->entities.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_getWebPagePreview> messages_getWebPagePreview::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getWebPagePreview constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getWebPagePreview>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getStickerSet::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getStickerSet::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->stickerset)) {
-        throw std::invalid_argument("messages_getStickerSet::stickerset must not be null");
-    }
-    (this->stickerset)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->hash);
-}
-
-void messages_getStickerSet::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->stickerset = deserialize_as<IInputStickerSet>(_ag_reader);
-    this->hash = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_getStickerSet> messages_getStickerSet::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getStickerSet constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getStickerSet>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getMessagesViews::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getMessagesViews::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_getMessagesViews::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
-    for (const auto& _ag_item_0 : this->id) {
-        _ag_writer.write_int32(_ag_item_0);
-    }
-    _ag_writer.write_bool(this->increment);
-}
-
-void messages_getMessagesViews::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int32_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int32());
-        }
-        this->id = std::move(_ag_tmp_0);
-    }
-    this->increment = _ag_reader.read_bool();
-}
-
-std::shared_ptr<::auragram::api::messages_getMessagesViews> messages_getMessagesViews::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getMessagesViews constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getMessagesViews>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_reorderStickerSets::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_reorderStickerSets::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->masks) _ag_eff_flags |= (1U << 0);
-    if (this->emojis) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->order).size()));
-    for (const auto& _ag_item_0 : this->order) {
-        _ag_writer.write_int64(_ag_item_0);
-    }
-}
-
-void messages_reorderStickerSets::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->masks = (this->flags & (1U << 0)) != 0;
-    this->emojis = (this->flags & (1U << 1)) != 0;
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int64_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int64());
-        }
-        this->order = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_reorderStickerSets> messages_reorderStickerSets::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_reorderStickerSets constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_reorderStickerSets>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getInlineBotResults::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getInlineBotResults::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->geo_point.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->bot)) {
-        throw std::invalid_argument("messages_getInlineBotResults::bot must not be null");
-    }
-    (this->bot)->serialize(_ag_writer);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_getInlineBotResults::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (this->geo_point.has_value()) {
-        if (!(*this->geo_point)) {
-            throw std::invalid_argument("messages_getInlineBotResults::geo_point must not be null");
-        }
-        (*this->geo_point)->serialize(_ag_writer);
-    }
-    _ag_writer.write_string(this->query);
-    _ag_writer.write_string(this->offset);
-}
-
-void messages_getInlineBotResults::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->bot = deserialize_as<IInputUser>(_ag_reader);
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    if (this->flags & (1U << 0)) {
-        this->geo_point = deserialize_as<IInputGeoPoint>(_ag_reader);
-    } else {
-        this->geo_point.reset();
-    }
-    this->query = _ag_reader.read_string();
-    this->offset = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::messages_getInlineBotResults> messages_getInlineBotResults::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getInlineBotResults constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getInlineBotResults>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_editMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_editMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0087c80eU);
-    if (this->no_webpage) _ag_eff_flags |= (1U << 1);
-    if (this->reply_markup.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->entities.has_value()) _ag_eff_flags |= (1U << 3);
-    if (this->message.has_value()) _ag_eff_flags |= (1U << 11);
-    if (this->media.has_value()) _ag_eff_flags |= (1U << 14);
-    if (this->schedule_date.has_value()) _ag_eff_flags |= (1U << 15);
-    if (this->invert_media) _ag_eff_flags |= (1U << 16);
-    if (this->quick_reply_shortcut_id.has_value()) _ag_eff_flags |= (1U << 17);
-    if (this->schedule_repeat_period.has_value()) _ag_eff_flags |= (1U << 18);
-    if (this->rich_message.has_value()) _ag_eff_flags |= (1U << 23);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_editMessage::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->id);
-    if (this->message.has_value()) {
-        _ag_writer.write_string(*this->message);
-    }
-    if (this->media.has_value()) {
-        if (!(*this->media)) {
-            throw std::invalid_argument("messages_editMessage::media must not be null");
-        }
-        (*this->media)->serialize(_ag_writer);
-    }
-    if (this->reply_markup.has_value()) {
-        if (!(*this->reply_markup)) {
-            throw std::invalid_argument("messages_editMessage::reply_markup must not be null");
-        }
-        (*this->reply_markup)->serialize(_ag_writer);
-    }
-    if (this->entities.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->entities).size()));
-        for (const auto& _ag_item_0 : *this->entities) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("messages_editMessage::entities element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
-        }
-    }
-    if (this->schedule_date.has_value()) {
-        _ag_writer.write_int32(*this->schedule_date);
-    }
-    if (this->schedule_repeat_period.has_value()) {
-        _ag_writer.write_int32(*this->schedule_repeat_period);
-    }
-    if (this->quick_reply_shortcut_id.has_value()) {
-        _ag_writer.write_int32(*this->quick_reply_shortcut_id);
-    }
-    if (this->rich_message.has_value()) {
-        if (!(*this->rich_message)) {
-            throw std::invalid_argument("messages_editMessage::rich_message must not be null");
-        }
-        (*this->rich_message)->serialize(_ag_writer);
-    }
-}
-
-void messages_editMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->no_webpage = (this->flags & (1U << 1)) != 0;
-    this->invert_media = (this->flags & (1U << 16)) != 0;
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->id = _ag_reader.read_int32();
-    if (this->flags & (1U << 11)) {
-        this->message = _ag_reader.read_string();
-    } else {
-        this->message.reset();
-    }
-    if (this->flags & (1U << 14)) {
-        this->media = deserialize_as<IInputMedia>(_ag_reader);
-    } else {
-        this->media.reset();
-    }
-    if (this->flags & (1U << 2)) {
-        this->reply_markup = deserialize_as<IReplyMarkup>(_ag_reader);
-    } else {
-        this->reply_markup.reset();
-    }
-    if (this->flags & (1U << 3)) {
-        {
-            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-            const int32_t _ag_count_0 = _ag_reader.read_int32();
-            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IMessageEntity>> _ag_tmp_0;
-            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IMessageEntity>(_ag_reader));
-            }
-            this->entities = std::move(_ag_tmp_0);
-        }
-    } else {
-        this->entities.reset();
-    }
-    if (this->flags & (1U << 15)) {
-        this->schedule_date = _ag_reader.read_int32();
-    } else {
-        this->schedule_date.reset();
-    }
-    if (this->flags & (1U << 18)) {
-        this->schedule_repeat_period = _ag_reader.read_int32();
-    } else {
-        this->schedule_repeat_period.reset();
-    }
-    if (this->flags & (1U << 17)) {
-        this->quick_reply_shortcut_id = _ag_reader.read_int32();
-    } else {
-        this->quick_reply_shortcut_id.reset();
-    }
-    if (this->flags & (1U << 23)) {
-        this->rich_message = deserialize_as<IInputRichMessage>(_ag_reader);
-    } else {
-        this->rich_message.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_editMessage> messages_editMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_editMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_editMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getPeerDialogs::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getPeerDialogs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->peers).size()));
-    for (const auto& _ag_item_0 : this->peers) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_getPeerDialogs::peers element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
-}
-
-void messages_getPeerDialogs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IInputDialogPeer>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IInputDialogPeer>(_ag_reader));
-        }
-        this->peers = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_getPeerDialogs> messages_getPeerDialogs::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getPeerDialogs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getPeerDialogs>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_readFeaturedStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_readFeaturedStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
-    for (const auto& _ag_item_0 : this->id) {
-        _ag_writer.write_int64(_ag_item_0);
-    }
-}
-
-void messages_readFeaturedStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int64_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int64());
-        }
-        this->id = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_readFeaturedStickers> messages_readFeaturedStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_readFeaturedStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_readFeaturedStickers>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getArchivedStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getArchivedStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->masks) _ag_eff_flags |= (1U << 0);
-    if (this->emojis) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->offset_id);
-    _ag_writer.write_int32(this->limit);
-}
-
-void messages_getArchivedStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->masks = (this->flags & (1U << 0)) != 0;
-    this->emojis = (this->flags & (1U << 1)) != 0;
-    this->offset_id = _ag_reader.read_int64();
-    this->limit = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_getArchivedStickers> messages_getArchivedStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getArchivedStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getArchivedStickers>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_setInlineGameScore::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_setInlineGameScore::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->edit_message) _ag_eff_flags |= (1U << 0);
-    if (this->force) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->id)) {
-        throw std::invalid_argument("messages_setInlineGameScore::id must not be null");
-    }
-    (this->id)->serialize(_ag_writer);
-    if (!(this->user_id)) {
-        throw std::invalid_argument("messages_setInlineGameScore::user_id must not be null");
-    }
-    (this->user_id)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->score);
-}
-
-void messages_setInlineGameScore::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->edit_message = (this->flags & (1U << 0)) != 0;
-    this->force = (this->flags & (1U << 1)) != 0;
-    this->id = deserialize_as<IInputBotInlineMessageID>(_ag_reader);
-    this->user_id = deserialize_as<IInputUser>(_ag_reader);
-    this->score = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_setInlineGameScore> messages_setInlineGameScore::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_setInlineGameScore constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_setInlineGameScore>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getWebPage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getWebPage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->url);
-    _ag_writer.write_int32(this->hash);
-}
-
-void messages_getWebPage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->url = _ag_reader.read_string();
-    this->hash = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_getWebPage> messages_getWebPage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getWebPage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getWebPage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_setBotShippingResults::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_setBotShippingResults::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->error.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->shipping_options.has_value()) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    _ag_writer.write_int64(this->query_id);
-    if (this->error.has_value()) {
-        _ag_writer.write_string(*this->error);
-    }
-    if (this->shipping_options.has_value()) {
-        _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->shipping_options).size()));
-        for (const auto& _ag_item_0 : *this->shipping_options) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("messages_setBotShippingResults::shipping_options element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
-        }
-    }
-}
-
-void messages_setBotShippingResults::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->query_id = _ag_reader.read_int64();
-    if (this->flags & (1U << 0)) {
-        this->error = _ag_reader.read_string();
-    } else {
-        this->error.reset();
-    }
-    if (this->flags & (1U << 1)) {
-        {
-            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-            const int32_t _ag_count_0 = _ag_reader.read_int32();
-            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IShippingOption>> _ag_tmp_0;
-            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IShippingOption>(_ag_reader));
-            }
-            this->shipping_options = std::move(_ag_tmp_0);
-        }
-    } else {
-        this->shipping_options.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_setBotShippingResults> messages_setBotShippingResults::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_setBotShippingResults constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_setBotShippingResults>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getFavedStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getFavedStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->hash);
-}
-
-void messages_getFavedStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->hash = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::messages_getFavedStickers> messages_getFavedStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::users_getSavedMusic> users_getSavedMusic::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getFavedStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected users_getSavedMusic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getFavedStickers>();
+    auto _ag_obj = std::make_shared<::auragram::api::users_getSavedMusic>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_getRecentLocations::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_getStatuses::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_getRecentLocations::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_getRecentLocations::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->limit);
-    _ag_writer.write_int64(this->hash);
-}
-
-void messages_getRecentLocations::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->limit = _ag_reader.read_int32();
-    this->hash = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::messages_getRecentLocations> messages_getRecentLocations::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getRecentLocations constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getRecentLocations>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getSplitRanges::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getSplitRanges::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_getStatuses::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void messages_getSplitRanges::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void contacts_getStatuses::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::messages_getSplitRanges> messages_getSplitRanges::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::contacts_getStatuses> contacts_getStatuses::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getSplitRanges constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected contacts_getStatuses constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getSplitRanges>();
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_getStatuses>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_updatePinnedMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_deleteByPhones::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_updatePinnedMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->silent) _ag_eff_flags |= (1U << 0);
-    if (this->unpin) _ag_eff_flags |= (1U << 1);
-    if (this->pm_oneside) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_updatePinnedMessage::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->id);
-}
-
-void messages_updatePinnedMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->silent = (this->flags & (1U << 0)) != 0;
-    this->unpin = (this->flags & (1U << 1)) != 0;
-    this->pm_oneside = (this->flags & (1U << 2)) != 0;
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->id = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_updatePinnedMessage> messages_updatePinnedMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_updatePinnedMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_updatePinnedMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_editChatAbout::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_editChatAbout::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_editChatAbout::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_string(this->about);
-}
-
-void messages_editChatAbout::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->about = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::messages_editChatAbout> messages_editChatAbout::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_editChatAbout constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_editChatAbout>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getEmojiKeywordsLanguages::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getEmojiKeywordsLanguages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_deleteByPhones::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->lang_codes).size()));
-    for (const auto& _ag_item_0 : this->lang_codes) {
+    _ag_writer.write_int32(static_cast<int32_t>((this->phones).size()));
+    for (const auto& _ag_item_0 : this->phones) {
         _ag_writer.write_string(_ag_item_0);
     }
 }
 
-void messages_getEmojiKeywordsLanguages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void contacts_deleteByPhones::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -20706,460 +21455,260 @@ void messages_getEmojiKeywordsLanguages::deserialize_body(mtproto::BinaryReader&
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
             _ag_tmp_0.push_back(_ag_reader.read_string());
         }
-        this->lang_codes = std::move(_ag_tmp_0);
+        this->phones = std::move(_ag_tmp_0);
     }
 }
 
-std::shared_ptr<::auragram::api::messages_getEmojiKeywordsLanguages> messages_getEmojiKeywordsLanguages::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::contacts_deleteByPhones> contacts_deleteByPhones::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getEmojiKeywordsLanguages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected contacts_deleteByPhones constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getEmojiKeywordsLanguages>();
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_deleteByPhones>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_acceptUrlAuth::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_search::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_acceptUrlAuth::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
-    if (this->write_allowed) _ag_eff_flags |= (1U << 0);
-    if (this->peer.has_value() || this->msg_id.has_value() || this->button_id.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->url.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->share_phone_number) _ag_eff_flags |= (1U << 3);
-    if (this->match_code.has_value()) _ag_eff_flags |= (1U << 4);
+void contacts_search::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->broadcasts) _ag_eff_flags |= (1U << 0);
+    if (this->bots) _ag_eff_flags |= (1U << 1);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (_ag_eff_flags & (1U << 1)) {
-        if (this->peer.has_value()) {
-            if (!(*this->peer)) {
-                throw std::invalid_argument("messages_acceptUrlAuth::peer must not be null");
-            }
-            (*this->peer)->serialize(_ag_writer);
-        } else {
-            throw std::invalid_argument("messages_acceptUrlAuth::peer must be set when shared flag bit is active");
-        }
-    }
-    if (_ag_eff_flags & (1U << 1)) {
-        if (this->msg_id.has_value()) {
-            _ag_writer.write_int32(*this->msg_id);
-        } else {
-            _ag_writer.write_int32(0);
-        }
-    }
-    if (_ag_eff_flags & (1U << 1)) {
-        if (this->button_id.has_value()) {
-            _ag_writer.write_int32(*this->button_id);
-        } else {
-            _ag_writer.write_int32(0);
-        }
-    }
-    if (this->url.has_value()) {
-        _ag_writer.write_string(*this->url);
-    }
-    if (this->match_code.has_value()) {
-        _ag_writer.write_string(*this->match_code);
-    }
+    _ag_writer.write_string(this->q);
+    _ag_writer.write_int32(this->limit);
 }
 
-void messages_acceptUrlAuth::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void contacts_search::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->write_allowed = (this->flags & (1U << 0)) != 0;
-    this->share_phone_number = (this->flags & (1U << 3)) != 0;
-    if (this->flags & (1U << 1)) {
-        this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    } else {
-        this->peer.reset();
-    }
-    if (this->flags & (1U << 1)) {
-        this->msg_id = _ag_reader.read_int32();
-    } else {
-        this->msg_id.reset();
-    }
-    if (this->flags & (1U << 1)) {
-        this->button_id = _ag_reader.read_int32();
-    } else {
-        this->button_id.reset();
-    }
-    if (this->flags & (1U << 2)) {
-        this->url = _ag_reader.read_string();
-    } else {
-        this->url.reset();
-    }
-    if (this->flags & (1U << 4)) {
-        this->match_code = _ag_reader.read_string();
-    } else {
-        this->match_code.reset();
-    }
+    this->broadcasts = (this->flags & (1U << 0)) != 0;
+    this->bots = (this->flags & (1U << 1)) != 0;
+    this->q = _ag_reader.read_string();
+    this->limit = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messages_acceptUrlAuth> messages_acceptUrlAuth::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::contacts_search> contacts_search::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_acceptUrlAuth constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected contacts_search constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_acceptUrlAuth>();
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_search>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_sendScheduledMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_resetSaved::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_sendScheduledMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_sendScheduledMessages::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
-    for (const auto& _ag_item_0 : this->id) {
-        _ag_writer.write_int32(_ag_item_0);
-    }
-}
-
-void messages_sendScheduledMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int32_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int32());
-        }
-        this->id = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_sendScheduledMessages> messages_sendScheduledMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_sendScheduledMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_sendScheduledMessages>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getDialogFilters::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getDialogFilters::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_resetSaved::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     (void)_ag_writer;
 }
 
-void messages_getDialogFilters::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void contacts_resetSaved::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::messages_getDialogFilters> messages_getDialogFilters::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::contacts_resetSaved> contacts_resetSaved::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getDialogFilters constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected contacts_resetSaved constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getDialogFilters>();
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_resetSaved>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_getOldFeaturedStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_acceptContact::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_getOldFeaturedStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->offset);
-    _ag_writer.write_int32(this->limit);
-    _ag_writer.write_int64(this->hash);
+void contacts_acceptContact::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->id)) {
+        throw std::invalid_argument("contacts_acceptContact::id must not be null");
+    }
+    (this->id)->serialize(_ag_writer);
 }
 
-void messages_getOldFeaturedStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->offset = _ag_reader.read_int32();
-    this->limit = _ag_reader.read_int32();
-    this->hash = _ag_reader.read_int64();
+void contacts_acceptContact::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = deserialize_as<IInputUser>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::messages_getOldFeaturedStickers> messages_getOldFeaturedStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::contacts_acceptContact> contacts_acceptContact::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getOldFeaturedStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected contacts_acceptContact constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getOldFeaturedStickers>();
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_acceptContact>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_unpinAllMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void contacts_exportContactToken::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_unpinAllMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->saved_peer_id.has_value()) _ag_eff_flags |= (1U << 1);
+void contacts_exportContactToken::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void contacts_exportContactToken::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::contacts_exportContactToken> contacts_exportContactToken::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected contacts_exportContactToken constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_exportContactToken>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void contacts_getBirthdays::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void contacts_getBirthdays::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void contacts_getBirthdays::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::contacts_getBirthdays> contacts_getBirthdays::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected contacts_getBirthdays constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_getBirthdays>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void contacts_importNoPaidMessagesToken::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void contacts_importNoPaidMessagesToken::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->user_id)) {
+        throw std::invalid_argument("contacts_importNoPaidMessagesToken::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+    _ag_writer.write_string(this->token);
+}
+
+void contacts_importNoPaidMessagesToken::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->token = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::contacts_importNoPaidMessagesToken> contacts_importNoPaidMessagesToken::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected contacts_importNoPaidMessagesToken constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::contacts_importNoPaidMessagesToken>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_search::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_search::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->from_id.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->saved_peer_id.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->saved_reaction.has_value()) _ag_eff_flags |= (1U << 3);
     _ag_writer.write_uint32(_ag_eff_flags);
     if (!(this->peer)) {
-        throw std::invalid_argument("messages_unpinAllMessages::peer must not be null");
+        throw std::invalid_argument("messages_search::peer must not be null");
     }
     (this->peer)->serialize(_ag_writer);
-    if (this->top_msg_id.has_value()) {
-        _ag_writer.write_int32(*this->top_msg_id);
+    _ag_writer.write_string(this->q);
+    if (this->from_id.has_value()) {
+        if (!(*this->from_id)) {
+            throw std::invalid_argument("messages_search::from_id must not be null");
+        }
+        (*this->from_id)->serialize(_ag_writer);
     }
     if (this->saved_peer_id.has_value()) {
         if (!(*this->saved_peer_id)) {
-            throw std::invalid_argument("messages_unpinAllMessages::saved_peer_id must not be null");
+            throw std::invalid_argument("messages_search::saved_peer_id must not be null");
         }
         (*this->saved_peer_id)->serialize(_ag_writer);
     }
-}
-
-void messages_unpinAllMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    if (this->flags & (1U << 0)) {
-        this->top_msg_id = _ag_reader.read_int32();
-    } else {
-        this->top_msg_id.reset();
-    }
-    if (this->flags & (1U << 1)) {
-        this->saved_peer_id = deserialize_as<IInputPeer>(_ag_reader);
-    } else {
-        this->saved_peer_id.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_unpinAllMessages> messages_unpinAllMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_unpinAllMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_unpinAllMessages>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_initHistoryImport::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_initHistoryImport::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_initHistoryImport::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (!(this->file)) {
-        throw std::invalid_argument("messages_initHistoryImport::file must not be null");
-    }
-    (this->file)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->media_count);
-}
-
-void messages_initHistoryImport::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->file = deserialize_as<IInputFile>(_ag_reader);
-    this->media_count = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_initHistoryImport> messages_initHistoryImport::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_initHistoryImport constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_initHistoryImport>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getExportedChatInvite::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getExportedChatInvite::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_getExportedChatInvite::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_string(this->link);
-}
-
-void messages_getExportedChatInvite::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->link = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::messages_getExportedChatInvite> messages_getExportedChatInvite::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getExportedChatInvite constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getExportedChatInvite>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getAdminsWithInvites::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getAdminsWithInvites::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_getAdminsWithInvites::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-}
-
-void messages_getAdminsWithInvites::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_getAdminsWithInvites> messages_getAdminsWithInvites::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getAdminsWithInvites constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getAdminsWithInvites>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_setChatTheme::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_setChatTheme::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_setChatTheme::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (!(this->theme)) {
-        throw std::invalid_argument("messages_setChatTheme::theme must not be null");
-    }
-    (this->theme)->serialize(_ag_writer);
-}
-
-void messages_setChatTheme::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->theme = deserialize_as<IInputChatTheme>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_setChatTheme> messages_setChatTheme::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_setChatTheme constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_setChatTheme>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_hideChatJoinRequest::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_hideChatJoinRequest::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->approved) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_hideChatJoinRequest::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (!(this->user_id)) {
-        throw std::invalid_argument("messages_hideChatJoinRequest::user_id must not be null");
-    }
-    (this->user_id)->serialize(_ag_writer);
-}
-
-void messages_hideChatJoinRequest::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->approved = (this->flags & (1U << 0)) != 0;
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->user_id = deserialize_as<IInputUser>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_hideChatJoinRequest> messages_hideChatJoinRequest::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_hideChatJoinRequest constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_hideChatJoinRequest>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_sendReaction::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_sendReaction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->reaction.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->big) _ag_eff_flags |= (1U << 1);
-    if (this->add_to_recent) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_sendReaction::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->msg_id);
-    if (this->reaction.has_value()) {
+    if (this->saved_reaction.has_value()) {
         _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->reaction).size()));
-        for (const auto& _ag_item_0 : *this->reaction) {
+        _ag_writer.write_int32(static_cast<int32_t>((*this->saved_reaction).size()));
+        for (const auto& _ag_item_0 : *this->saved_reaction) {
             if (!(_ag_item_0)) {
-                throw std::invalid_argument("messages_sendReaction::reaction element must not be null");
+                throw std::invalid_argument("messages_search::saved_reaction element must not be null");
             }
             (_ag_item_0)->serialize(_ag_writer);
         }
     }
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
+    }
+    if (!(this->filter)) {
+        throw std::invalid_argument("messages_search::filter must not be null");
+    }
+    (this->filter)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->min_date);
+    _ag_writer.write_int32(this->max_date);
+    _ag_writer.write_int32(this->offset_id);
+    _ag_writer.write_int32(this->add_offset);
+    _ag_writer.write_int32(this->limit);
+    _ag_writer.write_int32(this->max_id);
+    _ag_writer.write_int32(this->min_id);
+    _ag_writer.write_int64(this->hash);
 }
 
-void messages_sendReaction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messages_search::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->big = (this->flags & (1U << 1)) != 0;
-    this->add_to_recent = (this->flags & (1U << 2)) != 0;
     this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->msg_id = _ag_reader.read_int32();
+    this->q = _ag_reader.read_string();
     if (this->flags & (1U << 0)) {
+        this->from_id = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->from_id.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->saved_peer_id = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->saved_peer_id.reset();
+    }
+    if (this->flags & (1U << 3)) {
         {
             const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
             if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -21170,461 +21719,94 @@ void messages_sendReaction::deserialize_body(mtproto::BinaryReader& _ag_reader) 
             for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
                 _ag_tmp_0.push_back(deserialize_as<IReaction>(_ag_reader));
             }
-            this->reaction = std::move(_ag_tmp_0);
+            this->saved_reaction = std::move(_ag_tmp_0);
         }
     } else {
-        this->reaction.reset();
+        this->saved_reaction.reset();
     }
-}
-
-std::shared_ptr<::auragram::api::messages_sendReaction> messages_sendReaction::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_sendReaction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_sendReaction>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getAvailableReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getAvailableReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->hash);
-}
-
-void messages_getAvailableReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->hash = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_getAvailableReactions> messages_getAvailableReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getAvailableReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getAvailableReactions>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_readReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_readReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->saved_peer_id.has_value()) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_readReactions::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (this->top_msg_id.has_value()) {
-        _ag_writer.write_int32(*this->top_msg_id);
-    }
-    if (this->saved_peer_id.has_value()) {
-        if (!(*this->saved_peer_id)) {
-            throw std::invalid_argument("messages_readReactions::saved_peer_id must not be null");
-        }
-        (*this->saved_peer_id)->serialize(_ag_writer);
-    }
-}
-
-void messages_readReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    if (this->flags & (1U << 0)) {
+    if (this->flags & (1U << 1)) {
         this->top_msg_id = _ag_reader.read_int32();
     } else {
         this->top_msg_id.reset();
     }
-    if (this->flags & (1U << 1)) {
-        this->saved_peer_id = deserialize_as<IInputPeer>(_ag_reader);
-    } else {
-        this->saved_peer_id.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_readReactions> messages_readReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_readReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_readReactions>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_toggleBotInAttachMenu::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_toggleBotInAttachMenu::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->write_allowed) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->bot)) {
-        throw std::invalid_argument("messages_toggleBotInAttachMenu::bot must not be null");
-    }
-    (this->bot)->serialize(_ag_writer);
-    _ag_writer.write_bool(this->enabled);
-}
-
-void messages_toggleBotInAttachMenu::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->write_allowed = (this->flags & (1U << 0)) != 0;
-    this->bot = deserialize_as<IInputUser>(_ag_reader);
-    this->enabled = _ag_reader.read_bool();
-}
-
-std::shared_ptr<::auragram::api::messages_toggleBotInAttachMenu> messages_toggleBotInAttachMenu::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_toggleBotInAttachMenu constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_toggleBotInAttachMenu>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_sendWebViewResultMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_sendWebViewResultMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->bot_query_id);
-    if (!(this->result)) {
-        throw std::invalid_argument("messages_sendWebViewResultMessage::result must not be null");
-    }
-    (this->result)->serialize(_ag_writer);
-}
-
-void messages_sendWebViewResultMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->bot_query_id = _ag_reader.read_string();
-    this->result = deserialize_as<IInputBotInlineResult>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_sendWebViewResultMessage> messages_sendWebViewResultMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_sendWebViewResultMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_sendWebViewResultMessage>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getCustomEmojiDocuments::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getCustomEmojiDocuments::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->document_id).size()));
-    for (const auto& _ag_item_0 : this->document_id) {
-        _ag_writer.write_int64(_ag_item_0);
-    }
-}
-
-void messages_getCustomEmojiDocuments::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int64_t> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int64());
-        }
-        this->document_id = std::move(_ag_tmp_0);
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_getCustomEmojiDocuments> messages_getCustomEmojiDocuments::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getCustomEmojiDocuments constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getCustomEmojiDocuments>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getTopReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getTopReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->limit);
-    _ag_writer.write_int64(this->hash);
-}
-
-void messages_getTopReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->limit = _ag_reader.read_int32();
-    this->hash = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::messages_getTopReactions> messages_getTopReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getTopReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getTopReactions>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_setDefaultHistoryTTL::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_setDefaultHistoryTTL::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->period);
-}
-
-void messages_setDefaultHistoryTTL::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->period = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_setDefaultHistoryTTL> messages_setDefaultHistoryTTL::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_setDefaultHistoryTTL constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_setDefaultHistoryTTL>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getEmojiStatusGroups::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getEmojiStatusGroups::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->hash);
-}
-
-void messages_getEmojiStatusGroups::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->hash = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_getEmojiStatusGroups> messages_getEmojiStatusGroups::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getEmojiStatusGroups constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getEmojiStatusGroups>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getBotApp::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getBotApp::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->app)) {
-        throw std::invalid_argument("messages_getBotApp::app must not be null");
-    }
-    (this->app)->serialize(_ag_writer);
-    _ag_writer.write_int64(this->hash);
-}
-
-void messages_getBotApp::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->app = deserialize_as<IInputBotApp>(_ag_reader);
-    this->hash = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::messages_getBotApp> messages_getBotApp::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getBotApp constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getBotApp>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getSavedDialogs::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getSavedDialogs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
-    if (this->exclude_pinned) _ag_eff_flags |= (1U << 0);
-    if (this->parent_peer.has_value()) _ag_eff_flags |= (1U << 1);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (this->parent_peer.has_value()) {
-        if (!(*this->parent_peer)) {
-            throw std::invalid_argument("messages_getSavedDialogs::parent_peer must not be null");
-        }
-        (*this->parent_peer)->serialize(_ag_writer);
-    }
-    _ag_writer.write_int32(this->offset_date);
-    _ag_writer.write_int32(this->offset_id);
-    if (!(this->offset_peer)) {
-        throw std::invalid_argument("messages_getSavedDialogs::offset_peer must not be null");
-    }
-    (this->offset_peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->limit);
-    _ag_writer.write_int64(this->hash);
-}
-
-void messages_getSavedDialogs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->exclude_pinned = (this->flags & (1U << 0)) != 0;
-    if (this->flags & (1U << 1)) {
-        this->parent_peer = deserialize_as<IInputPeer>(_ag_reader);
-    } else {
-        this->parent_peer.reset();
-    }
-    this->offset_date = _ag_reader.read_int32();
+    this->filter = deserialize_as<IMessagesFilter>(_ag_reader);
+    this->min_date = _ag_reader.read_int32();
+    this->max_date = _ag_reader.read_int32();
     this->offset_id = _ag_reader.read_int32();
-    this->offset_peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->add_offset = _ag_reader.read_int32();
     this->limit = _ag_reader.read_int32();
+    this->max_id = _ag_reader.read_int32();
+    this->min_id = _ag_reader.read_int32();
     this->hash = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::messages_getSavedDialogs> messages_getSavedDialogs::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_search> messages_search::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getSavedDialogs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_search constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getSavedDialogs>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_search>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_toggleSavedDialogPin::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_receivedMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_toggleSavedDialogPin::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->pinned) _ag_eff_flags |= (1U << 0);
+void messages_receivedMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->max_id);
+}
+
+void messages_receivedMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->max_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_receivedMessages> messages_receivedMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_receivedMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_receivedMessages>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_forwardMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_forwardMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x03fe7f60U);
+    if (this->silent) _ag_eff_flags |= (1U << 5);
+    if (this->background) _ag_eff_flags |= (1U << 6);
+    if (this->with_my_score) _ag_eff_flags |= (1U << 8);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 9);
+    if (this->schedule_date.has_value()) _ag_eff_flags |= (1U << 10);
+    if (this->drop_author) _ag_eff_flags |= (1U << 11);
+    if (this->drop_media_captions) _ag_eff_flags |= (1U << 12);
+    if (this->send_as.has_value()) _ag_eff_flags |= (1U << 13);
+    if (this->noforwards) _ag_eff_flags |= (1U << 14);
+    if (this->quick_reply_shortcut.has_value()) _ag_eff_flags |= (1U << 17);
+    if (this->effect.has_value()) _ag_eff_flags |= (1U << 18);
+    if (this->allow_paid_floodskip) _ag_eff_flags |= (1U << 19);
+    if (this->video_timestamp.has_value()) _ag_eff_flags |= (1U << 20);
+    if (this->allow_paid_stars.has_value()) _ag_eff_flags |= (1U << 21);
+    if (this->reply_to.has_value()) _ag_eff_flags |= (1U << 22);
+    if (this->suggested_post.has_value()) _ag_eff_flags |= (1U << 23);
+    if (this->schedule_repeat_period.has_value()) _ag_eff_flags |= (1U << 24);
+    if (this->from_ephemeral) _ag_eff_flags |= (1U << 25);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_toggleSavedDialogPin::peer must not be null");
+    if (!(this->from_peer)) {
+        throw std::invalid_argument("messages_forwardMessages::from_peer must not be null");
     }
-    (this->peer)->serialize(_ag_writer);
-}
-
-void messages_toggleSavedDialogPin::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->pinned = (this->flags & (1U << 0)) != 0;
-    this->peer = deserialize_as<IInputDialogPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_toggleSavedDialogPin> messages_toggleSavedDialogPin::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_toggleSavedDialogPin constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_toggleSavedDialogPin>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getDefaultTagReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getDefaultTagReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int64(this->hash);
-}
-
-void messages_getDefaultTagReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->hash = _ag_reader.read_int64();
-}
-
-std::shared_ptr<::auragram::api::messages_getDefaultTagReactions> messages_getDefaultTagReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getDefaultTagReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getDefaultTagReactions>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_checkQuickReplyShortcut::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_checkQuickReplyShortcut::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->shortcut);
-}
-
-void messages_checkQuickReplyShortcut::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->shortcut = _ag_reader.read_string();
-}
-
-std::shared_ptr<::auragram::api::messages_checkQuickReplyShortcut> messages_checkQuickReplyShortcut::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_checkQuickReplyShortcut constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_checkQuickReplyShortcut>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_sendQuickReplyMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_sendQuickReplyMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_sendQuickReplyMessages::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->shortcut_id);
+    (this->from_peer)->serialize(_ag_writer);
     _ag_writer.write_uint32(0x1cb5c415U);
     _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
     for (const auto& _ag_item_0 : this->id) {
@@ -21635,11 +21817,65 @@ void messages_sendQuickReplyMessages::serialize_body(mtproto::BinaryWriter& _ag_
     for (const auto& _ag_item_0 : this->random_id) {
         _ag_writer.write_int64(_ag_item_0);
     }
+    if (!(this->to_peer)) {
+        throw std::invalid_argument("messages_forwardMessages::to_peer must not be null");
+    }
+    (this->to_peer)->serialize(_ag_writer);
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
+    }
+    if (this->reply_to.has_value()) {
+        if (!(*this->reply_to)) {
+            throw std::invalid_argument("messages_forwardMessages::reply_to must not be null");
+        }
+        (*this->reply_to)->serialize(_ag_writer);
+    }
+    if (this->schedule_date.has_value()) {
+        _ag_writer.write_int32(*this->schedule_date);
+    }
+    if (this->schedule_repeat_period.has_value()) {
+        _ag_writer.write_int32(*this->schedule_repeat_period);
+    }
+    if (this->send_as.has_value()) {
+        if (!(*this->send_as)) {
+            throw std::invalid_argument("messages_forwardMessages::send_as must not be null");
+        }
+        (*this->send_as)->serialize(_ag_writer);
+    }
+    if (this->quick_reply_shortcut.has_value()) {
+        if (!(*this->quick_reply_shortcut)) {
+            throw std::invalid_argument("messages_forwardMessages::quick_reply_shortcut must not be null");
+        }
+        (*this->quick_reply_shortcut)->serialize(_ag_writer);
+    }
+    if (this->effect.has_value()) {
+        _ag_writer.write_int64(*this->effect);
+    }
+    if (this->video_timestamp.has_value()) {
+        _ag_writer.write_int32(*this->video_timestamp);
+    }
+    if (this->allow_paid_stars.has_value()) {
+        _ag_writer.write_int64(*this->allow_paid_stars);
+    }
+    if (this->suggested_post.has_value()) {
+        if (!(*this->suggested_post)) {
+            throw std::invalid_argument("messages_forwardMessages::suggested_post must not be null");
+        }
+        (*this->suggested_post)->serialize(_ag_writer);
+    }
 }
 
-void messages_sendQuickReplyMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->shortcut_id = _ag_reader.read_int32();
+void messages_forwardMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->silent = (this->flags & (1U << 5)) != 0;
+    this->background = (this->flags & (1U << 6)) != 0;
+    this->with_my_score = (this->flags & (1U << 8)) != 0;
+    this->drop_author = (this->flags & (1U << 11)) != 0;
+    this->drop_media_captions = (this->flags & (1U << 12)) != 0;
+    this->noforwards = (this->flags & (1U << 14)) != 0;
+    this->allow_paid_floodskip = (this->flags & (1U << 19)) != 0;
+    this->from_ephemeral = (this->flags & (1U << 25)) != 0;
+    this->from_peer = deserialize_as<IInputPeer>(_ag_reader);
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
@@ -21664,166 +21900,935 @@ void messages_sendQuickReplyMessages::deserialize_body(mtproto::BinaryReader& _a
         }
         this->random_id = std::move(_ag_tmp_0);
     }
+    this->to_peer = deserialize_as<IInputPeer>(_ag_reader);
+    if (this->flags & (1U << 9)) {
+        this->top_msg_id = _ag_reader.read_int32();
+    } else {
+        this->top_msg_id.reset();
+    }
+    if (this->flags & (1U << 22)) {
+        this->reply_to = deserialize_as<IInputReplyTo>(_ag_reader);
+    } else {
+        this->reply_to.reset();
+    }
+    if (this->flags & (1U << 10)) {
+        this->schedule_date = _ag_reader.read_int32();
+    } else {
+        this->schedule_date.reset();
+    }
+    if (this->flags & (1U << 24)) {
+        this->schedule_repeat_period = _ag_reader.read_int32();
+    } else {
+        this->schedule_repeat_period.reset();
+    }
+    if (this->flags & (1U << 13)) {
+        this->send_as = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->send_as.reset();
+    }
+    if (this->flags & (1U << 17)) {
+        this->quick_reply_shortcut = deserialize_as<IInputQuickReplyShortcut>(_ag_reader);
+    } else {
+        this->quick_reply_shortcut.reset();
+    }
+    if (this->flags & (1U << 18)) {
+        this->effect = _ag_reader.read_int64();
+    } else {
+        this->effect.reset();
+    }
+    if (this->flags & (1U << 20)) {
+        this->video_timestamp = _ag_reader.read_int32();
+    } else {
+        this->video_timestamp.reset();
+    }
+    if (this->flags & (1U << 21)) {
+        this->allow_paid_stars = _ag_reader.read_int64();
+    } else {
+        this->allow_paid_stars.reset();
+    }
+    if (this->flags & (1U << 23)) {
+        this->suggested_post = deserialize_as<ISuggestedPost>(_ag_reader);
+    } else {
+        this->suggested_post.reset();
+    }
 }
 
-std::shared_ptr<::auragram::api::messages_sendQuickReplyMessages> messages_sendQuickReplyMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_forwardMessages> messages_forwardMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_sendQuickReplyMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_forwardMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_sendQuickReplyMessages>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_forwardMessages>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_getEmojiStickerGroups::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_getChats::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_getEmojiStickerGroups::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_int32(this->hash);
-}
-
-void messages_getEmojiStickerGroups::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->hash = _ag_reader.read_int32();
-}
-
-std::shared_ptr<::auragram::api::messages_getEmojiStickerGroups> messages_getEmojiStickerGroups::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getEmojiStickerGroups constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getEmojiStickerGroups>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_getFactCheck::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_getFactCheck::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_getFactCheck::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
+void messages_getChats::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->msg_id).size()));
-    for (const auto& _ag_item_0 : this->msg_id) {
-        _ag_writer.write_int32(_ag_item_0);
+    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
+    for (const auto& _ag_item_0 : this->id) {
+        _ag_writer.write_int64(_ag_item_0);
     }
 }
 
-void messages_getFactCheck::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+void messages_getChats::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
         const int32_t _ag_count_0 = _ag_reader.read_int32();
         if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<int32_t> _ag_tmp_0;
+        std::vector<int64_t> _ag_tmp_0;
         _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(_ag_reader.read_int32());
+            _ag_tmp_0.push_back(_ag_reader.read_int64());
         }
-        this->msg_id = std::move(_ag_tmp_0);
+        this->id = std::move(_ag_tmp_0);
     }
 }
 
-std::shared_ptr<::auragram::api::messages_getFactCheck> messages_getFactCheck::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_getChats> messages_getChats::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getFactCheck constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_getChats constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getFactCheck>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getChats>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_getPaidReactionPrivacy::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_addChatUser::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_getPaidReactionPrivacy::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
+void messages_addChatUser::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->chat_id);
+    if (!(this->user_id)) {
+        throw std::invalid_argument("messages_addChatUser::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->fwd_limit);
 }
 
-void messages_getPaidReactionPrivacy::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
+void messages_addChatUser::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->chat_id = _ag_reader.read_int64();
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->fwd_limit = _ag_reader.read_int32();
 }
 
-std::shared_ptr<::auragram::api::messages_getPaidReactionPrivacy> messages_getPaidReactionPrivacy::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_addChatUser> messages_addChatUser::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getPaidReactionPrivacy constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_addChatUser constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getPaidReactionPrivacy>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_addChatUser>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_getSponsoredMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_requestEncryption::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_getSponsoredMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->msg_id.has_value()) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
+void messages_requestEncryption::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->user_id)) {
+        throw std::invalid_argument("messages_requestEncryption::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->random_id);
+    _ag_writer.write_bytes(this->g_a);
+}
+
+void messages_requestEncryption::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->random_id = _ag_reader.read_int32();
+    this->g_a = _ag_reader.read_bytes();
+}
+
+std::shared_ptr<::auragram::api::messages_requestEncryption> messages_requestEncryption::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_requestEncryption constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_requestEncryption>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_readEncryptedHistory::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_readEncryptedHistory::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->peer)) {
-        throw std::invalid_argument("messages_getSponsoredMessages::peer must not be null");
+        throw std::invalid_argument("messages_readEncryptedHistory::peer must not be null");
     }
     (this->peer)->serialize(_ag_writer);
-    if (this->msg_id.has_value()) {
-        _ag_writer.write_int32(*this->msg_id);
+    _ag_writer.write_int32(this->max_date);
+}
+
+void messages_readEncryptedHistory::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputEncryptedChat>(_ag_reader);
+    this->max_date = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_readEncryptedHistory> messages_readEncryptedHistory::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_readEncryptedHistory constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_readEncryptedHistory>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_receivedQueue::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_receivedQueue::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->max_qts);
+}
+
+void messages_receivedQueue::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->max_qts = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_receivedQueue> messages_receivedQueue::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_receivedQueue constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_receivedQueue>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getAllStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getAllStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->hash);
+}
+
+void messages_getAllStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->hash = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::messages_getAllStickers> messages_getAllStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getAllStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getAllStickers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_importChatInvite::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_importChatInvite::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->hash);
+}
+
+void messages_importChatInvite::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->hash = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messages_importChatInvite> messages_importChatInvite::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_importChatInvite constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_importChatInvite>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_startBot::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_startBot::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->bot)) {
+        throw std::invalid_argument("messages_startBot::bot must not be null");
+    }
+    (this->bot)->serialize(_ag_writer);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_startBot::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int64(this->random_id);
+    _ag_writer.write_string(this->start_param);
+}
+
+void messages_startBot::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->bot = deserialize_as<IInputUser>(_ag_reader);
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->random_id = _ag_reader.read_int64();
+    this->start_param = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messages_startBot> messages_startBot::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_startBot constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_startBot>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_searchGlobal::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_searchGlobal::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000001fU);
+    if (this->folder_id.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->broadcasts_only) _ag_eff_flags |= (1U << 1);
+    if (this->groups_only) _ag_eff_flags |= (1U << 2);
+    if (this->users_only) _ag_eff_flags |= (1U << 3);
+    if (this->community.has_value()) _ag_eff_flags |= (1U << 4);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->folder_id.has_value()) {
+        _ag_writer.write_int32(*this->folder_id);
+    }
+    if (this->community.has_value()) {
+        if (!(*this->community)) {
+            throw std::invalid_argument("messages_searchGlobal::community must not be null");
+        }
+        (*this->community)->serialize(_ag_writer);
+    }
+    _ag_writer.write_string(this->q);
+    if (!(this->filter)) {
+        throw std::invalid_argument("messages_searchGlobal::filter must not be null");
+    }
+    (this->filter)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->min_date);
+    _ag_writer.write_int32(this->max_date);
+    _ag_writer.write_int32(this->offset_rate);
+    if (!(this->offset_peer)) {
+        throw std::invalid_argument("messages_searchGlobal::offset_peer must not be null");
+    }
+    (this->offset_peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->offset_id);
+    _ag_writer.write_int32(this->limit);
+}
+
+void messages_searchGlobal::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->broadcasts_only = (this->flags & (1U << 1)) != 0;
+    this->groups_only = (this->flags & (1U << 2)) != 0;
+    this->users_only = (this->flags & (1U << 3)) != 0;
+    if (this->flags & (1U << 0)) {
+        this->folder_id = _ag_reader.read_int32();
+    } else {
+        this->folder_id.reset();
+    }
+    if (this->flags & (1U << 4)) {
+        this->community = deserialize_as<IInputChannel>(_ag_reader);
+    } else {
+        this->community.reset();
+    }
+    this->q = _ag_reader.read_string();
+    this->filter = deserialize_as<IMessagesFilter>(_ag_reader);
+    this->min_date = _ag_reader.read_int32();
+    this->max_date = _ag_reader.read_int32();
+    this->offset_rate = _ag_reader.read_int32();
+    this->offset_peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->offset_id = _ag_reader.read_int32();
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_searchGlobal> messages_searchGlobal::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_searchGlobal constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_searchGlobal>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_saveGif::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_saveGif::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->id)) {
+        throw std::invalid_argument("messages_saveGif::id must not be null");
+    }
+    (this->id)->serialize(_ag_writer);
+    _ag_writer.write_bool(this->unsave);
+}
+
+void messages_saveGif::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->id = deserialize_as<IInputDocument>(_ag_reader);
+    this->unsave = _ag_reader.read_bool();
+}
+
+std::shared_ptr<::auragram::api::messages_saveGif> messages_saveGif::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_saveGif constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_saveGif>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getMessageEditData::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getMessageEditData::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getMessageEditData::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->id);
+}
+
+void messages_getMessageEditData::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getMessageEditData> messages_getMessageEditData::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getMessageEditData constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getMessageEditData>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_setBotCallbackAnswer::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_setBotCallbackAnswer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+    if (this->message.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->alert) _ag_eff_flags |= (1U << 1);
+    if (this->url.has_value()) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->query_id);
+    if (this->message.has_value()) {
+        _ag_writer.write_string(*this->message);
+    }
+    if (this->url.has_value()) {
+        _ag_writer.write_string(*this->url);
+    }
+    _ag_writer.write_int32(this->cache_time);
+}
+
+void messages_setBotCallbackAnswer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->alert = (this->flags & (1U << 1)) != 0;
+    this->query_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->message = _ag_reader.read_string();
+    } else {
+        this->message.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->url = _ag_reader.read_string();
+    } else {
+        this->url.reset();
+    }
+    this->cache_time = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_setBotCallbackAnswer> messages_setBotCallbackAnswer::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_setBotCallbackAnswer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_setBotCallbackAnswer>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getFeaturedStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getFeaturedStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->hash);
+}
+
+void messages_getFeaturedStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->hash = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::messages_getFeaturedStickers> messages_getFeaturedStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getFeaturedStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getFeaturedStickers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_clearRecentStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_clearRecentStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->attached) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+}
+
+void messages_clearRecentStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->attached = (this->flags & (1U << 0)) != 0;
+}
+
+std::shared_ptr<::auragram::api::messages_clearRecentStickers> messages_clearRecentStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_clearRecentStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_clearRecentStickers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_setGameScore::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_setGameScore::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->edit_message) _ag_eff_flags |= (1U << 0);
+    if (this->force) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_setGameScore::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->id);
+    if (!(this->user_id)) {
+        throw std::invalid_argument("messages_setGameScore::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->score);
+}
+
+void messages_setGameScore::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->edit_message = (this->flags & (1U << 0)) != 0;
+    this->force = (this->flags & (1U << 1)) != 0;
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->id = _ag_reader.read_int32();
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->score = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_setGameScore> messages_setGameScore::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_setGameScore constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_setGameScore>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getCommonChats::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getCommonChats::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->user_id)) {
+        throw std::invalid_argument("messages_getCommonChats::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+    _ag_writer.write_int64(this->max_id);
+    _ag_writer.write_int32(this->limit);
+}
+
+void messages_getCommonChats::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->max_id = _ag_reader.read_int64();
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getCommonChats> messages_getCommonChats::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getCommonChats constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getCommonChats>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getPinnedDialogs::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getPinnedDialogs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->folder_id);
+}
+
+void messages_getPinnedDialogs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->folder_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getPinnedDialogs> messages_getPinnedDialogs::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getPinnedDialogs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getPinnedDialogs>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_sendScreenshotNotification::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_sendScreenshotNotification::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_sendScreenshotNotification::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (!(this->reply_to)) {
+        throw std::invalid_argument("messages_sendScreenshotNotification::reply_to must not be null");
+    }
+    (this->reply_to)->serialize(_ag_writer);
+    _ag_writer.write_int64(this->random_id);
+}
+
+void messages_sendScreenshotNotification::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->reply_to = deserialize_as<IInputReplyTo>(_ag_reader);
+    this->random_id = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::messages_sendScreenshotNotification> messages_sendScreenshotNotification::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_sendScreenshotNotification constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_sendScreenshotNotification>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_readMentions::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_readMentions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_readMentions::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
     }
 }
 
-void messages_getSponsoredMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messages_readMentions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
     this->peer = deserialize_as<IInputPeer>(_ag_reader);
     if (this->flags & (1U << 0)) {
+        this->top_msg_id = _ag_reader.read_int32();
+    } else {
+        this->top_msg_id.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_readMentions> messages_readMentions::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_readMentions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_readMentions>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_searchStickerSets::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_searchStickerSets::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->exclude_featured) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->q);
+    _ag_writer.write_int64(this->hash);
+}
+
+void messages_searchStickerSets::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->exclude_featured = (this->flags & (1U << 0)) != 0;
+    this->q = _ag_reader.read_string();
+    this->hash = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::messages_searchStickerSets> messages_searchStickerSets::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_searchStickerSets constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_searchStickerSets>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_clearAllDrafts::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_clearAllDrafts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void messages_clearAllDrafts::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::messages_clearAllDrafts> messages_clearAllDrafts::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_clearAllDrafts constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_clearAllDrafts>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getOnlines::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getOnlines::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getOnlines::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+}
+
+void messages_getOnlines::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_getOnlines> messages_getOnlines::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getOnlines constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getOnlines>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getEmojiKeywordsDifference::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getEmojiKeywordsDifference::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->lang_code);
+    _ag_writer.write_int32(this->from_version);
+}
+
+void messages_getEmojiKeywordsDifference::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->lang_code = _ag_reader.read_string();
+    this->from_version = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getEmojiKeywordsDifference> messages_getEmojiKeywordsDifference::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getEmojiKeywordsDifference constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getEmojiKeywordsDifference>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_requestUrlAuth::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_requestUrlAuth::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000eU);
+    if (this->peer.has_value() || this->msg_id.has_value() || this->button_id.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->url.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->in_app_origin.has_value()) _ag_eff_flags |= (1U << 3);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->peer.has_value()) {
+            if (!(*this->peer)) {
+                throw std::invalid_argument("messages_requestUrlAuth::peer must not be null");
+            }
+            (*this->peer)->serialize(_ag_writer);
+        } else {
+            throw std::invalid_argument("messages_requestUrlAuth::peer must be set when shared flag bit is active");
+        }
+    }
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->msg_id.has_value()) {
+            _ag_writer.write_int32(*this->msg_id);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (_ag_eff_flags & (1U << 1)) {
+        if (this->button_id.has_value()) {
+            _ag_writer.write_int32(*this->button_id);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (this->url.has_value()) {
+        _ag_writer.write_string(*this->url);
+    }
+    if (this->in_app_origin.has_value()) {
+        _ag_writer.write_string(*this->in_app_origin);
+    }
+}
+
+void messages_requestUrlAuth::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 1)) {
+        this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->peer.reset();
+    }
+    if (this->flags & (1U << 1)) {
         this->msg_id = _ag_reader.read_int32();
     } else {
         this->msg_id.reset();
     }
+    if (this->flags & (1U << 1)) {
+        this->button_id = _ag_reader.read_int32();
+    } else {
+        this->button_id.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->url = _ag_reader.read_string();
+    } else {
+        this->url.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->in_app_origin = _ag_reader.read_string();
+    } else {
+        this->in_app_origin.reset();
+    }
 }
 
-std::shared_ptr<::auragram::api::messages_getSponsoredMessages> messages_getSponsoredMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_requestUrlAuth> messages_requestUrlAuth::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getSponsoredMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_requestUrlAuth constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getSponsoredMessages>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_requestUrlAuth>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_reportMessagesDelivery::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_getScheduledMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_reportMessagesDelivery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->push) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
+void messages_getScheduledMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->peer)) {
-        throw std::invalid_argument("messages_reportMessagesDelivery::peer must not be null");
+        throw std::invalid_argument("messages_getScheduledMessages::peer must not be null");
     }
     (this->peer)->serialize(_ag_writer);
     _ag_writer.write_uint32(0x1cb5c415U);
@@ -21833,9 +22838,7 @@ void messages_reportMessagesDelivery::serialize_body(mtproto::BinaryWriter& _ag_
     }
 }
 
-void messages_reportMessagesDelivery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->push = (this->flags & (1U << 0)) != 0;
+void messages_getScheduledMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->peer = deserialize_as<IInputPeer>(_ag_reader);
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
@@ -21851,375 +22854,922 @@ void messages_reportMessagesDelivery::deserialize_body(mtproto::BinaryReader& _a
     }
 }
 
-std::shared_ptr<::auragram::api::messages_reportMessagesDelivery> messages_reportMessagesDelivery::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_getScheduledMessages> messages_getScheduledMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_reportMessagesDelivery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_getScheduledMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_reportMessagesDelivery>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getScheduledMessages>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_appendTodoList::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_toggleStickerSets::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_appendTodoList::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_appendTodoList::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->msg_id);
+void messages_toggleStickerSets::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
+    if (this->uninstall) _ag_eff_flags |= (1U << 0);
+    if (this->archive) _ag_eff_flags |= (1U << 1);
+    if (this->unarchive) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
     _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->list).size()));
-    for (const auto& _ag_item_0 : this->list) {
+    _ag_writer.write_int32(static_cast<int32_t>((this->stickersets).size()));
+    for (const auto& _ag_item_0 : this->stickersets) {
         if (!(_ag_item_0)) {
-            throw std::invalid_argument("messages_appendTodoList::list element must not be null");
+            throw std::invalid_argument("messages_toggleStickerSets::stickersets element must not be null");
         }
         (_ag_item_0)->serialize(_ag_writer);
     }
 }
 
-void messages_appendTodoList::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->msg_id = _ag_reader.read_int32();
+void messages_toggleStickerSets::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->uninstall = (this->flags & (1U << 0)) != 0;
+    this->archive = (this->flags & (1U << 1)) != 0;
+    this->unarchive = (this->flags & (1U << 2)) != 0;
     {
         const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
         if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
         const int32_t _ag_count_0 = _ag_reader.read_int32();
         if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<ITodoItem>> _ag_tmp_0;
+        std::vector<std::shared_ptr<IInputStickerSet>> _ag_tmp_0;
         _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
         for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<ITodoItem>(_ag_reader));
+            _ag_tmp_0.push_back(deserialize_as<IInputStickerSet>(_ag_reader));
         }
-        this->list = std::move(_ag_tmp_0);
+        this->stickersets = std::move(_ag_tmp_0);
     }
 }
 
-std::shared_ptr<::auragram::api::messages_appendTodoList> messages_appendTodoList::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_toggleStickerSets> messages_toggleStickerSets::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_appendTodoList constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_toggleStickerSets constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_appendTodoList>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_toggleStickerSets>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_editForumTopic::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_updateDialogFiltersOrder::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_editForumTopic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
-    if (this->title.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->icon_emoji_id.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->closed.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->hidden.has_value()) _ag_eff_flags |= (1U << 3);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_editForumTopic::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->topic_id);
-    if (this->title.has_value()) {
-        _ag_writer.write_string(*this->title);
-    }
-    if (this->icon_emoji_id.has_value()) {
-        _ag_writer.write_int64(*this->icon_emoji_id);
-    }
-    if (this->closed.has_value()) {
-        _ag_writer.write_bool(*this->closed);
-    }
-    if (this->hidden.has_value()) {
-        _ag_writer.write_bool(*this->hidden);
+void messages_updateDialogFiltersOrder::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->order).size()));
+    for (const auto& _ag_item_0 : this->order) {
+        _ag_writer.write_int32(_ag_item_0);
     }
 }
 
-void messages_editForumTopic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messages_updateDialogFiltersOrder::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->order = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_updateDialogFiltersOrder> messages_updateDialogFiltersOrder::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_updateDialogFiltersOrder constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_updateDialogFiltersOrder>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_readDiscussion::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_readDiscussion::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_readDiscussion::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+    _ag_writer.write_int32(this->read_max_id);
+}
+
+void messages_readDiscussion::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+    this->read_max_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_readDiscussion> messages_readDiscussion::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_readDiscussion constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_readDiscussion>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_checkHistoryImport::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_checkHistoryImport::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->import_head);
+}
+
+void messages_checkHistoryImport::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->import_head = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messages_checkHistoryImport> messages_checkHistoryImport::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_checkHistoryImport constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_checkHistoryImport>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getExportedChatInvites::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getExportedChatInvites::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000cU);
+    if (this->offset_date.has_value() || this->offset_link.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->revoked) _ag_eff_flags |= (1U << 3);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getExportedChatInvites::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (!(this->admin_id)) {
+        throw std::invalid_argument("messages_getExportedChatInvites::admin_id must not be null");
+    }
+    (this->admin_id)->serialize(_ag_writer);
+    if (_ag_eff_flags & (1U << 2)) {
+        if (this->offset_date.has_value()) {
+            _ag_writer.write_int32(*this->offset_date);
+        } else {
+            _ag_writer.write_int32(0);
+        }
+    }
+    if (_ag_eff_flags & (1U << 2)) {
+        if (this->offset_link.has_value()) {
+            _ag_writer.write_string(*this->offset_link);
+        } else {
+            _ag_writer.write_string(std::string{});
+        }
+    }
+    _ag_writer.write_int32(this->limit);
+}
+
+void messages_getExportedChatInvites::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->revoked = (this->flags & (1U << 3)) != 0;
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->admin_id = deserialize_as<IInputUser>(_ag_reader);
+    if (this->flags & (1U << 2)) {
+        this->offset_date = _ag_reader.read_int32();
+    } else {
+        this->offset_date.reset();
+    }
+    if (this->flags & (1U << 2)) {
+        this->offset_link = _ag_reader.read_string();
+    } else {
+        this->offset_link.reset();
+    }
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getExportedChatInvites> messages_getExportedChatInvites::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getExportedChatInvites constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getExportedChatInvites>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_deleteExportedChatInvite::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_deleteExportedChatInvite::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_deleteExportedChatInvite::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_string(this->link);
+}
+
+void messages_deleteExportedChatInvite::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->link = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messages_deleteExportedChatInvite> messages_deleteExportedChatInvite::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_deleteExportedChatInvite constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_deleteExportedChatInvite>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_checkHistoryImportPeer::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_checkHistoryImportPeer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_checkHistoryImportPeer::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+}
+
+void messages_checkHistoryImportPeer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_checkHistoryImportPeer> messages_checkHistoryImportPeer::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_checkHistoryImportPeer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_checkHistoryImportPeer>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getSearchResultsPositions::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getSearchResultsPositions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000004U);
+    if (this->saved_peer_id.has_value()) _ag_eff_flags |= (1U << 2);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getSearchResultsPositions::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (this->saved_peer_id.has_value()) {
+        if (!(*this->saved_peer_id)) {
+            throw std::invalid_argument("messages_getSearchResultsPositions::saved_peer_id must not be null");
+        }
+        (*this->saved_peer_id)->serialize(_ag_writer);
+    }
+    if (!(this->filter)) {
+        throw std::invalid_argument("messages_getSearchResultsPositions::filter must not be null");
+    }
+    (this->filter)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->offset_id);
+    _ag_writer.write_int32(this->limit);
+}
+
+void messages_getSearchResultsPositions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
     this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->topic_id = _ag_reader.read_int32();
+    if (this->flags & (1U << 2)) {
+        this->saved_peer_id = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->saved_peer_id.reset();
+    }
+    this->filter = deserialize_as<IMessagesFilter>(_ag_reader);
+    this->offset_id = _ag_reader.read_int32();
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getSearchResultsPositions> messages_getSearchResultsPositions::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getSearchResultsPositions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getSearchResultsPositions>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_saveDefaultSendAs::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_saveDefaultSendAs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_saveDefaultSendAs::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (!(this->send_as)) {
+        throw std::invalid_argument("messages_saveDefaultSendAs::send_as must not be null");
+    }
+    (this->send_as)->serialize(_ag_writer);
+}
+
+void messages_saveDefaultSendAs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->send_as = deserialize_as<IInputPeer>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_saveDefaultSendAs> messages_saveDefaultSendAs::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_saveDefaultSendAs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_saveDefaultSendAs>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_setChatAvailableReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_setChatAvailableReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->reactions_limit.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->paid_enabled.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_setChatAvailableReactions::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (!(this->available_reactions)) {
+        throw std::invalid_argument("messages_setChatAvailableReactions::available_reactions must not be null");
+    }
+    (this->available_reactions)->serialize(_ag_writer);
+    if (this->reactions_limit.has_value()) {
+        _ag_writer.write_int32(*this->reactions_limit);
+    }
+    if (this->paid_enabled.has_value()) {
+        _ag_writer.write_bool(*this->paid_enabled);
+    }
+}
+
+void messages_setChatAvailableReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->available_reactions = deserialize_as<IChatReactions>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        this->reactions_limit = _ag_reader.read_int32();
+    } else {
+        this->reactions_limit.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->paid_enabled = _ag_reader.read_bool();
+    } else {
+        this->paid_enabled.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_setChatAvailableReactions> messages_setChatAvailableReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_setChatAvailableReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_setChatAvailableReactions>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getUnreadReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getUnreadReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->top_msg_id.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->saved_peer_id.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getUnreadReactions::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (this->top_msg_id.has_value()) {
+        _ag_writer.write_int32(*this->top_msg_id);
+    }
+    if (this->saved_peer_id.has_value()) {
+        if (!(*this->saved_peer_id)) {
+            throw std::invalid_argument("messages_getUnreadReactions::saved_peer_id must not be null");
+        }
+        (*this->saved_peer_id)->serialize(_ag_writer);
+    }
+    _ag_writer.write_int32(this->offset_id);
+    _ag_writer.write_int32(this->add_offset);
+    _ag_writer.write_int32(this->limit);
+    _ag_writer.write_int32(this->max_id);
+    _ag_writer.write_int32(this->min_id);
+}
+
+void messages_getUnreadReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        this->top_msg_id = _ag_reader.read_int32();
+    } else {
+        this->top_msg_id.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->saved_peer_id = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->saved_peer_id.reset();
+    }
+    this->offset_id = _ag_reader.read_int32();
+    this->add_offset = _ag_reader.read_int32();
+    this->limit = _ag_reader.read_int32();
+    this->max_id = _ag_reader.read_int32();
+    this->min_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getUnreadReactions> messages_getUnreadReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getUnreadReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getUnreadReactions>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getAttachMenuBot::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getAttachMenuBot::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->bot)) {
+        throw std::invalid_argument("messages_getAttachMenuBot::bot must not be null");
+    }
+    (this->bot)->serialize(_ag_writer);
+}
+
+void messages_getAttachMenuBot::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->bot = deserialize_as<IInputUser>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_getAttachMenuBot> messages_getAttachMenuBot::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getAttachMenuBot constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getAttachMenuBot>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_requestSimpleWebView::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_requestSimpleWebView::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000019fU);
+    if (this->theme_params.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->from_switch_webview) _ag_eff_flags |= (1U << 1);
+    if (this->from_side_menu) _ag_eff_flags |= (1U << 2);
+    if (this->url.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->start_param.has_value()) _ag_eff_flags |= (1U << 4);
+    if (this->compact) _ag_eff_flags |= (1U << 7);
+    if (this->fullscreen) _ag_eff_flags |= (1U << 8);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->bot)) {
+        throw std::invalid_argument("messages_requestSimpleWebView::bot must not be null");
+    }
+    (this->bot)->serialize(_ag_writer);
+    if (this->url.has_value()) {
+        _ag_writer.write_string(*this->url);
+    }
+    if (this->start_param.has_value()) {
+        _ag_writer.write_string(*this->start_param);
+    }
+    if (this->theme_params.has_value()) {
+        if (!(*this->theme_params)) {
+            throw std::invalid_argument("messages_requestSimpleWebView::theme_params must not be null");
+        }
+        (*this->theme_params)->serialize(_ag_writer);
+    }
+    _ag_writer.write_string(this->platform);
+}
+
+void messages_requestSimpleWebView::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->from_switch_webview = (this->flags & (1U << 1)) != 0;
+    this->from_side_menu = (this->flags & (1U << 2)) != 0;
+    this->compact = (this->flags & (1U << 7)) != 0;
+    this->fullscreen = (this->flags & (1U << 8)) != 0;
+    this->bot = deserialize_as<IInputUser>(_ag_reader);
+    if (this->flags & (1U << 3)) {
+        this->url = _ag_reader.read_string();
+    } else {
+        this->url.reset();
+    }
+    if (this->flags & (1U << 4)) {
+        this->start_param = _ag_reader.read_string();
+    } else {
+        this->start_param.reset();
+    }
+    if (this->flags & (1U << 0)) {
+        this->theme_params = deserialize_as<IDataJSON>(_ag_reader);
+    } else {
+        this->theme_params.reset();
+    }
+    this->platform = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messages_requestSimpleWebView> messages_requestSimpleWebView::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_requestSimpleWebView constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_requestSimpleWebView>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_rateTranscribedAudio::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_rateTranscribedAudio::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_rateTranscribedAudio::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+    _ag_writer.write_int64(this->transcription_id);
+    _ag_writer.write_bool(this->good);
+}
+
+void messages_rateTranscribedAudio::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+    this->transcription_id = _ag_reader.read_int64();
+    this->good = _ag_reader.read_bool();
+}
+
+std::shared_ptr<::auragram::api::messages_rateTranscribedAudio> messages_rateTranscribedAudio::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_rateTranscribedAudio constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_rateTranscribedAudio>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_reportReaction::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_reportReaction::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_reportReaction::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->id);
+    if (!(this->reaction_peer)) {
+        throw std::invalid_argument("messages_reportReaction::reaction_peer must not be null");
+    }
+    (this->reaction_peer)->serialize(_ag_writer);
+}
+
+void messages_reportReaction::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->id = _ag_reader.read_int32();
+    this->reaction_peer = deserialize_as<IInputPeer>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_reportReaction> messages_reportReaction::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_reportReaction constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_reportReaction>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getExtendedMedia::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getExtendedMedia::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getExtendedMedia::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
+    for (const auto& _ag_item_0 : this->id) {
+        _ag_writer.write_int32(_ag_item_0);
+    }
+}
+
+void messages_getExtendedMedia::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->id = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_getExtendedMedia> messages_getExtendedMedia::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getExtendedMedia constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getExtendedMedia>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getEmojiGroups::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getEmojiGroups::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int32(this->hash);
+}
+
+void messages_getEmojiGroups::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->hash = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getEmojiGroups> messages_getEmojiGroups::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getEmojiGroups constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getEmojiGroups>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_togglePeerTranslations::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_togglePeerTranslations::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->disabled) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_togglePeerTranslations::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+}
+
+void messages_togglePeerTranslations::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->disabled = (this->flags & (1U << 0)) != 0;
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_togglePeerTranslations> messages_togglePeerTranslations::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_togglePeerTranslations constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_togglePeerTranslations>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_searchEmojiStickerSets::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_searchEmojiStickerSets::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->exclude_featured) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->q);
+    _ag_writer.write_int64(this->hash);
+}
+
+void messages_searchEmojiStickerSets::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->exclude_featured = (this->flags & (1U << 0)) != 0;
+    this->q = _ag_reader.read_string();
+    this->hash = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::messages_searchEmojiStickerSets> messages_searchEmojiStickerSets::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_searchEmojiStickerSets constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_searchEmojiStickerSets>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getPinnedSavedDialogs::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getPinnedSavedDialogs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void messages_getPinnedSavedDialogs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::messages_getPinnedSavedDialogs> messages_getPinnedSavedDialogs::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getPinnedSavedDialogs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getPinnedSavedDialogs>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_updateSavedReactionTag::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_updateSavedReactionTag::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->title.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->reaction)) {
+        throw std::invalid_argument("messages_updateSavedReactionTag::reaction must not be null");
+    }
+    (this->reaction)->serialize(_ag_writer);
+    if (this->title.has_value()) {
+        _ag_writer.write_string(*this->title);
+    }
+}
+
+void messages_updateSavedReactionTag::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->reaction = deserialize_as<IReaction>(_ag_reader);
     if (this->flags & (1U << 0)) {
         this->title = _ag_reader.read_string();
     } else {
         this->title.reset();
     }
-    if (this->flags & (1U << 1)) {
-        this->icon_emoji_id = _ag_reader.read_int64();
-    } else {
-        this->icon_emoji_id.reset();
-    }
-    if (this->flags & (1U << 2)) {
-        this->closed = _ag_reader.read_bool();
-    } else {
-        this->closed.reset();
-    }
-    if (this->flags & (1U << 3)) {
-        this->hidden = _ag_reader.read_bool();
-    } else {
-        this->hidden.reset();
-    }
 }
 
-std::shared_ptr<::auragram::api::messages_editForumTopic> messages_editForumTopic::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_updateSavedReactionTag> messages_updateSavedReactionTag::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_editForumTopic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_updateSavedReactionTag constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_editForumTopic>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_updateSavedReactionTag>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_deleteTopicHistory::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_reorderQuickReplies::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_deleteTopicHistory::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_deleteTopicHistory::peer must not be null");
+void messages_reorderQuickReplies::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->order).size()));
+    for (const auto& _ag_item_0 : this->order) {
+        _ag_writer.write_int32(_ag_item_0);
     }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->top_msg_id);
 }
 
-void messages_deleteTopicHistory::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->top_msg_id = _ag_reader.read_int32();
+void messages_reorderQuickReplies::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->order = std::move(_ag_tmp_0);
+    }
 }
 
-std::shared_ptr<::auragram::api::messages_deleteTopicHistory> messages_deleteTopicHistory::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_reorderQuickReplies> messages_reorderQuickReplies::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_deleteTopicHistory constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_reorderQuickReplies constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_deleteTopicHistory>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_reorderQuickReplies>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void messages_getFutureChatCreatorAfterLeave::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void messages_getQuickReplyMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void messages_getFutureChatCreatorAfterLeave::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_getFutureChatCreatorAfterLeave::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-}
-
-void messages_getFutureChatCreatorAfterLeave::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_getFutureChatCreatorAfterLeave> messages_getFutureChatCreatorAfterLeave::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_getFutureChatCreatorAfterLeave constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_getFutureChatCreatorAfterLeave>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_composeMessageWithAI::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_composeMessageWithAI::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
-    if (this->proofread) _ag_eff_flags |= (1U << 0);
-    if (this->translate_to_lang.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->tone.has_value()) _ag_eff_flags |= (1U << 2);
-    if (this->emojify) _ag_eff_flags |= (1U << 3);
+void messages_getQuickReplyMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->id.has_value()) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->text)) {
-        throw std::invalid_argument("messages_composeMessageWithAI::text must not be null");
-    }
-    (this->text)->serialize(_ag_writer);
-    if (this->translate_to_lang.has_value()) {
-        _ag_writer.write_string(*this->translate_to_lang);
-    }
-    if (this->tone.has_value()) {
-        if (!(*this->tone)) {
-            throw std::invalid_argument("messages_composeMessageWithAI::tone must not be null");
-        }
-        (*this->tone)->serialize(_ag_writer);
-    }
-}
-
-void messages_composeMessageWithAI::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->proofread = (this->flags & (1U << 0)) != 0;
-    this->emojify = (this->flags & (1U << 3)) != 0;
-    this->text = deserialize_as<ITextWithEntities>(_ag_reader);
-    if (this->flags & (1U << 1)) {
-        this->translate_to_lang = _ag_reader.read_string();
-    } else {
-        this->translate_to_lang.reset();
-    }
-    if (this->flags & (1U << 2)) {
-        this->tone = deserialize_as<IInputAiComposeTone>(_ag_reader);
-    } else {
-        this->tone.reset();
-    }
-}
-
-std::shared_ptr<::auragram::api::messages_composeMessageWithAI> messages_composeMessageWithAI::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_composeMessageWithAI constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_composeMessageWithAI>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_deletePollAnswer::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_deletePollAnswer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_deletePollAnswer::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    _ag_writer.write_int32(this->msg_id);
-    _ag_writer.write_bytes(this->option);
-}
-
-void messages_deletePollAnswer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->msg_id = _ag_reader.read_int32();
-    this->option = _ag_reader.read_bytes();
-}
-
-std::shared_ptr<::auragram::api::messages_deletePollAnswer> messages_deletePollAnswer::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_deletePollAnswer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_deletePollAnswer>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_deleteParticipantReactions::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_deleteParticipantReactions::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("messages_deleteParticipantReactions::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
-    if (!(this->participant)) {
-        throw std::invalid_argument("messages_deleteParticipantReactions::participant must not be null");
-    }
-    (this->participant)->serialize(_ag_writer);
-}
-
-void messages_deleteParticipantReactions::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    this->participant = deserialize_as<IInputPeer>(_ag_reader);
-}
-
-std::shared_ptr<::auragram::api::messages_deleteParticipantReactions> messages_deleteParticipantReactions::deserialize(mtproto::BinaryReader& _ag_reader) {
-    const uint32_t _ag_ctor = _ag_reader.read_uint32();
-    if (_ag_ctor != ID) {
-        std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_deleteParticipantReactions constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
-        throw std::runtime_error(_ag_ss.str());
-    }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_deleteParticipantReactions>();
-    _ag_obj->deserialize_body(_ag_reader);
-    return _ag_obj;
-}
-
-void messages_translateRichMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_uint32(ID);
-    serialize_body(_ag_writer);
-}
-
-void messages_translateRichMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000007U);
-    if (this->peer.has_value() || this->id.has_value()) _ag_eff_flags |= (1U << 0);
-    if (this->text.has_value()) _ag_eff_flags |= (1U << 1);
-    if (this->tone.has_value()) _ag_eff_flags |= (1U << 2);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (_ag_eff_flags & (1U << 0)) {
-        if (this->peer.has_value()) {
-            if (!(*this->peer)) {
-                throw std::invalid_argument("messages_translateRichMessage::peer must not be null");
-            }
-            (*this->peer)->serialize(_ag_writer);
-        } else {
-            throw std::invalid_argument("messages_translateRichMessage::peer must be set when shared flag bit is active");
-        }
-    }
-    if (_ag_eff_flags & (1U << 0)) {
-        if (this->id.has_value()) {
-            _ag_writer.write_uint32(0x1cb5c415U);
-            _ag_writer.write_int32(static_cast<int32_t>((*this->id).size()));
-            for (const auto& _ag_item_0 : *this->id) {
-                _ag_writer.write_int32(_ag_item_0);
-            }
-        } else {
-            _ag_writer.write_uint32(0x1cb5c415U);
-            _ag_writer.write_int32(static_cast<int32_t>((std::vector<int32_t>{}).size()));
-            for (const auto& _ag_item_0 : std::vector<int32_t>{}) {
-                _ag_writer.write_int32(_ag_item_0);
-            }
-        }
-    }
-    if (this->text.has_value()) {
+    _ag_writer.write_int32(this->shortcut_id);
+    if (this->id.has_value()) {
         _ag_writer.write_uint32(0x1cb5c415U);
-        _ag_writer.write_int32(static_cast<int32_t>((*this->text).size()));
-        for (const auto& _ag_item_0 : *this->text) {
-            if (!(_ag_item_0)) {
-                throw std::invalid_argument("messages_translateRichMessage::text element must not be null");
-            }
-            (_ag_item_0)->serialize(_ag_writer);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->id).size()));
+        for (const auto& _ag_item_0 : *this->id) {
+            _ag_writer.write_int32(_ag_item_0);
         }
     }
-    _ag_writer.write_string(this->to_lang);
-    if (this->tone.has_value()) {
-        _ag_writer.write_string(*this->tone);
-    }
+    _ag_writer.write_int64(this->hash);
 }
 
-void messages_translateRichMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void messages_getQuickReplyMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 0)) {
-        this->peer = deserialize_as<IInputPeer>(_ag_reader);
-    } else {
-        this->peer.reset();
-    }
+    this->shortcut_id = _ag_reader.read_int32();
     if (this->flags & (1U << 0)) {
         {
             const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
@@ -22236,38 +23786,682 @@ void messages_translateRichMessage::deserialize_body(mtproto::BinaryReader& _ag_
     } else {
         this->id.reset();
     }
-    if (this->flags & (1U << 1)) {
-        {
-            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-            const int32_t _ag_count_0 = _ag_reader.read_int32();
-            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-            std::vector<std::shared_ptr<IInputRichMessage>> _ag_tmp_0;
-            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-                _ag_tmp_0.push_back(deserialize_as<IInputRichMessage>(_ag_reader));
-            }
-            this->text = std::move(_ag_tmp_0);
-        }
-    } else {
-        this->text.reset();
-    }
-    this->to_lang = _ag_reader.read_string();
-    if (this->flags & (1U << 2)) {
-        this->tone = _ag_reader.read_string();
-    } else {
-        this->tone.reset();
-    }
+    this->hash = _ag_reader.read_int64();
 }
 
-std::shared_ptr<::auragram::api::messages_translateRichMessage> messages_translateRichMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::messages_getQuickReplyMessages> messages_getQuickReplyMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected messages_translateRichMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected messages_getQuickReplyMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::messages_translateRichMessage>();
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getQuickReplyMessages>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getMyStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getMyStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->offset_id);
+    _ag_writer.write_int32(this->limit);
+}
+
+void messages_getMyStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->offset_id = _ag_reader.read_int64();
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getMyStickers> messages_getMyStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getMyStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getMyStickers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_deleteFactCheck::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_deleteFactCheck::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_deleteFactCheck::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+}
+
+void messages_deleteFactCheck::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_deleteFactCheck> messages_deleteFactCheck::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_deleteFactCheck constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_deleteFactCheck>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_togglePaidReactionPrivacy::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_togglePaidReactionPrivacy::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_togglePaidReactionPrivacy::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+    if (!(this->private_)) {
+        throw std::invalid_argument("messages_togglePaidReactionPrivacy::private_ must not be null");
+    }
+    (this->private_)->serialize(_ag_writer);
+}
+
+void messages_togglePaidReactionPrivacy::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+    this->private_ = deserialize_as<IPaidReactionPrivacy>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_togglePaidReactionPrivacy> messages_togglePaidReactionPrivacy::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_togglePaidReactionPrivacy constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_togglePaidReactionPrivacy>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_reportSponsoredMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_reportSponsoredMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_bytes(this->random_id);
+    _ag_writer.write_bytes(this->option);
+}
+
+void messages_reportSponsoredMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->random_id = _ag_reader.read_bytes();
+    this->option = _ag_reader.read_bytes();
+}
+
+std::shared_ptr<::auragram::api::messages_reportSponsoredMessage> messages_reportSponsoredMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_reportSponsoredMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_reportSponsoredMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_searchStickers::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_searchStickers::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->emojis) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->q);
+    _ag_writer.write_string(this->emoticon);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->lang_code).size()));
+    for (const auto& _ag_item_0 : this->lang_code) {
+        _ag_writer.write_string(_ag_item_0);
+    }
+    _ag_writer.write_int32(this->offset);
+    _ag_writer.write_int32(this->limit);
+    _ag_writer.write_int64(this->hash);
+}
+
+void messages_searchStickers::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->emojis = (this->flags & (1U << 0)) != 0;
+    this->q = _ag_reader.read_string();
+    this->emoticon = _ag_reader.read_string();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::string> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_string());
+        }
+        this->lang_code = std::move(_ag_tmp_0);
+    }
+    this->offset = _ag_reader.read_int32();
+    this->limit = _ag_reader.read_int32();
+    this->hash = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::messages_searchStickers> messages_searchStickers::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_searchStickers constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_searchStickers>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_toggleTodoCompleted::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_toggleTodoCompleted::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_toggleTodoCompleted::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->completed).size()));
+    for (const auto& _ag_item_0 : this->completed) {
+        _ag_writer.write_int32(_ag_item_0);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->incompleted).size()));
+    for (const auto& _ag_item_0 : this->incompleted) {
+        _ag_writer.write_int32(_ag_item_0);
+    }
+}
+
+void messages_toggleTodoCompleted::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->completed = std::move(_ag_tmp_0);
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->incompleted = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_toggleTodoCompleted> messages_toggleTodoCompleted::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_toggleTodoCompleted constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_toggleTodoCompleted>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getForumTopicsByID::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getForumTopicsByID::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getForumTopicsByID::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->topics).size()));
+    for (const auto& _ag_item_0 : this->topics) {
+        _ag_writer.write_int32(_ag_item_0);
+    }
+}
+
+void messages_getForumTopicsByID::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int32_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int32());
+        }
+        this->topics = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_getForumTopicsByID> messages_getForumTopicsByID::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getForumTopicsByID constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getForumTopicsByID>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_createForumTopic::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_createForumTopic::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000001dU);
+    if (this->icon_color.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->send_as.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->icon_emoji_id.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->title_missing) _ag_eff_flags |= (1U << 4);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_createForumTopic::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_string(this->title);
+    if (this->icon_color.has_value()) {
+        _ag_writer.write_int32(*this->icon_color);
+    }
+    if (this->icon_emoji_id.has_value()) {
+        _ag_writer.write_int64(*this->icon_emoji_id);
+    }
+    _ag_writer.write_int64(this->random_id);
+    if (this->send_as.has_value()) {
+        if (!(*this->send_as)) {
+            throw std::invalid_argument("messages_createForumTopic::send_as must not be null");
+        }
+        (*this->send_as)->serialize(_ag_writer);
+    }
+}
+
+void messages_createForumTopic::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->title_missing = (this->flags & (1U << 4)) != 0;
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->title = _ag_reader.read_string();
+    if (this->flags & (1U << 0)) {
+        this->icon_color = _ag_reader.read_int32();
+    } else {
+        this->icon_color.reset();
+    }
+    if (this->flags & (1U << 3)) {
+        this->icon_emoji_id = _ag_reader.read_int64();
+    } else {
+        this->icon_emoji_id.reset();
+    }
+    this->random_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 2)) {
+        this->send_as = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->send_as.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_createForumTopic> messages_createForumTopic::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_createForumTopic constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_createForumTopic>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_editChatCreator::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_editChatCreator::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_editChatCreator::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (!(this->user_id)) {
+        throw std::invalid_argument("messages_editChatCreator::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+    if (!(this->password)) {
+        throw std::invalid_argument("messages_editChatCreator::password must not be null");
+    }
+    (this->password)->serialize(_ag_writer);
+}
+
+void messages_editChatCreator::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->password = deserialize_as<IInputCheckPasswordSRP>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_editChatCreator> messages_editChatCreator::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_editChatCreator constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_editChatCreator>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_checkUrlAuthMatchCode::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_checkUrlAuthMatchCode::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->url);
+    _ag_writer.write_string(this->match_code);
+}
+
+void messages_checkUrlAuthMatchCode::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->url = _ag_reader.read_string();
+    this->match_code = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::messages_checkUrlAuthMatchCode> messages_checkUrlAuthMatchCode::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_checkUrlAuthMatchCode constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_checkUrlAuthMatchCode>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_addPollAnswer::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_addPollAnswer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_addPollAnswer::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+    if (!(this->answer)) {
+        throw std::invalid_argument("messages_addPollAnswer::answer must not be null");
+    }
+    (this->answer)->serialize(_ag_writer);
+}
+
+void messages_addPollAnswer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+    this->answer = deserialize_as<IPollAnswer>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_addPollAnswer> messages_addPollAnswer::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_addPollAnswer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_addPollAnswer>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_setBotGuestChatResult::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_setBotGuestChatResult::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->query_id);
+    if (!(this->result)) {
+        throw std::invalid_argument("messages_setBotGuestChatResult::result must not be null");
+    }
+    (this->result)->serialize(_ag_writer);
+}
+
+void messages_setBotGuestChatResult::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->query_id = _ag_reader.read_int64();
+    this->result = deserialize_as<IInputBotInlineResult>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_setBotGuestChatResult> messages_setBotGuestChatResult::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_setBotGuestChatResult constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_setBotGuestChatResult>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_getRichMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_getRichMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_getRichMessage::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->id);
+}
+
+void messages_getRichMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::messages_getRichMessage> messages_getRichMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_getRichMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_getRichMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_setShareTheme::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_setShareTheme::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_setShareTheme::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (!(this->theme)) {
+        throw std::invalid_argument("messages_setShareTheme::theme must not be null");
+    }
+    (this->theme)->serialize(_ag_writer);
+}
+
+void messages_setShareTheme::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->theme = deserialize_as<IShareTheme>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_setShareTheme> messages_setShareTheme::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_setShareTheme constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_setShareTheme>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_editMessageWidgetData::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_editMessageWidgetData::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->public_data.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->chat_data.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("messages_editMessageWidgetData::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->id);
+    if (this->public_data.has_value()) {
+        _ag_writer.write_string(*this->public_data);
+    }
+    if (this->chat_data.has_value()) {
+        _ag_writer.write_string(*this->chat_data);
+    }
+}
+
+void messages_editMessageWidgetData::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->id = _ag_reader.read_int32();
+    if (this->flags & (1U << 0)) {
+        this->public_data = _ag_reader.read_string();
+    } else {
+        this->public_data.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->chat_data = _ag_reader.read_string();
+    } else {
+        this->chat_data.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_editMessageWidgetData> messages_editMessageWidgetData::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_editMessageWidgetData constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_editMessageWidgetData>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_transcribeAudioFile::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_transcribeAudioFile::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->file)) {
+        throw std::invalid_argument("messages_transcribeAudioFile::file must not be null");
+    }
+    (this->file)->serialize(_ag_writer);
+}
+
+void messages_transcribeAudioFile::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->file = deserialize_as<IInputFile>(_ag_reader);
+}
+
+std::shared_ptr<::auragram::api::messages_transcribeAudioFile> messages_transcribeAudioFile::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_transcribeAudioFile constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_transcribeAudioFile>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void messages_reportFeedEvents::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void messages_reportFeedEvents::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->events).size()));
+    for (const auto& _ag_item_0 : this->events) {
+        if (!(_ag_item_0)) {
+            throw std::invalid_argument("messages_reportFeedEvents::events element must not be null");
+        }
+        (_ag_item_0)->serialize(_ag_writer);
+    }
+}
+
+void messages_reportFeedEvents::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::shared_ptr<IInputFeedEvent>> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(deserialize_as<IInputFeedEvent>(_ag_reader));
+        }
+        this->events = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::messages_reportFeedEvents> messages_reportFeedEvents::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected messages_reportFeedEvents constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::messages_reportFeedEvents>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
@@ -23166,296 +25360,383 @@ std::shared_ptr<::auragram::api::channels_checkSearchPostsFlood> channels_checkS
     return _ag_obj;
 }
 
-void bots_setBotCommands::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_answerWebhookJSONQuery::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_setBotCommands::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->scope)) {
-        throw std::invalid_argument("bots_setBotCommands::scope must not be null");
+void bots_answerWebhookJSONQuery::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->query_id);
+    if (!(this->data)) {
+        throw std::invalid_argument("bots_answerWebhookJSONQuery::data must not be null");
     }
-    (this->scope)->serialize(_ag_writer);
-    _ag_writer.write_string(this->lang_code);
-    _ag_writer.write_uint32(0x1cb5c415U);
-    _ag_writer.write_int32(static_cast<int32_t>((this->commands).size()));
-    for (const auto& _ag_item_0 : this->commands) {
-        if (!(_ag_item_0)) {
-            throw std::invalid_argument("bots_setBotCommands::commands element must not be null");
-        }
-        (_ag_item_0)->serialize(_ag_writer);
-    }
+    (this->data)->serialize(_ag_writer);
 }
 
-void bots_setBotCommands::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->scope = deserialize_as<IBotCommandScope>(_ag_reader);
-    this->lang_code = _ag_reader.read_string();
-    {
-        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
-        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
-        const int32_t _ag_count_0 = _ag_reader.read_int32();
-        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
-        std::vector<std::shared_ptr<IBotCommand>> _ag_tmp_0;
-        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
-        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
-            _ag_tmp_0.push_back(deserialize_as<IBotCommand>(_ag_reader));
-        }
-        this->commands = std::move(_ag_tmp_0);
-    }
+void bots_answerWebhookJSONQuery::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->query_id = _ag_reader.read_int64();
+    this->data = deserialize_as<IDataJSON>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::bots_setBotCommands> bots_setBotCommands::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_answerWebhookJSONQuery> bots_answerWebhookJSONQuery::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_setBotCommands constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_answerWebhookJSONQuery constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_setBotCommands>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_answerWebhookJSONQuery>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_getBotMenuButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_setBotMenuButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_getBotMenuButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void bots_setBotMenuButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->user_id)) {
-        throw std::invalid_argument("bots_getBotMenuButton::user_id must not be null");
+        throw std::invalid_argument("bots_setBotMenuButton::user_id must not be null");
     }
     (this->user_id)->serialize(_ag_writer);
+    if (!(this->button)) {
+        throw std::invalid_argument("bots_setBotMenuButton::button must not be null");
+    }
+    (this->button)->serialize(_ag_writer);
 }
 
-void bots_getBotMenuButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void bots_setBotMenuButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->button = deserialize_as<IBotMenuButton>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::bots_getBotMenuButton> bots_getBotMenuButton::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_setBotMenuButton> bots_setBotMenuButton::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_getBotMenuButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_setBotMenuButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_getBotMenuButton>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_setBotMenuButton>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_getBotInfo::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_setBotInfo::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_getBotInfo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->bot.has_value()) _ag_eff_flags |= (1U << 0);
+void bots_setBotInfo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x0000000fU);
+    if (this->about.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->description.has_value()) _ag_eff_flags |= (1U << 1);
+    if (this->bot.has_value()) _ag_eff_flags |= (1U << 2);
+    if (this->name.has_value()) _ag_eff_flags |= (1U << 3);
     _ag_writer.write_uint32(_ag_eff_flags);
     if (this->bot.has_value()) {
         if (!(*this->bot)) {
-            throw std::invalid_argument("bots_getBotInfo::bot must not be null");
+            throw std::invalid_argument("bots_setBotInfo::bot must not be null");
         }
         (*this->bot)->serialize(_ag_writer);
     }
     _ag_writer.write_string(this->lang_code);
+    if (this->name.has_value()) {
+        _ag_writer.write_string(*this->name);
+    }
+    if (this->about.has_value()) {
+        _ag_writer.write_string(*this->about);
+    }
+    if (this->description.has_value()) {
+        _ag_writer.write_string(*this->description);
+    }
 }
 
-void bots_getBotInfo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void bots_setBotInfo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    if (this->flags & (1U << 0)) {
+    if (this->flags & (1U << 2)) {
         this->bot = deserialize_as<IInputUser>(_ag_reader);
     } else {
         this->bot.reset();
     }
     this->lang_code = _ag_reader.read_string();
+    if (this->flags & (1U << 3)) {
+        this->name = _ag_reader.read_string();
+    } else {
+        this->name.reset();
+    }
+    if (this->flags & (1U << 0)) {
+        this->about = _ag_reader.read_string();
+    } else {
+        this->about.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->description = _ag_reader.read_string();
+    } else {
+        this->description.reset();
+    }
 }
 
-std::shared_ptr<::auragram::api::bots_getBotInfo> bots_getBotInfo::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_setBotInfo> bots_setBotInfo::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_getBotInfo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_setBotInfo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_getBotInfo>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_setBotInfo>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_allowSendMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_canSendMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_allowSendMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void bots_canSendMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->bot)) {
-        throw std::invalid_argument("bots_allowSendMessage::bot must not be null");
+        throw std::invalid_argument("bots_canSendMessage::bot must not be null");
     }
     (this->bot)->serialize(_ag_writer);
 }
 
-void bots_allowSendMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void bots_canSendMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->bot = deserialize_as<IInputUser>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::bots_allowSendMessage> bots_allowSendMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_canSendMessage> bots_canSendMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_allowSendMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_canSendMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_allowSendMessage>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_canSendMessage>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_editPreviewMedia::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_addPreviewMedia::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_editPreviewMedia::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void bots_addPreviewMedia::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->bot)) {
-        throw std::invalid_argument("bots_editPreviewMedia::bot must not be null");
+        throw std::invalid_argument("bots_addPreviewMedia::bot must not be null");
     }
     (this->bot)->serialize(_ag_writer);
     _ag_writer.write_string(this->lang_code);
     if (!(this->media)) {
-        throw std::invalid_argument("bots_editPreviewMedia::media must not be null");
+        throw std::invalid_argument("bots_addPreviewMedia::media must not be null");
     }
     (this->media)->serialize(_ag_writer);
-    if (!(this->new_media)) {
-        throw std::invalid_argument("bots_editPreviewMedia::new_media must not be null");
-    }
-    (this->new_media)->serialize(_ag_writer);
 }
 
-void bots_editPreviewMedia::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void bots_addPreviewMedia::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->bot = deserialize_as<IInputUser>(_ag_reader);
     this->lang_code = _ag_reader.read_string();
     this->media = deserialize_as<IInputMedia>(_ag_reader);
-    this->new_media = deserialize_as<IInputMedia>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::bots_editPreviewMedia> bots_editPreviewMedia::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_addPreviewMedia> bots_addPreviewMedia::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_editPreviewMedia constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_addPreviewMedia constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_editPreviewMedia>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_addPreviewMedia>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_getPreviewMedias::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_getPreviewInfo::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_getPreviewMedias::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void bots_getPreviewInfo::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->bot)) {
-        throw std::invalid_argument("bots_getPreviewMedias::bot must not be null");
+        throw std::invalid_argument("bots_getPreviewInfo::bot must not be null");
+    }
+    (this->bot)->serialize(_ag_writer);
+    _ag_writer.write_string(this->lang_code);
+}
+
+void bots_getPreviewInfo::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->bot = deserialize_as<IInputUser>(_ag_reader);
+    this->lang_code = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::bots_getPreviewInfo> bots_getPreviewInfo::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected bots_getPreviewInfo constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::bots_getPreviewInfo>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void bots_checkDownloadFileParams::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void bots_checkDownloadFileParams::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->bot)) {
+        throw std::invalid_argument("bots_checkDownloadFileParams::bot must not be null");
+    }
+    (this->bot)->serialize(_ag_writer);
+    _ag_writer.write_string(this->file_name);
+    _ag_writer.write_string(this->url);
+}
+
+void bots_checkDownloadFileParams::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->bot = deserialize_as<IInputUser>(_ag_reader);
+    this->file_name = _ag_reader.read_string();
+    this->url = _ag_reader.read_string();
+}
+
+std::shared_ptr<::auragram::api::bots_checkDownloadFileParams> bots_checkDownloadFileParams::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected bots_checkDownloadFileParams constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::bots_checkDownloadFileParams>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void bots_getBotRecommendations::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void bots_getBotRecommendations::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->bot)) {
+        throw std::invalid_argument("bots_getBotRecommendations::bot must not be null");
     }
     (this->bot)->serialize(_ag_writer);
 }
 
-void bots_getPreviewMedias::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void bots_getBotRecommendations::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->bot = deserialize_as<IInputUser>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::bots_getPreviewMedias> bots_getPreviewMedias::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_getBotRecommendations> bots_getBotRecommendations::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_getPreviewMedias constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_getBotRecommendations constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_getPreviewMedias>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_getBotRecommendations>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_getAdminedBots::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_requestWebViewButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_getAdminedBots::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    (void)_ag_writer;
+void bots_requestWebViewButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->user_id)) {
+        throw std::invalid_argument("bots_requestWebViewButton::user_id must not be null");
+    }
+    (this->user_id)->serialize(_ag_writer);
+    if (!(this->button)) {
+        throw std::invalid_argument("bots_requestWebViewButton::button must not be null");
+    }
+    (this->button)->serialize(_ag_writer);
 }
 
-void bots_getAdminedBots::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    (void)_ag_reader;
+void bots_requestWebViewButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->user_id = deserialize_as<IInputUser>(_ag_reader);
+    this->button = deserialize_as<IKeyboardButton>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::bots_getAdminedBots> bots_getAdminedBots::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_requestWebViewButton> bots_requestWebViewButton::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_getAdminedBots constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_requestWebViewButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_getAdminedBots>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_requestWebViewButton>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_checkUsername::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_setJoinChatResults::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_checkUsername::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    _ag_writer.write_string(this->username);
+void bots_setJoinChatResults::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_int64(this->query_id);
+    if (!(this->result)) {
+        throw std::invalid_argument("bots_setJoinChatResults::result must not be null");
+    }
+    (this->result)->serialize(_ag_writer);
 }
 
-void bots_checkUsername::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->username = _ag_reader.read_string();
+void bots_setJoinChatResults::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->query_id = _ag_reader.read_int64();
+    this->result = deserialize_as<IJoinChatBotResult>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::bots_checkUsername> bots_checkUsername::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_setJoinChatResults> bots_setJoinChatResults::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_checkUsername constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_setJoinChatResults constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_checkUsername>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_setJoinChatResults>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void bots_getRequestedWebViewButton::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void bots_getProfileWidgetQueryAnswer::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void bots_getRequestedWebViewButton::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void bots_getProfileWidgetQueryAnswer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->bot)) {
-        throw std::invalid_argument("bots_getRequestedWebViewButton::bot must not be null");
+        throw std::invalid_argument("bots_getProfileWidgetQueryAnswer::bot must not be null");
     }
     (this->bot)->serialize(_ag_writer);
-    _ag_writer.write_string(this->webapp_req_id);
+    if (!(this->query_type)) {
+        throw std::invalid_argument("bots_getProfileWidgetQueryAnswer::query_type must not be null");
+    }
+    (this->query_type)->serialize(_ag_writer);
+    _ag_writer.write_bytes(this->data);
 }
 
-void bots_getRequestedWebViewButton::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void bots_getProfileWidgetQueryAnswer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->bot = deserialize_as<IInputUser>(_ag_reader);
-    this->webapp_req_id = _ag_reader.read_string();
+    this->query_type = deserialize_as<IWidgetQueryType>(_ag_reader);
+    this->data = _ag_reader.read_bytes();
 }
 
-std::shared_ptr<::auragram::api::bots_getRequestedWebViewButton> bots_getRequestedWebViewButton::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::bots_getProfileWidgetQueryAnswer> bots_getProfileWidgetQueryAnswer::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected bots_getRequestedWebViewButton constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected bots_getProfileWidgetQueryAnswer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::bots_getRequestedWebViewButton>();
+    auto _ag_obj = std::make_shared<::auragram::api::bots_getProfileWidgetQueryAnswer>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
@@ -23821,19 +26102,19 @@ void payments_getStarGiftWithdrawalUrl::serialize(mtproto::BinaryWriter& _ag_wri
 }
 
 void payments_getStarGiftWithdrawalUrl::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000000U);
+    _ag_writer.write_uint32(_ag_eff_flags);
     if (!(this->stargift)) {
         throw std::invalid_argument("payments_getStarGiftWithdrawalUrl::stargift must not be null");
     }
     (this->stargift)->serialize(_ag_writer);
-    if (!(this->password)) {
-        throw std::invalid_argument("payments_getStarGiftWithdrawalUrl::password must not be null");
-    }
-    (this->password)->serialize(_ag_writer);
+    _ag_writer.write_bytes(this->tmp_password);
 }
 
 void payments_getStarGiftWithdrawalUrl::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
     this->stargift = deserialize_as<IInputSavedStarGift>(_ag_reader);
-    this->password = deserialize_as<IInputCheckPasswordSRP>(_ag_reader);
+    this->tmp_password = _ag_reader.read_bytes();
 }
 
 std::shared_ptr<::auragram::api::payments_getStarGiftWithdrawalUrl> payments_getStarGiftWithdrawalUrl::deserialize(mtproto::BinaryReader& _ag_reader) {
@@ -23854,13 +26135,15 @@ void payments_getResaleStarGifts::serialize(mtproto::BinaryWriter& _ag_writer) c
 }
 
 void payments_getResaleStarGifts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x0000003fU);
+    uint32_t _ag_eff_flags = (this->flags & ~0x000000ffU);
     if (this->attributes_hash.has_value()) _ag_eff_flags |= (1U << 0);
     if (this->sort_by_price) _ag_eff_flags |= (1U << 1);
     if (this->sort_by_num) _ag_eff_flags |= (1U << 2);
     if (this->attributes.has_value()) _ag_eff_flags |= (1U << 3);
     if (this->for_craft) _ag_eff_flags |= (1U << 4);
     if (this->stars_only) _ag_eff_flags |= (1U << 5);
+    if (this->ton_only) _ag_eff_flags |= (1U << 6);
+    if (this->fragment_only) _ag_eff_flags |= (1U << 7);
     _ag_writer.write_uint32(_ag_eff_flags);
     if (this->attributes_hash.has_value()) {
         _ag_writer.write_int64(*this->attributes_hash);
@@ -23886,6 +26169,8 @@ void payments_getResaleStarGifts::deserialize_body(mtproto::BinaryReader& _ag_re
     this->sort_by_num = (this->flags & (1U << 2)) != 0;
     this->for_craft = (this->flags & (1U << 4)) != 0;
     this->stars_only = (this->flags & (1U << 5)) != 0;
+    this->ton_only = (this->flags & (1U << 6)) != 0;
+    this->fragment_only = (this->flags & (1U << 7)) != 0;
     if (this->flags & (1U << 0)) {
         this->attributes_hash = _ag_reader.read_int64();
     } else {
@@ -24063,6 +26348,257 @@ std::shared_ptr<::auragram::api::payments_craftStarGift> payments_craftStarGift:
         throw std::runtime_error(_ag_ss.str());
     }
     auto _ag_obj = std::make_shared<::auragram::api::payments_craftStarGift>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_getOnrampAvailability::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_getOnrampAvailability::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->base_currency.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_string(this->provider);
+    _ag_writer.write_string(this->crypto_currency);
+    if (this->base_currency.has_value()) {
+        _ag_writer.write_string(*this->base_currency);
+    }
+}
+
+void payments_getOnrampAvailability::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->provider = _ag_reader.read_string();
+    this->crypto_currency = _ag_reader.read_string();
+    if (this->flags & (1U << 0)) {
+        this->base_currency = _ag_reader.read_string();
+    } else {
+        this->base_currency.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::payments_getOnrampAvailability> payments_getOnrampAvailability::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_getOnrampAvailability constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_getOnrampAvailability>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_withdrawStarGift::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_withdrawStarGift::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->keep_on_profile) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->stargift)) {
+        throw std::invalid_argument("payments_withdrawStarGift::stargift must not be null");
+    }
+    (this->stargift)->serialize(_ag_writer);
+    _ag_writer.write_bytes(this->tmp_password);
+}
+
+void payments_withdrawStarGift::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->keep_on_profile = (this->flags & (1U << 0)) != 0;
+    this->stargift = deserialize_as<IInputSavedStarGift>(_ag_reader);
+    this->tmp_password = _ag_reader.read_bytes();
+}
+
+std::shared_ptr<::auragram::api::payments_withdrawStarGift> payments_withdrawStarGift::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_withdrawStarGift constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_withdrawStarGift>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_withdrawStarsRevenueToWallet::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_withdrawStarsRevenueToWallet::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->ton) _ag_eff_flags |= (1U << 0);
+    if (this->amount.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->peer)) {
+        throw std::invalid_argument("payments_withdrawStarsRevenueToWallet::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    if (this->amount.has_value()) {
+        _ag_writer.write_int64(*this->amount);
+    }
+    _ag_writer.write_bytes(this->tmp_password);
+}
+
+void payments_withdrawStarsRevenueToWallet::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->ton = (this->flags & (1U << 0)) != 0;
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    if (this->flags & (1U << 1)) {
+        this->amount = _ag_reader.read_int64();
+    } else {
+        this->amount.reset();
+    }
+    this->tmp_password = _ag_reader.read_bytes();
+}
+
+std::shared_ptr<::auragram::api::payments_withdrawStarsRevenueToWallet> payments_withdrawStarsRevenueToWallet::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_withdrawStarsRevenueToWallet constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_withdrawStarsRevenueToWallet>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_sendStarGiftOnchainOffer::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_sendStarGiftOnchainOffer::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->slug);
+    _ag_writer.write_int64(this->amount);
+    _ag_writer.write_int32(this->duration);
+    _ag_writer.write_int64(this->random_id);
+}
+
+void payments_sendStarGiftOnchainOffer::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->slug = _ag_reader.read_string();
+    this->amount = _ag_reader.read_int64();
+    this->duration = _ag_reader.read_int32();
+    this->random_id = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::payments_sendStarGiftOnchainOffer> payments_sendStarGiftOnchainOffer::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_sendStarGiftOnchainOffer constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_sendStarGiftOnchainOffer>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void payments_getResaleStarGiftsMerged::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void payments_getResaleStarGiftsMerged::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x000000ffU);
+    if (this->attributes_hash.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->sort_by_price) _ag_eff_flags |= (1U << 1);
+    if (this->sort_by_num) _ag_eff_flags |= (1U << 2);
+    if (this->attributes.has_value()) _ag_eff_flags |= (1U << 3);
+    if (this->sort_desc) _ag_eff_flags |= (1U << 4);
+    if (this->stars_only) _ag_eff_flags |= (1U << 5);
+    if (this->ton_only) _ag_eff_flags |= (1U << 6);
+    if (this->query.has_value()) _ag_eff_flags |= (1U << 7);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->attributes_hash.has_value()) {
+        _ag_writer.write_int64(*this->attributes_hash);
+    }
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->gift_ids).size()));
+    for (const auto& _ag_item_0 : this->gift_ids) {
+        _ag_writer.write_int64(_ag_item_0);
+    }
+    if (this->attributes.has_value()) {
+        _ag_writer.write_uint32(0x1cb5c415U);
+        _ag_writer.write_int32(static_cast<int32_t>((*this->attributes).size()));
+        for (const auto& _ag_item_0 : *this->attributes) {
+            if (!(_ag_item_0)) {
+                throw std::invalid_argument("payments_getResaleStarGiftsMerged::attributes element must not be null");
+            }
+            (_ag_item_0)->serialize(_ag_writer);
+        }
+    }
+    if (this->query.has_value()) {
+        _ag_writer.write_string(*this->query);
+    }
+    _ag_writer.write_string(this->offset);
+    _ag_writer.write_int32(this->limit);
+}
+
+void payments_getResaleStarGiftsMerged::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->sort_by_price = (this->flags & (1U << 1)) != 0;
+    this->sort_by_num = (this->flags & (1U << 2)) != 0;
+    this->sort_desc = (this->flags & (1U << 4)) != 0;
+    this->stars_only = (this->flags & (1U << 5)) != 0;
+    this->ton_only = (this->flags & (1U << 6)) != 0;
+    if (this->flags & (1U << 0)) {
+        this->attributes_hash = _ag_reader.read_int64();
+    } else {
+        this->attributes_hash.reset();
+    }
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<int64_t> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_int64());
+        }
+        this->gift_ids = std::move(_ag_tmp_0);
+    }
+    if (this->flags & (1U << 3)) {
+        {
+            const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+            if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+            const int32_t _ag_count_0 = _ag_reader.read_int32();
+            if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+            std::vector<std::shared_ptr<IStarGiftAttributeId>> _ag_tmp_0;
+            _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+            for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+                _ag_tmp_0.push_back(deserialize_as<IStarGiftAttributeId>(_ag_reader));
+            }
+            this->attributes = std::move(_ag_tmp_0);
+        }
+    } else {
+        this->attributes.reset();
+    }
+    if (this->flags & (1U << 7)) {
+        this->query = _ag_reader.read_string();
+    } else {
+        this->query.reset();
+    }
+    this->offset = _ag_reader.read_string();
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::payments_getResaleStarGiftsMerged> payments_getResaleStarGiftsMerged::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected payments_getResaleStarGiftsMerged constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::payments_getResaleStarGiftsMerged>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
@@ -25403,135 +27939,530 @@ std::shared_ptr<::auragram::api::aicompose_getToneExample> aicompose_getToneExam
     return _ag_obj;
 }
 
-void communities_toggleCommunityCollapsedInDialogs::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void communities_getJoinedCommunities::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void communities_toggleCommunityCollapsedInDialogs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->collapsed) _ag_eff_flags |= (1U << 0);
-    _ag_writer.write_uint32(_ag_eff_flags);
-    if (!(this->community)) {
-        throw std::invalid_argument("communities_toggleCommunityCollapsedInDialogs::community must not be null");
-    }
-    (this->community)->serialize(_ag_writer);
+void communities_getJoinedCommunities::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
 }
 
-void communities_toggleCommunityCollapsedInDialogs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->flags = _ag_reader.read_uint32();
-    this->collapsed = (this->flags & (1U << 0)) != 0;
-    this->community = deserialize_as<IInputChannel>(_ag_reader);
+void communities_getJoinedCommunities::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::communities_toggleCommunityCollapsedInDialogs> communities_toggleCommunityCollapsedInDialogs::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::communities_getJoinedCommunities> communities_getJoinedCommunities::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected communities_toggleCommunityCollapsedInDialogs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected communities_getJoinedCommunities constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::communities_toggleCommunityCollapsedInDialogs>();
+    auto _ag_obj = std::make_shared<::auragram::api::communities_getJoinedCommunities>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void communities_toggleParticipantBanned::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void communities_toggleAllPeerLinkRequestApproval::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void communities_toggleParticipantBanned::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void communities_toggleAllPeerLinkRequestApproval::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
-    if (this->unban) _ag_eff_flags |= (1U << 0);
+    if (this->reject) _ag_eff_flags |= (1U << 0);
     _ag_writer.write_uint32(_ag_eff_flags);
     if (!(this->community)) {
-        throw std::invalid_argument("communities_toggleParticipantBanned::community must not be null");
+        throw std::invalid_argument("communities_toggleAllPeerLinkRequestApproval::community must not be null");
     }
     (this->community)->serialize(_ag_writer);
-    if (!(this->participant)) {
-        throw std::invalid_argument("communities_toggleParticipantBanned::participant must not be null");
-    }
-    (this->participant)->serialize(_ag_writer);
 }
 
-void communities_toggleParticipantBanned::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void communities_toggleAllPeerLinkRequestApproval::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->flags = _ag_reader.read_uint32();
-    this->unban = (this->flags & (1U << 0)) != 0;
+    this->reject = (this->flags & (1U << 0)) != 0;
     this->community = deserialize_as<IInputChannel>(_ag_reader);
-    this->participant = deserialize_as<IInputPeer>(_ag_reader);
 }
 
-std::shared_ptr<::auragram::api::communities_toggleParticipantBanned> communities_toggleParticipantBanned::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::communities_toggleAllPeerLinkRequestApproval> communities_toggleAllPeerLinkRequestApproval::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected communities_toggleParticipantBanned constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected communities_toggleAllPeerLinkRequestApproval constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::communities_toggleParticipantBanned>();
+    auto _ag_obj = std::make_shared<::auragram::api::communities_toggleAllPeerLinkRequestApproval>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void ephemeral_reportMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void ephemeral_deleteMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void ephemeral_reportMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+void ephemeral_deleteMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->peer.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->peer.has_value()) {
+        if (!(*this->peer)) {
+            throw std::invalid_argument("ephemeral_deleteMessage::peer must not be null");
+        }
+        (*this->peer)->serialize(_ag_writer);
+    }
+    if (!(this->receiver_id)) {
+        throw std::invalid_argument("ephemeral_deleteMessage::receiver_id must not be null");
+    }
+    (this->receiver_id)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->id);
+}
+
+void ephemeral_deleteMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 0)) {
+        this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    } else {
+        this->peer.reset();
+    }
+    this->receiver_id = deserialize_as<IInputUser>(_ag_reader);
+    this->id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::ephemeral_deleteMessage> ephemeral_deleteMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected ephemeral_deleteMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::ephemeral_deleteMessage>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void ephemeral_deleteWelcomeMessage::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void ephemeral_deleteWelcomeMessage::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
     if (!(this->peer)) {
-        throw std::invalid_argument("ephemeral_reportMessage::peer must not be null");
+        throw std::invalid_argument("ephemeral_deleteWelcomeMessage::peer must not be null");
     }
     (this->peer)->serialize(_ag_writer);
     _ag_writer.write_int32(this->id);
-    _ag_writer.write_bytes(this->option);
-    _ag_writer.write_string(this->message);
 }
 
-void ephemeral_reportMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+void ephemeral_deleteWelcomeMessage::deserialize_body(mtproto::BinaryReader& _ag_reader) {
     this->peer = deserialize_as<IInputPeer>(_ag_reader);
     this->id = _ag_reader.read_int32();
-    this->option = _ag_reader.read_bytes();
-    this->message = _ag_reader.read_string();
 }
 
-std::shared_ptr<::auragram::api::ephemeral_reportMessage> ephemeral_reportMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::ephemeral_deleteWelcomeMessage> ephemeral_deleteWelcomeMessage::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected ephemeral_reportMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected ephemeral_deleteWelcomeMessage constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::ephemeral_reportMessage>();
+    auto _ag_obj = std::make_shared<::auragram::api::ephemeral_deleteWelcomeMessage>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }
 
-void ephemeral_deleteAllWelcomeMessages::serialize(mtproto::BinaryWriter& _ag_writer) const {
+void toncenter_getStreamingUrl::serialize(mtproto::BinaryWriter& _ag_writer) const {
     _ag_writer.write_uint32(ID);
     serialize_body(_ag_writer);
 }
 
-void ephemeral_deleteAllWelcomeMessages::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
-    if (!(this->peer)) {
-        throw std::invalid_argument("ephemeral_deleteAllWelcomeMessages::peer must not be null");
-    }
-    (this->peer)->serialize(_ag_writer);
+void toncenter_getStreamingUrl::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
 }
 
-void ephemeral_deleteAllWelcomeMessages::deserialize_body(mtproto::BinaryReader& _ag_reader) {
-    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+void toncenter_getStreamingUrl::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
 }
 
-std::shared_ptr<::auragram::api::ephemeral_deleteAllWelcomeMessages> ephemeral_deleteAllWelcomeMessages::deserialize(mtproto::BinaryReader& _ag_reader) {
+std::shared_ptr<::auragram::api::toncenter_getStreamingUrl> toncenter_getStreamingUrl::deserialize(mtproto::BinaryReader& _ag_reader) {
     const uint32_t _ag_ctor = _ag_reader.read_uint32();
     if (_ag_ctor != ID) {
         std::ostringstream _ag_ss;
-        _ag_ss << "Expected ephemeral_deleteAllWelcomeMessages constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        _ag_ss << "Expected toncenter_getStreamingUrl constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
         throw std::runtime_error(_ag_ss.str());
     }
-    auto _ag_obj = std::make_shared<::auragram::api::ephemeral_deleteAllWelcomeMessages>();
+    auto _ag_obj = std::make_shared<::auragram::api::toncenter_getStreamingUrl>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_getTransactionsByIDs::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_getTransactionsByIDs::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(0x1cb5c415U);
+    _ag_writer.write_int32(static_cast<int32_t>((this->id).size()));
+    for (const auto& _ag_item_0 : this->id) {
+        _ag_writer.write_string(_ag_item_0);
+    }
+}
+
+void wallet_getTransactionsByIDs::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    {
+        const uint32_t _ag_magic_0 = _ag_reader.read_uint32();
+        if (_ag_magic_0 != 0x1cb5c415U) throw std::runtime_error("Expected boxed Vector constructor 0x1cb5c415");
+        const int32_t _ag_count_0 = _ag_reader.read_int32();
+        if (_ag_count_0 < 0 || _ag_count_0 > 1000000) throw std::runtime_error("TL vector count out of bounds");
+        std::vector<std::string> _ag_tmp_0;
+        _ag_tmp_0.reserve(static_cast<size_t>(_ag_count_0));
+        for (int32_t _ag_idx_0 = 0; _ag_idx_0 < _ag_count_0; ++_ag_idx_0) {
+            _ag_tmp_0.push_back(_ag_reader.read_string());
+        }
+        this->id = std::move(_ag_tmp_0);
+    }
+}
+
+std::shared_ptr<::auragram::api::wallet_getTransactionsByIDs> wallet_getTransactionsByIDs::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_getTransactionsByIDs constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_getTransactionsByIDs>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_replaceWallet::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_replaceWallet::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->password.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (!(this->wallet)) {
+        throw std::invalid_argument("wallet_replaceWallet::wallet must not be null");
+    }
+    (this->wallet)->serialize(_ag_writer);
+    if (this->password.has_value()) {
+        if (!(*this->password)) {
+            throw std::invalid_argument("wallet_replaceWallet::password must not be null");
+        }
+        (*this->password)->serialize(_ag_writer);
+    }
+}
+
+void wallet_replaceWallet::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->wallet = deserialize_as<IInputWalletReplacement>(_ag_reader);
+    if (this->flags & (1U << 0)) {
+        this->password = deserialize_as<IInputCheckPasswordSRP>(_ag_reader);
+    } else {
+        this->password.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::wallet_replaceWallet> wallet_replaceWallet::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_replaceWallet constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_replaceWallet>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_getProofChallenge::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_getProofChallenge::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    (void)_ag_writer;
+}
+
+void wallet_getProofChallenge::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    (void)_ag_reader;
+}
+
+std::shared_ptr<::auragram::api::wallet_getProofChallenge> wallet_getProofChallenge::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_getProofChallenge constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_getProofChallenge>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_getNfts::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_getNfts::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_string(this->offset);
+    _ag_writer.write_int32(this->limit);
+}
+
+void wallet_getNfts::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->offset = _ag_reader.read_string();
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::wallet_getNfts> wallet_getNfts::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_getNfts constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_getNfts>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_tonConnectGetPending::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_tonConnectGetPending::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->dapp_client_id.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->session_id.has_value()) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->dapp_client_id.has_value()) {
+        _ag_writer.write_string(*this->dapp_client_id);
+    }
+    if (this->session_id.has_value()) {
+        _ag_writer.write_int64(*this->session_id);
+    }
+}
+
+void wallet_tonConnectGetPending::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    if (this->flags & (1U << 0)) {
+        this->dapp_client_id = _ag_reader.read_string();
+    } else {
+        this->dapp_client_id.reset();
+    }
+    if (this->flags & (1U << 1)) {
+        this->session_id = _ag_reader.read_int64();
+    } else {
+        this->session_id.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::wallet_tonConnectGetPending> wallet_tonConnectGetPending::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_tonConnectGetPending constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_tonConnectGetPending>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_tonConnectCloseSession::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_tonConnectCloseSession::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->body.has_value()) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->session_id);
+    if (this->body.has_value()) {
+        _ag_writer.write_bytes(*this->body);
+    }
+}
+
+void wallet_tonConnectCloseSession::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->session_id = _ag_reader.read_int64();
+    if (this->flags & (1U << 0)) {
+        this->body = _ag_reader.read_bytes();
+    } else {
+        this->body.reset();
+    }
+}
+
+std::shared_ptr<::auragram::api::wallet_tonConnectCloseSession> wallet_tonConnectCloseSession::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_tonConnectCloseSession constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_tonConnectCloseSession>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void wallet_stake::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void wallet_stake::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000001U);
+    if (this->stake_all) _ag_eff_flags |= (1U << 0);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    _ag_writer.write_int64(this->amount);
+}
+
+void wallet_stake::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->stake_all = (this->flags & (1U << 0)) != 0;
+    this->amount = _ag_reader.read_int64();
+}
+
+std::shared_ptr<::auragram::api::wallet_stake> wallet_stake::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected wallet_stake constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::wallet_stake>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void feed_getForYou::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void feed_getForYou::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    uint32_t _ag_eff_flags = (this->flags & ~0x00000003U);
+    if (this->query.has_value()) _ag_eff_flags |= (1U << 0);
+    if (this->refresh) _ag_eff_flags |= (1U << 1);
+    _ag_writer.write_uint32(_ag_eff_flags);
+    if (this->query.has_value()) {
+        _ag_writer.write_string(*this->query);
+    }
+    _ag_writer.write_int32(this->limit);
+}
+
+void feed_getForYou::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->flags = _ag_reader.read_uint32();
+    this->refresh = (this->flags & (1U << 1)) != 0;
+    if (this->flags & (1U << 0)) {
+        this->query = _ag_reader.read_string();
+    } else {
+        this->query.reset();
+    }
+    this->limit = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::feed_getForYou> feed_getForYou::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected feed_getForYou constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::feed_getForYou>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void feed_dislikePost::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void feed_dislikePost::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->peer)) {
+        throw std::invalid_argument("feed_dislikePost::peer must not be null");
+    }
+    (this->peer)->serialize(_ag_writer);
+    _ag_writer.write_int32(this->msg_id);
+}
+
+void feed_dislikePost::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->peer = deserialize_as<IInputPeer>(_ag_reader);
+    this->msg_id = _ag_reader.read_int32();
+}
+
+std::shared_ptr<::auragram::api::feed_dislikePost> feed_dislikePost::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected feed_dislikePost constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::feed_dislikePost>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void feed_setExpandedView::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void feed_setExpandedView::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_bool(this->expanded_view);
+}
+
+void feed_setExpandedView::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->expanded_view = _ag_reader.read_bool();
+}
+
+std::shared_ptr<::auragram::api::feed_setExpandedView> feed_setExpandedView::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected feed_setExpandedView constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::feed_setExpandedView>();
+    _ag_obj->deserialize_body(_ag_reader);
+    return _ag_obj;
+}
+
+void feed_setChannelHidden::serialize(mtproto::BinaryWriter& _ag_writer) const {
+    _ag_writer.write_uint32(ID);
+    serialize_body(_ag_writer);
+}
+
+void feed_setChannelHidden::serialize_body(mtproto::BinaryWriter& _ag_writer) const {
+    if (!(this->channel)) {
+        throw std::invalid_argument("feed_setChannelHidden::channel must not be null");
+    }
+    (this->channel)->serialize(_ag_writer);
+    _ag_writer.write_bool(this->hidden);
+}
+
+void feed_setChannelHidden::deserialize_body(mtproto::BinaryReader& _ag_reader) {
+    this->channel = deserialize_as<IInputChannel>(_ag_reader);
+    this->hidden = _ag_reader.read_bool();
+}
+
+std::shared_ptr<::auragram::api::feed_setChannelHidden> feed_setChannelHidden::deserialize(mtproto::BinaryReader& _ag_reader) {
+    const uint32_t _ag_ctor = _ag_reader.read_uint32();
+    if (_ag_ctor != ID) {
+        std::ostringstream _ag_ss;
+        _ag_ss << "Expected feed_setChannelHidden constructor 0x" << std::hex << ID << " but got 0x" << _ag_ctor;
+        throw std::runtime_error(_ag_ss.str());
+    }
+    auto _ag_obj = std::make_shared<::auragram::api::feed_setChannelHidden>();
     _ag_obj->deserialize_body(_ag_reader);
     return _ag_obj;
 }

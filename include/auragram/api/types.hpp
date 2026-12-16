@@ -36,10 +36,6 @@ inline std::shared_ptr<T> deserialize_as(mtproto::BinaryReader& reader) {
     return typed;
 }
 
-struct IAccessPointRule : public ITLObject {
-    virtual ~IAccessPointRule() = default;
-};
-
 struct IAccountDaysTTL : public ITLObject {
     virtual ~IAccountDaysTTL() = default;
 };
@@ -162,6 +158,10 @@ struct IBotMenuButton : public ITLObject {
 
 struct IBotPreviewMedia : public ITLObject {
     virtual ~IBotPreviewMedia() = default;
+};
+
+struct IBotProfileWidget : public ITLObject {
+    virtual ~IBotProfileWidget() = default;
 };
 
 struct IBotVerification : public ITLObject {
@@ -344,6 +344,10 @@ struct IContactStatus : public ITLObject {
     virtual ~IContactStatus() = default;
 };
 
+struct ICurrencyRate : public ITLObject {
+    virtual ~ICurrencyRate() = default;
+};
+
 struct IDataJSON : public ITLObject {
     virtual ~IDataJSON() = default;
 };
@@ -460,12 +464,32 @@ struct IExportedMessageLink : public ITLObject {
     virtual ~IExportedMessageLink() = default;
 };
 
+struct IExportedNoPaidMessagesToken : public ITLObject {
+    virtual ~IExportedNoPaidMessagesToken() = default;
+};
+
 struct IExportedStoryLink : public ITLObject {
     virtual ~IExportedStoryLink() = default;
 };
 
 struct IFactCheck : public ITLObject {
     virtual ~IFactCheck() = default;
+};
+
+struct IFeedItem : public ITLObject {
+    virtual ~IFeedItem() = default;
+};
+
+struct IFeedPosition : public ITLObject {
+    virtual ~IFeedPosition() = default;
+};
+
+struct IFeedSettings : public ITLObject {
+    virtual ~IFeedSettings() = default;
+};
+
+struct IFeedSourcesSettings : public ITLObject {
+    virtual ~IFeedSourcesSettings() = default;
 };
 
 struct IFileHash : public ITLObject {
@@ -554,6 +578,10 @@ struct IInlineButtonType : public ITLObject {
 
 struct IInlineQueryPeerType : public ITLObject {
     virtual ~IInlineQueryPeerType() = default;
+};
+
+struct IInputAiComposeStyle : public ITLObject {
+    virtual ~IInputAiComposeStyle() = default;
 };
 
 struct IInputAiComposeTone : public ITLObject {
@@ -650,6 +678,14 @@ struct IInputEncryptedChat : public ITLObject {
 
 struct IInputEncryptedFile : public ITLObject {
     virtual ~IInputEncryptedFile() = default;
+};
+
+struct IInputFeedEvent : public ITLObject {
+    virtual ~IInputFeedEvent() = default;
+};
+
+struct IInputFeedPost : public ITLObject {
+    virtual ~IInputFeedPost() = default;
 };
 
 struct IInputFile : public ITLObject {
@@ -760,6 +796,18 @@ struct IInputSecureValue : public ITLObject {
     virtual ~IInputSecureValue() = default;
 };
 
+struct IInputSimBindDiagnosticEvent : public ITLObject {
+    virtual ~IInputSimBindDiagnosticEvent() = default;
+};
+
+struct IInputSimBindDiagnosticSubscription : public ITLObject {
+    virtual ~IInputSimBindDiagnosticSubscription() = default;
+};
+
+struct IInputSimInfo : public ITLObject {
+    virtual ~IInputSimInfo() = default;
+};
+
 struct IInputSingleMedia : public ITLObject {
     virtual ~IInputSingleMedia() = default;
 };
@@ -796,12 +844,24 @@ struct IInputThemeSettings : public ITLObject {
     virtual ~IInputThemeSettings() = default;
 };
 
+struct IInputTonConnectOauthSession : public ITLObject {
+    virtual ~IInputTonConnectOauthSession() = default;
+};
+
 struct IInputUser : public ITLObject {
     virtual ~IInputUser() = default;
 };
 
 struct IInputWallPaper : public ITLObject {
     virtual ~IInputWallPaper() = default;
+};
+
+struct IInputWalletCardSticker : public ITLObject {
+    virtual ~IInputWalletCardSticker() = default;
+};
+
+struct IInputWalletReplacement : public ITLObject {
+    virtual ~IInputWalletReplacement() = default;
 };
 
 struct IInputWebDocument : public ITLObject {
@@ -814,10 +874,6 @@ struct IInputWebFileLocation : public ITLObject {
 
 struct IInvoice : public ITLObject {
     virtual ~IInvoice() = default;
-};
-
-struct IIpPort : public ITLObject {
-    virtual ~IIpPort() = default;
 };
 
 struct IJSONObjectValue : public ITLObject {
@@ -866,10 +922,6 @@ struct ILangPackLanguage : public ITLObject {
 
 struct ILangPackString : public ITLObject {
     virtual ~ILangPackString() = default;
-};
-
-struct ILong : public ITLObject {
-    virtual ~ILong() = default;
 };
 
 struct IMaskCoords : public ITLObject {
@@ -966,6 +1018,34 @@ struct INotificationSound : public ITLObject {
 
 struct INotifyPeer : public ITLObject {
     virtual ~INotifyPeer() = default;
+};
+
+struct INull : public ITLObject {
+    virtual ~INull() = default;
+};
+
+struct IOnrampAvailability : public ITLObject {
+    virtual ~IOnrampAvailability() = default;
+};
+
+struct IOnrampLimits : public ITLObject {
+    virtual ~IOnrampLimits() = default;
+};
+
+struct IOnrampMethodAvailability : public ITLObject {
+    virtual ~IOnrampMethodAvailability() = default;
+};
+
+struct IOnrampProviderInfo : public ITLObject {
+    virtual ~IOnrampProviderInfo() = default;
+};
+
+struct IOnrampQuote : public ITLObject {
+    virtual ~IOnrampQuote() = default;
+};
+
+struct IOnrampSession : public ITLObject {
+    virtual ~IOnrampSession() = default;
 };
 
 struct IOutboxReadDate : public ITLObject {
@@ -1304,6 +1384,18 @@ struct ISendMessageAction : public ITLObject {
     virtual ~ISendMessageAction() = default;
 };
 
+struct IShareTheme : public ITLObject {
+    virtual ~IShareTheme() = default;
+};
+
+struct IShareThemeBackdropOption : public ITLObject {
+    virtual ~IShareThemeBackdropOption() = default;
+};
+
+struct IShareThemeBackdrops : public ITLObject {
+    virtual ~IShareThemeBackdrops() = default;
+};
+
 struct IShippingOption : public ITLObject {
     virtual ~IShippingOption() = default;
 };
@@ -1532,6 +1624,22 @@ struct ITodoList : public ITLObject {
     virtual ~ITodoList() = default;
 };
 
+struct ITonConnectManifest : public ITLObject {
+    virtual ~ITonConnectManifest() = default;
+};
+
+struct ITonConnectNextEventId : public ITLObject {
+    virtual ~ITonConnectNextEventId() = default;
+};
+
+struct ITonConnectRequest : public ITLObject {
+    virtual ~ITonConnectRequest() = default;
+};
+
+struct ITonConnectSession : public ITLObject {
+    virtual ~ITonConnectSession() = default;
+};
+
 struct ITopPeer : public ITLObject {
     virtual ~ITopPeer() = default;
 };
@@ -1542,6 +1650,10 @@ struct ITopPeerCategory : public ITLObject {
 
 struct ITopPeerCategoryPeers : public ITLObject {
     virtual ~ITopPeerCategoryPeers() = default;
+};
+
+struct ITranscriptionModel : public ITLObject {
+    virtual ~ITranscriptionModel() = default;
 };
 
 struct IUpdate : public ITLObject {
@@ -1570,6 +1682,10 @@ struct IUserProfilePhoto : public ITLObject {
 
 struct IUserStatus : public ITLObject {
     virtual ~IUserStatus() = default;
+};
+
+struct IUserWallet : public ITLObject {
+    virtual ~IUserWallet() = default;
 };
 
 struct IUsername : public ITLObject {
@@ -1624,6 +1740,10 @@ struct IVector_MessageRange_ : public ITLObject {
     virtual ~IVector_MessageRange_() = default;
 };
 
+struct IVector_OnrampProviderInfo_ : public ITLObject {
+    virtual ~IVector_OnrampProviderInfo_() = default;
+};
+
 struct IVector_Peer_ : public ITLObject {
     virtual ~IVector_Peer_() = default;
 };
@@ -1672,8 +1792,16 @@ struct IVector_StickerSetCovered_ : public ITLObject {
     virtual ~IVector_StickerSetCovered_() = default;
 };
 
+struct IVector_TranscriptionModel_ : public ITLObject {
+    virtual ~IVector_TranscriptionModel_() = default;
+};
+
 struct IVector_User_ : public ITLObject {
     virtual ~IVector_User_() = default;
+};
+
+struct IVector_VoipModel_ : public ITLObject {
+    virtual ~IVector_VoipModel_() = default;
 };
 
 struct IVector_WallPaper_ : public ITLObject {
@@ -1692,8 +1820,20 @@ struct IVector_messages_SearchCounter_ : public ITLObject {
     virtual ~IVector_messages_SearchCounter_() = default;
 };
 
+struct IVector_string_ : public ITLObject {
+    virtual ~IVector_string_() = default;
+};
+
+struct IVector_wallet_HolderDc_ : public ITLObject {
+    virtual ~IVector_wallet_HolderDc_() = default;
+};
+
 struct IVideoSize : public ITLObject {
     virtual ~IVideoSize() = default;
+};
+
+struct IVoipModel : public ITLObject {
+    virtual ~IVoipModel() = default;
 };
 
 struct IWallPaper : public ITLObject {
@@ -1702,6 +1842,34 @@ struct IWallPaper : public ITLObject {
 
 struct IWallPaperSettings : public ITLObject {
     virtual ~IWallPaperSettings() = default;
+};
+
+struct IWalletOnchainGiftAction : public ITLObject {
+    virtual ~IWalletOnchainGiftAction() = default;
+};
+
+struct IWalletOwnershipProof : public ITLObject {
+    virtual ~IWalletOwnershipProof() = default;
+};
+
+struct IWalletStakingAction : public ITLObject {
+    virtual ~IWalletStakingAction() = default;
+};
+
+struct IWalletState : public ITLObject {
+    virtual ~IWalletState() = default;
+};
+
+struct IWalletTransaction : public ITLObject {
+    virtual ~IWalletTransaction() = default;
+};
+
+struct IWalletTransactionPeer : public ITLObject {
+    virtual ~IWalletTransactionPeer() = default;
+};
+
+struct IWalletUserAddress : public ITLObject {
+    virtual ~IWalletUserAddress() = default;
 };
 
 struct IWebAuthorization : public ITLObject {
@@ -1730,6 +1898,10 @@ struct IWebViewMessageSent : public ITLObject {
 
 struct IWebViewResult : public ITLObject {
     virtual ~IWebViewResult() = default;
+};
+
+struct IWidgetQueryType : public ITLObject {
+    virtual ~IWidgetQueryType() = default;
 };
 
 struct Iaccount_AuthorizationForm : public ITLObject {
@@ -1822,6 +1994,14 @@ struct Iaccount_SavedRingtones : public ITLObject {
 
 struct Iaccount_SentEmailCode : public ITLObject {
     virtual ~Iaccount_SentEmailCode() = default;
+};
+
+struct Iaccount_SimBindChallenge : public ITLObject {
+    virtual ~Iaccount_SimBindChallenge() = default;
+};
+
+struct Iaccount_SimBindState : public ITLObject {
+    virtual ~Iaccount_SimBindState() = default;
 };
 
 struct Iaccount_Takeout : public ITLObject {
@@ -1996,6 +2176,30 @@ struct Iephemeral_WelcomeMessages : public ITLObject {
     virtual ~Iephemeral_WelcomeMessages() = default;
 };
 
+struct Ifeed_FeedMessages : public ITLObject {
+    virtual ~Ifeed_FeedMessages() = default;
+};
+
+struct Ifeed_ForYouFeed : public ITLObject {
+    virtual ~Ifeed_ForYouFeed() = default;
+};
+
+struct Ifeed_HiddenChannel : public ITLObject {
+    virtual ~Ifeed_HiddenChannel() = default;
+};
+
+struct Ifeed_HiddenChannels : public ITLObject {
+    virtual ~Ifeed_HiddenChannels() = default;
+};
+
+struct Ifeed_InterestCategories : public ITLObject {
+    virtual ~Ifeed_InterestCategories() = default;
+};
+
+struct Ifeed_InterestCategory : public ITLObject {
+    virtual ~Ifeed_InterestCategory() = default;
+};
+
 struct Ifragment_CollectibleInfo : public ITLObject {
     virtual ~Ifragment_CollectibleInfo() = default;
 };
@@ -2006,10 +2210,6 @@ struct Ihelp_AppConfig : public ITLObject {
 
 struct Ihelp_AppUpdate : public ITLObject {
     virtual ~Ihelp_AppUpdate() = default;
-};
-
-struct Ihelp_ConfigSimple : public ITLObject {
-    virtual ~Ihelp_ConfigSimple() = default;
 };
 
 struct Ihelp_CountriesList : public ITLObject {
@@ -2134,6 +2334,10 @@ struct Imessages_BotPreparedInlineMessage : public ITLObject {
 
 struct Imessages_BotResults : public ITLObject {
     virtual ~Imessages_BotResults() = default;
+};
+
+struct Imessages_BotWidgetQueryAnswer : public ITLObject {
+    virtual ~Imessages_BotWidgetQueryAnswer() = default;
 };
 
 struct Imessages_ChatAdminsWithInvites : public ITLObject {
@@ -2356,6 +2560,10 @@ struct Imessages_WebPagePreview : public ITLObject {
     virtual ~Imessages_WebPagePreview() = default;
 };
 
+struct Imessages_WidgetPublicData : public ITLObject {
+    virtual ~Imessages_WidgetPublicData() = default;
+};
+
 struct Ipayments_BankCardData : public ITLObject {
     virtual ~Ipayments_BankCardData() = default;
 };
@@ -2370,6 +2578,10 @@ struct Ipayments_CheckedGiftCode : public ITLObject {
 
 struct Ipayments_ConnectedStarRefBots : public ITLObject {
     virtual ~Ipayments_ConnectedStarRefBots() = default;
+};
+
+struct Ipayments_CurrencyRates : public ITLObject {
+    virtual ~Ipayments_CurrencyRates() = default;
 };
 
 struct Ipayments_ExportedInvoice : public ITLObject {
@@ -2418,6 +2630,26 @@ struct Ipayments_StarGiftAuctionState : public ITLObject {
 
 struct Ipayments_StarGiftCollections : public ITLObject {
     virtual ~Ipayments_StarGiftCollections() = default;
+};
+
+struct Ipayments_StarGiftDepositPayload : public ITLObject {
+    virtual ~Ipayments_StarGiftDepositPayload() = default;
+};
+
+struct Ipayments_StarGiftOnchainOfferTx : public ITLObject {
+    virtual ~Ipayments_StarGiftOnchainOfferTx() = default;
+};
+
+struct Ipayments_StarGiftOnchainOfferTxInitState : public ITLObject {
+    virtual ~Ipayments_StarGiftOnchainOfferTxInitState() = default;
+};
+
+struct Ipayments_StarGiftOnchainOfferTxMessage : public ITLObject {
+    virtual ~Ipayments_StarGiftOnchainOfferTxMessage() = default;
+};
+
+struct Ipayments_StarGiftOnchainSalePayload : public ITLObject {
+    virtual ~Ipayments_StarGiftOnchainSalePayload() = default;
 };
 
 struct Ipayments_StarGiftUpgradeAttributes : public ITLObject {
@@ -2596,6 +2828,14 @@ struct Istories_StoryViewsList : public ITLObject {
     virtual ~Istories_StoryViewsList() = default;
 };
 
+struct Itoncenter_ApiResponse : public ITLObject {
+    virtual ~Itoncenter_ApiResponse() = default;
+};
+
+struct Itoncenter_StreamingUrl : public ITLObject {
+    virtual ~Itoncenter_StreamingUrl() = default;
+};
+
 struct Iupdates_ChannelDifference : public ITLObject {
     virtual ~Iupdates_ChannelDifference() = default;
 };
@@ -2632,16 +2872,78 @@ struct Iusers_Users : public ITLObject {
     virtual ~Iusers_Users() = default;
 };
 
-struct long_;
+struct Iwallet_Card : public ITLObject {
+    virtual ~Iwallet_Card() = default;
+};
+
+struct Iwallet_CardSticker : public ITLObject {
+    virtual ~Iwallet_CardSticker() = default;
+};
+
+struct Iwallet_EncryptedSecretPhrasePart : public ITLObject {
+    virtual ~Iwallet_EncryptedSecretPhrasePart() = default;
+};
+
+struct Iwallet_ExistingBalance : public ITLObject {
+    virtual ~Iwallet_ExistingBalance() = default;
+};
+
+struct Iwallet_HolderDc : public ITLObject {
+    virtual ~Iwallet_HolderDc() = default;
+};
+
+struct Iwallet_NftAttribute : public ITLObject {
+    virtual ~Iwallet_NftAttribute() = default;
+};
+
+struct Iwallet_NftItem : public ITLObject {
+    virtual ~Iwallet_NftItem() = default;
+};
+
+struct Iwallet_NftItems : public ITLObject {
+    virtual ~Iwallet_NftItems() = default;
+};
+
+struct Iwallet_ProofChallenge : public ITLObject {
+    virtual ~Iwallet_ProofChallenge() = default;
+};
+
+struct Iwallet_SecretPhraseParts : public ITLObject {
+    virtual ~Iwallet_SecretPhraseParts() = default;
+};
+
+struct Iwallet_StakingInfo : public ITLObject {
+    virtual ~Iwallet_StakingInfo() = default;
+};
+
+struct Iwallet_StakingPrepared : public ITLObject {
+    virtual ~Iwallet_StakingPrepared() = default;
+};
+
+struct Iwallet_TonConnectChallenge : public ITLObject {
+    virtual ~Iwallet_TonConnectChallenge() = default;
+};
+
+struct Iwallet_TonConnectPending : public ITLObject {
+    virtual ~Iwallet_TonConnectPending() = default;
+};
+
+struct Iwallet_TonConnectSessions : public ITLObject {
+    virtual ~Iwallet_TonConnectSessions() = default;
+};
+
+struct Iwallet_Transactions : public ITLObject {
+    virtual ~Iwallet_Transactions() = default;
+};
+
+struct Iwallet_UserAddresses : public ITLObject {
+    virtual ~Iwallet_UserAddresses() = default;
+};
+
 struct boolFalse;
 struct boolTrue;
 struct error;
-struct ipPort;
-struct ipPortSecret;
-struct accessPointRule;
-struct help_configSimple;
-struct inputPeerPhotoFileLocationLegacy;
-struct inputStickerSetThumbLegacy;
+struct null;
 struct inputPeerEmpty;
 struct inputPeerSelf;
 struct inputPeerChat;
@@ -2677,6 +2979,8 @@ struct inputMediaWebPage;
 struct inputMediaPaidMedia;
 struct inputMediaTodo;
 struct inputMediaStakeDice;
+struct inputMediaWidget;
+struct inputMediaWidgetId;
 struct inputChatPhotoEmpty;
 struct inputChatUploadedPhoto;
 struct inputChatPhoto;
@@ -2756,6 +3060,7 @@ struct messageMediaGiveawayResults;
 struct messageMediaPaidMedia;
 struct messageMediaToDo;
 struct messageMediaVideoStream;
+struct messageMediaWidget;
 struct messageActionEmpty;
 struct messageActionChatCreate;
 struct messageActionChatEditTitle;
@@ -2825,6 +3130,11 @@ struct messageActionPollDeleteAnswer;
 struct messageActionManagedBotCreated;
 struct messageActionChangeCommunity;
 struct messageActionChatJoinedViaCommunity;
+struct messageActionGramTransfer;
+struct messageActionWalletTonConnectRequest;
+struct messageActionNoPaidMessagesTokenUsed;
+struct messageActionStarGiftOnchainOffer;
+struct messageActionBotInvite;
 struct dialog;
 struct dialogFolder;
 struct dialogCommunity;
@@ -3068,6 +3378,23 @@ struct updateDeleteEphemeralMessages;
 struct updateEditEphemeralMessage;
 struct updateEphemeralBotCallbackQuery;
 struct updateBotStarsSubscription;
+struct updateWalletState;
+struct updateSentWalletTransaction;
+struct updateWalletGaslessInfo;
+struct updateWalletTonConnectSession;
+struct updateWalletTonConnectPendingDisconnect;
+struct updateEditForumTopic;
+struct updateBotWidgetQuery;
+struct updateInlineBotWidgetQuery;
+struct updateBotWidgetCopyQuery;
+struct updateMessageWidgetData;
+struct updateTranscribedAudioFile;
+struct updateBotProfileWidgetQuery;
+struct updateBotProfileWidgetData;
+struct updateBotProfileWidget;
+struct updateReadFeed;
+struct updateSimBindState;
+struct updateForYouSettings;
 struct updates_state;
 struct updates_differenceEmpty;
 struct updates_difference;
@@ -3275,6 +3602,7 @@ struct messageEntityFormattedDate;
 struct messageEntityDiffInsert;
 struct messageEntityDiffReplace;
 struct messageEntityDiffDelete;
+struct messageEntityTonAddress;
 struct inputChannelEmpty;
 struct inputChannel;
 struct inputChannelFromMessage;
@@ -3314,6 +3642,8 @@ struct inputBotInlineMessageGame;
 struct inputBotInlineMessageMediaInvoice;
 struct inputBotInlineMessageMediaWebPage;
 struct inputBotInlineMessageRichMessage;
+struct inputBotInlineMessageWidget;
+struct inputBotInlineMessageWidgetId;
 struct inputBotInlineResult;
 struct inputBotInlineResultPhoto;
 struct inputBotInlineResultDocument;
@@ -3326,6 +3656,7 @@ struct botInlineMessageMediaContact;
 struct botInlineMessageMediaInvoice;
 struct botInlineMessageMediaWebPage;
 struct botInlineMessageRichMessage;
+struct botInlineMessageWidget;
 struct botInlineResult;
 struct botInlineMediaResult;
 struct messages_botResults;
@@ -3420,6 +3751,7 @@ struct textMentionName;
 struct textDate;
 struct textDiff;
 struct textButton;
+struct textTonAddress;
 struct pageBlockUnsupported;
 struct pageBlockTitle;
 struct pageBlockSubtitle;
@@ -4217,7 +4549,6 @@ struct auth_passkeyLoginOptions;
 struct inputPasskeyResponseRegister;
 struct inputPasskeyResponseLogin;
 struct inputPasskeyCredentialPublicKey;
-struct inputPasskeyCredentialFirebasePNV;
 struct starGiftBackground;
 struct starGiftAuctionRound;
 struct starGiftAuctionRoundExtendable;
@@ -4293,13 +4624,113 @@ struct richButtonStyle;
 struct pageButton;
 struct ephemeral_welcomeMessagesNotModified;
 struct ephemeral_welcomeMessages;
+struct currencyRate;
+struct payments_currencyRates;
+struct toncenter_apiResponse;
+struct toncenter_streamingUrl;
+struct onrampMethodAvailability;
+struct onrampProviderInfo;
+struct onrampAvailability;
+struct onrampLimits;
+struct onrampQuote;
+struct onrampSession;
+struct walletStateEmpty;
+struct walletState;
+struct walletUserAddress;
+struct wallet_userAddresses;
+struct walletTransactionPeerUser;
+struct walletTransactionPeerAddress;
+struct walletTransactionPeerOnramp;
+struct walletTransactionPeerUnsupported;
+struct walletTransactionPeerChannel;
+struct walletTransactionPeerTelegramGift;
+struct walletTransactionPeerOnchainGift;
+struct walletTransactionPeerStaking;
+struct walletTransaction;
+struct wallet_transactions;
+struct wallet_secretPhraseParts;
+struct wallet_encryptedSecretPhrasePart;
+struct wallet_holderDc;
+struct wallet_proofChallenge;
+struct walletOwnershipProof;
+struct inputWalletNew;
+struct inputWalletImported;
+struct tonConnectManifest;
+struct tonConnectSession;
+struct wallet_tonConnectChallenge;
+struct tonConnectNextEventId;
+struct tonConnectRequest;
+struct wallet_tonConnectPending;
+struct wallet_tonConnectSessions;
+struct wallet_existingBalance;
+struct wallet_nftAttribute;
+struct wallet_nftItem;
+struct wallet_nftItems;
 struct auth_firebasePnvIntent;
-struct test_useConfigSimple;
-struct test_parseInputAppEvent;
-struct invokeWithBusinessConnectionPrefix;
-struct invokeWithGooglePlayIntegrityPrefix;
-struct invokeWithApnsSecretPrefix;
-struct invokeWithReCaptchaPrefix;
+struct inputTonConnectOauthSession;
+struct exportedNoPaidMessagesToken;
+struct shareThemeDefault;
+struct shareThemeEmojiBackdrop;
+struct shareThemeGift;
+struct inputShareThemeGift;
+struct shareThemeBackdropOption;
+struct shareThemeBackdropsNotModified;
+struct shareThemeBackdrops;
+struct inputWalletCardSticker;
+struct wallet_cardSticker;
+struct wallet_card;
+struct payments_starGiftDepositPayload;
+struct userWallet;
+struct widgetQueryTypeData;
+struct widgetQueryTypeSignData;
+struct widgetQueryTypeSentTransaction;
+struct messages_botWidgetQueryAnswer;
+struct messages_widgetPublicDataNotModified;
+struct messages_widgetPublicData;
+struct walletOnchainGiftActionBuy;
+struct walletOnchainGiftActionDelist;
+struct walletOnchainGiftActionChangePrice;
+struct walletOnchainGiftActionOfferCreate;
+struct walletOnchainGiftActionOfferAccept;
+struct walletOnchainGiftActionOfferCancel;
+struct walletOnchainGiftActionOfferDecline;
+struct walletOnchainGiftActionOfferExpire;
+struct payments_starGiftOnchainSalePayload;
+struct payments_starGiftOnchainFixedSalePayload;
+struct payments_starGiftOnchainOfferTxInitState;
+struct payments_starGiftOnchainOfferTxMessage;
+struct payments_starGiftOnchainOfferTx;
+struct inputAiComposeStyle;
+struct transcriptionModel;
+struct botProfileWidget;
+struct feedPosition;
+struct feed_feedMessagesNotModified;
+struct feed_feedMessages;
+struct feedItemMessage;
+struct feedItemMessageGroup;
+struct feedItemInterestCategories;
+struct feed_forYouFeed;
+struct feed_interestCategory;
+struct feed_interestCategoriesNotModified;
+struct feed_interestCategories;
+struct inputFeedEvent;
+struct voipModel;
+struct walletStakingInfo;
+struct walletStakingPrepared;
+struct walletStakingActionDeposit;
+struct walletStakingActionWithdraw;
+struct walletStakingActionWithdrawPending;
+struct inputSimInfo;
+struct inputSimBindDiagnosticSubscription;
+struct inputSimBindDiagnosticEvent;
+struct account_simBindState;
+struct account_simBindChallenge;
+struct feedSourcesSettings;
+struct feedSettings;
+struct inputFeedPost;
+struct inputFeedPostText;
+struct feed_hiddenChannel;
+struct feed_hiddenChannels;
 struct invokeAfterMsg;
 struct invokeAfterMsgs;
 struct initConnection;
@@ -4337,6 +4768,7 @@ struct auth_reportMissingCode;
 struct auth_checkPaidAuth;
 struct auth_initPasskeyLogin;
 struct auth_finishPasskeyLogin;
+struct auth_cancelWebTokenAuthorization;
 struct auth_initFirebasePnvLogin;
 struct auth_finishFirebasePnvLogin;
 struct auth_firebasePnvSignUp;
@@ -4468,6 +4900,13 @@ struct account_getWebBrowserSettings;
 struct account_updateWebBrowserSettings;
 struct account_toggleWebBrowserSettingsException;
 struct account_deleteWebBrowserSettingsExceptions;
+struct account_requestSimBind;
+struct account_confirmSimBind;
+struct account_requestSimBindOutbound;
+struct account_confirmSimBindOutbound;
+struct account_getSimBindState;
+struct account_reportSimState;
+struct account_reportSimBindDiagnostics;
 struct users_getUsers;
 struct users_getFullUser;
 struct users_setSecureValueErrors;
@@ -4503,6 +4942,8 @@ struct contacts_setBlocked;
 struct contacts_getBirthdays;
 struct contacts_getSponsoredPeers;
 struct contacts_updateContactNote;
+struct contacts_exportNoPaidMessagesToken;
+struct contacts_importNoPaidMessagesToken;
 struct messages_getMessages;
 struct messages_getDialogs;
 struct messages_getHistory;
@@ -4762,6 +5203,21 @@ struct messages_getRichMessage;
 struct messages_translateRichMessage;
 struct messages_composeRichMessageWithAI;
 struct messages_requestChatJoinWebView;
+struct messages_setShareTheme;
+struct messages_getShareThemeBackdrops;
+struct messages_getBotWidgetQueryAnswer;
+struct messages_setBotWidgetQueryAnswer;
+struct messages_editMessageWidgetData;
+struct messages_editInlineBotMessageWidgetData;
+struct messages_editWidgetData;
+struct messages_getWidgetPublicData;
+struct messages_transcribeAudioFile;
+struct messages_getTranscriptionLangs;
+struct messages_inviteUsersToBot;
+struct messages_getTranscriptionModels;
+struct messages_reportFeedEvents;
+struct messages_reportNotSpam;
+struct messages_getVoipModels;
 struct updates_getState;
 struct updates_getDifference;
 struct updates_getChannelDifference;
@@ -4861,6 +5317,7 @@ struct channels_toggleAutotranslation;
 struct channels_getMessageAuthor;
 struct channels_checkSearchPostsFlood;
 struct channels_setMainProfileTab;
+struct channels_editChannelNews;
 struct bots_sendCustomRequest;
 struct bots_answerWebhookJSONQuery;
 struct bots_setBotCommands;
@@ -4899,6 +5356,13 @@ struct bots_getRequestedWebViewButton;
 struct bots_getAccessSettings;
 struct bots_editAccessSettings;
 struct bots_setJoinChatResults;
+struct bots_addUsername;
+struct bots_removeUsername;
+struct bots_setBotSettings;
+struct bots_getProfileWidgetQueryAnswer;
+struct bots_editProfileWidgetData;
+struct bots_editProfileWidgetChatData;
+struct bots_getProfileWidgetPublicData;
 struct payments_getPaymentForm;
 struct payments_getPaymentReceipt;
 struct payments_validateRequestedInfo;
@@ -4964,6 +5428,26 @@ struct payments_sendStarGiftOffer;
 struct payments_getStarGiftUpgradeAttributes;
 struct payments_getCraftStarGifts;
 struct payments_craftStarGift;
+struct payments_getCurrencyRates;
+struct payments_getOnrampProviders;
+struct payments_getOnrampBaseCurrencies;
+struct payments_getOnrampAvailability;
+struct payments_getOnrampLimits;
+struct payments_getOnrampQuote;
+struct payments_createOnrampSession;
+struct payments_withdrawStarGift;
+struct payments_depositStarGift;
+struct payments_displayStarGift;
+struct payments_deleteStarGift;
+struct payments_withdrawStarsRevenueToWallet;
+struct payments_buyStarGiftOnchain;
+struct payments_updateStarGiftOnchainPrice;
+struct payments_cancelStarGiftOnchainSale;
+struct payments_sendStarGiftOnchainOffer;
+struct payments_acceptStarGiftOnchainOffer;
+struct payments_declineStarGiftOnchainOffer;
+struct payments_cancelStarGiftOnchainOffer;
+struct payments_getResaleStarGiftsMerged;
 struct stickers_createStickerSet;
 struct stickers_removeStickerFromSet;
 struct stickers_changeStickerPosition;
@@ -5096,6 +5580,7 @@ struct aicompose_deleteTone;
 struct aicompose_getTone;
 struct aicompose_getTones;
 struct aicompose_getToneExample;
+struct aicompose_setChatStyle;
 struct communities_create;
 struct communities_togglePeerLink;
 struct communities_getJoinedCommunities;
@@ -5113,18 +5598,52 @@ struct ephemeral_editMessage;
 struct ephemeral_deleteWelcomeMessage;
 struct ephemeral_deleteAllWelcomeMessages;
 struct ephemeral_getWelcomeMessages;
-
-// long ? = Long;
-struct long_ : public ILong {
-    static constexpr uint32_t ID = 0x00000000U;
-
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::long_> deserialize(mtproto::BinaryReader& reader);
-};
+struct toncenter_performApiRequest;
+struct toncenter_getStreamingUrl;
+struct wallet_getState;
+struct wallet_getUserAddresses;
+struct wallet_getTransactions;
+struct wallet_getTransactionsByIDs;
+struct wallet_getTransactionsByMsgHash;
+struct wallet_exportSecretPhrase;
+struct wallet_fetchEncryptedSecretPhrasePart;
+struct wallet_replaceWallet;
+struct wallet_disableBackup;
+struct wallet_getBackupHolderDcs;
+struct wallet_enableBackup;
+struct wallet_getProofChallenge;
+struct wallet_sendTransfer;
+struct wallet_getGaslessInfo;
+struct wallet_getExistingWaltBalance;
+struct wallet_getNfts;
+struct wallet_tonConnectCreateSession;
+struct wallet_tonConnectRegisterKey;
+struct wallet_tonConnectSubmitConnectResult;
+struct wallet_tonConnectGetPending;
+struct wallet_tonConnectClaimRequest;
+struct wallet_tonConnectSubmitResponse;
+struct wallet_tonConnectNextEventId;
+struct wallet_tonConnectCloseSession;
+struct wallet_tonConnectGetSessions;
+struct wallet_setCardStickers;
+struct wallet_getStakingInfo;
+struct wallet_stake;
+struct wallet_unstake;
+struct feed_getFeed;
+struct feed_readFeed;
+struct feed_getForYou;
+struct feed_getInterestCategories;
+struct feed_setInterestCategories;
+struct feed_likePost;
+struct feed_dislikePost;
+struct feed_getSponsoredMessages;
+struct feed_getSettings;
+struct feed_setSelectedTab;
+struct feed_setExpandedView;
+struct feed_setForYouSettings;
+struct feed_translatePosts;
+struct feed_getHiddenChannels;
+struct feed_setChannelHidden;
 
 // boolFalse#bc799737 = Bool;
 struct boolFalse : public IBool {
@@ -5164,95 +5683,16 @@ struct error : public IError {
     static std::shared_ptr<::auragram::api::error> deserialize(mtproto::BinaryReader& reader);
 };
 
-// ipPort#d433ad73 ipv4:int port:int = IpPort;
-struct ipPort : public IIpPort {
-    static constexpr uint32_t ID = 0xd433ad73U;
+// null#56730bcc = Null;
+struct null : public INull {
+    static constexpr uint32_t ID = 0x56730bccU;
 
-    int32_t ipv4 = 0;
-    int32_t port = 0;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::ipPort> deserialize(mtproto::BinaryReader& reader);
-};
-
-// ipPortSecret#37982646 ipv4:int port:int secret:bytes = IpPort;
-struct ipPortSecret : public IIpPort {
-    static constexpr uint32_t ID = 0x37982646U;
-
-    int32_t ipv4 = 0;
-    int32_t port = 0;
-    std::vector<uint8_t> secret;
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::ipPortSecret> deserialize(mtproto::BinaryReader& reader);
-};
-
-// accessPointRule#4679b65f phone_prefix_rules:string dc_id:int ips:vector<IpPort> = AccessPointRule;
-struct accessPointRule : public IAccessPointRule {
-    static constexpr uint32_t ID = 0x4679b65fU;
-
-    std::string phone_prefix_rules;
-    int32_t dc_id = 0;
-    std::vector<std::shared_ptr<IIpPort>> ips;
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::accessPointRule> deserialize(mtproto::BinaryReader& reader);
-};
-
-// help.configSimple#5a592a6c date:int expires:int rules:vector<AccessPointRule> = help.ConfigSimple;
-struct help_configSimple : public Ihelp_ConfigSimple {
-    static constexpr uint32_t ID = 0x5a592a6cU;
-
-    int32_t date = 0;
-    int32_t expires = 0;
-    std::vector<std::shared_ptr<IAccessPointRule>> rules;
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::help_configSimple> deserialize(mtproto::BinaryReader& reader);
-};
-
-// inputPeerPhotoFileLocationLegacy#27d69997 flags:# big:flags.0?true peer:InputPeer volume_id:long local_id:int = InputFileLocation;
-struct inputPeerPhotoFileLocationLegacy : public IInputFileLocation {
-    static constexpr uint32_t ID = 0x27d69997U;
-
-    uint32_t flags = 0;
-    bool big = false;
-    std::shared_ptr<IInputPeer> peer;
-    int64_t volume_id = 0;
-    int32_t local_id = 0;
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::inputPeerPhotoFileLocationLegacy> deserialize(mtproto::BinaryReader& reader);
-};
-
-// inputStickerSetThumbLegacy#dbaeae9 stickerset:InputStickerSet volume_id:long local_id:int = InputFileLocation;
-struct inputStickerSetThumbLegacy : public IInputFileLocation {
-    static constexpr uint32_t ID = 0xdbaeae9U;
-
-    std::shared_ptr<IInputStickerSet> stickerset;
-    int64_t volume_id = 0;
-    int32_t local_id = 0;
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::inputStickerSetThumbLegacy> deserialize(mtproto::BinaryReader& reader);
+    static std::shared_ptr<::auragram::api::null> deserialize(mtproto::BinaryReader& reader);
 };
 
 // inputPeerEmpty#7f3b18ea = InputPeer;
@@ -5798,6 +6238,41 @@ struct inputMediaStakeDice : public IInputMedia {
     static std::shared_ptr<::auragram::api::inputMediaStakeDice> deserialize(mtproto::BinaryReader& reader);
 };
 
+// inputMediaWidget#44f6c04e flags:# allow_queries:flags.0?true shared_widget:flags.1?true width:int height:int html:string public_data:flags.2?string chat_data:flags.3?string = InputMedia;
+struct inputMediaWidget : public IInputMedia {
+    static constexpr uint32_t ID = 0x44f6c04eU;
+
+    uint32_t flags = 0;
+    bool allow_queries = false;
+    bool shared_widget = false;
+    int32_t width = 0;
+    int32_t height = 0;
+    std::string html;
+    std::optional<std::string> public_data;
+    std::optional<std::string> chat_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputMediaWidget> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputMediaWidgetId#7c855cb5 flags:# widget_id:long chat_data:flags.0?string = InputMedia;
+struct inputMediaWidgetId : public IInputMedia {
+    static constexpr uint32_t ID = 0x7c855cb5U;
+
+    uint32_t flags = 0;
+    int64_t widget_id = 0;
+    std::optional<std::string> chat_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputMediaWidgetId> deserialize(mtproto::BinaryReader& reader);
+};
+
 // inputChatPhotoEmpty#1ca48f57 = InputChatPhoto;
 struct inputChatPhotoEmpty : public IInputChatPhoto {
     static constexpr uint32_t ID = 0x1ca48f57U;
@@ -6221,7 +6696,7 @@ struct userEmpty : public IUser {
     static std::shared_ptr<::auragram::api::userEmpty> deserialize(mtproto::BinaryReader& reader);
 };
 
-// user#b1b8cc83 flags:# self:flags.10?true contact:flags.11?true mutual_contact:flags.12?true deleted:flags.13?true bot:flags.14?true bot_chat_history:flags.15?true bot_nochats:flags.16?true verified:flags.17?true restricted:flags.18?true min:flags.20?true bot_inline_geo:flags.21?true support:flags.23?true scam:flags.24?true apply_min_photo:flags.25?true fake:flags.26?true bot_attach_menu:flags.27?true premium:flags.28?true attach_menu_enabled:flags.29?true flags2:# bot_can_edit:flags2.1?true close_friend:flags2.2?true stories_hidden:flags2.3?true stories_unavailable:flags2.4?true contact_require_premium:flags2.10?true bot_business:flags2.11?true bot_has_main_app:flags2.13?true bot_forum_view:flags2.16?true bot_forum_can_manage_topics:flags2.17?true bot_can_manage_bots:flags2.18?true bot_guestchat:flags2.19?true bot_guard:flags2.20?true id:long access_hash:flags.0?long first_name:flags.1?string last_name:flags.2?string username:flags.3?string phone:flags.4?string photo:flags.5?UserProfilePhoto status:flags.6?UserStatus bot_info_version:flags.14?int restriction_reason:flags.18?Vector<RestrictionReason> bot_inline_placeholder:flags.19?string lang_code:flags.22?string emoji_status:flags.30?EmojiStatus usernames:flags2.0?Vector<Username> stories_max_id:flags2.5?RecentStory color:flags2.8?PeerColor profile_color:flags2.9?PeerColor bot_active_users:flags2.12?int bot_verification_icon:flags2.14?long send_paid_messages_stars:flags2.15?long linked_community_id:flags2.21?long = User;
+// user#b1b8cc83 flags:# self:flags.10?true contact:flags.11?true mutual_contact:flags.12?true deleted:flags.13?true bot:flags.14?true bot_chat_history:flags.15?true bot_nochats:flags.16?true verified:flags.17?true restricted:flags.18?true min:flags.20?true bot_inline_geo:flags.21?true support:flags.23?true scam:flags.24?true apply_min_photo:flags.25?true fake:flags.26?true bot_attach_menu:flags.27?true premium:flags.28?true attach_menu_enabled:flags.29?true flags2:# bot_can_edit:flags2.1?true close_friend:flags2.2?true stories_hidden:flags2.3?true stories_unavailable:flags2.4?true contact_require_premium:flags2.10?true bot_business:flags2.11?true bot_has_main_app:flags2.13?true bot_forum_view:flags2.16?true bot_forum_can_manage_topics:flags2.17?true bot_can_manage_bots:flags2.18?true bot_guestchat:flags2.19?true bot_guard:flags2.20?true bot_forum_sidebar:flags2.22?true id:long access_hash:flags.0?long first_name:flags.1?string last_name:flags.2?string username:flags.3?string phone:flags.4?string photo:flags.5?UserProfilePhoto status:flags.6?UserStatus bot_info_version:flags.14?int restriction_reason:flags.18?Vector<RestrictionReason> bot_inline_placeholder:flags.19?string lang_code:flags.22?string emoji_status:flags.30?EmojiStatus usernames:flags2.0?Vector<Username> stories_max_id:flags2.5?RecentStory color:flags2.8?PeerColor profile_color:flags2.9?PeerColor bot_active_users:flags2.12?int bot_verification_icon:flags2.14?long send_paid_messages_stars:flags2.15?long linked_community_id:flags2.21?long = User;
 struct user : public IUser {
     static constexpr uint32_t ID = 0xb1b8cc83U;
 
@@ -6257,6 +6732,7 @@ struct user : public IUser {
     bool bot_can_manage_bots = false;
     bool bot_guestchat = false;
     bool bot_guard = false;
+    bool bot_forum_sidebar = false;
     int64_t id = 0;
     std::optional<int64_t> access_hash;
     std::optional<std::string> first_name;
@@ -6451,9 +6927,9 @@ struct chatForbidden : public IChat {
     static std::shared_ptr<::auragram::api::chatForbidden> deserialize(mtproto::BinaryReader& reader);
 };
 
-// channel#d49f34c6 flags:# creator:flags.0?true left:flags.2?true broadcast:flags.5?true verified:flags.7?true megagroup:flags.8?true restricted:flags.9?true signatures:flags.11?true min:flags.12?true scam:flags.19?true has_link:flags.20?true has_geo:flags.21?true slowmode_enabled:flags.22?true call_active:flags.23?true call_not_empty:flags.24?true fake:flags.25?true gigagroup:flags.26?true noforwards:flags.27?true join_to_send:flags.28?true join_request:flags.29?true forum:flags.30?true flags2:# stories_hidden:flags2.1?true stories_hidden_min:flags2.2?true stories_unavailable:flags2.3?true signature_profiles:flags2.12?true autotranslation:flags2.15?true broadcast_messages_allowed:flags2.16?true monoforum:flags2.17?true forum_tabs:flags2.19?true id:long access_hash:flags.13?long title:string username:flags.6?string photo:ChatPhoto date:int restriction_reason:flags.9?Vector<RestrictionReason> admin_rights:flags.14?ChatAdminRights banned_rights:flags.15?ChatBannedRights default_banned_rights:flags.18?ChatBannedRights participants_count:flags.17?int usernames:flags2.0?Vector<Username> stories_max_id:flags2.4?RecentStory color:flags2.7?PeerColor profile_color:flags2.8?PeerColor emoji_status:flags2.9?EmojiStatus level:flags2.10?int subscription_until_date:flags2.11?int bot_verification_icon:flags2.13?long send_paid_messages_stars:flags2.14?long linked_monoforum_id:flags2.18?long linked_community_id:flags2.20?long = Chat;
+// channel#7ad15240 flags:# creator:flags.0?true left:flags.2?true broadcast:flags.5?true verified:flags.7?true megagroup:flags.8?true restricted:flags.9?true signatures:flags.11?true min:flags.12?true scam:flags.19?true has_link:flags.20?true has_geo:flags.21?true slowmode_enabled:flags.22?true call_active:flags.23?true call_not_empty:flags.24?true fake:flags.25?true gigagroup:flags.26?true noforwards:flags.27?true join_to_send:flags.28?true join_request:flags.29?true forum:flags.30?true flags2:# stories_hidden:flags2.1?true stories_hidden_min:flags2.2?true stories_unavailable:flags2.3?true signature_profiles:flags2.12?true autotranslation:flags2.15?true broadcast_messages_allowed:flags2.16?true monoforum:flags2.17?true forum_tabs:flags2.19?true in_news:flags2.21?true forum_sidebar:flags2.23?true id:long access_hash:flags.13?long title:string username:flags.6?string photo:ChatPhoto date:int restriction_reason:flags.9?Vector<RestrictionReason> admin_rights:flags.14?ChatAdminRights banned_rights:flags.15?ChatBannedRights default_banned_rights:flags.18?ChatBannedRights participants_count:flags.17?int usernames:flags2.0?Vector<Username> stories_max_id:flags2.4?RecentStory color:flags2.7?PeerColor profile_color:flags2.8?PeerColor emoji_status:flags2.9?EmojiStatus level:flags2.10?int subscription_until_date:flags2.11?int bot_verification_icon:flags2.13?long send_paid_messages_stars:flags2.14?long linked_monoforum_id:flags2.18?long linked_community_id:flags2.20?long pinned_msg_id:flags2.22?int = Chat;
 struct channel : public IChat {
-    static constexpr uint32_t ID = 0xd49f34c6U;
+    static constexpr uint32_t ID = 0x7ad15240U;
 
     uint32_t flags = 0;
     bool creator = false;
@@ -6485,6 +6961,8 @@ struct channel : public IChat {
     bool broadcast_messages_allowed = false;
     bool monoforum = false;
     bool forum_tabs = false;
+    bool in_news = false;
+    bool forum_sidebar = false;
     int64_t id = 0;
     std::optional<int64_t> access_hash;
     std::string title;
@@ -6507,6 +6985,7 @@ struct channel : public IChat {
     std::optional<int64_t> send_paid_messages_stars;
     std::optional<int64_t> linked_monoforum_id;
     std::optional<int64_t> linked_community_id;
+    std::optional<int32_t> pinned_msg_id;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -6610,9 +7089,9 @@ struct chatFull : public IChatFull {
     static std::shared_ptr<::auragram::api::chatFull> deserialize(mtproto::BinaryReader& reader);
 };
 
-// channelFull#a04e8d3a flags:# can_view_participants:flags.3?true can_set_username:flags.6?true can_set_stickers:flags.7?true hidden_prehistory:flags.10?true can_set_location:flags.16?true has_scheduled:flags.19?true can_view_stats:flags.20?true blocked:flags.22?true flags2:# can_delete_channel:flags2.0?true antispam:flags2.1?true participants_hidden:flags2.2?true translations_disabled:flags2.3?true stories_pinned_available:flags2.5?true view_forum_as_messages:flags2.6?true restricted_sponsored:flags2.11?true can_view_revenue:flags2.12?true paid_media_allowed:flags2.14?true can_view_stars_revenue:flags2.15?true paid_reactions_available:flags2.16?true stargifts_available:flags2.19?true paid_messages_available:flags2.20?true has_welcome_messages:flags2.24?true id:long about:string participants_count:flags.0?int admins_count:flags.1?int kicked_count:flags.2?int banned_count:flags.2?int online_count:flags.13?int read_inbox_max_id:int read_outbox_max_id:int unread_count:int chat_photo:Photo notify_settings:PeerNotifySettings exported_invite:flags.23?ExportedChatInvite bot_info:Vector<BotInfo> migrated_from_chat_id:flags.4?long migrated_from_max_id:flags.4?int pinned_msg_id:flags.5?int stickerset:flags.8?StickerSet available_min_id:flags.9?int folder_id:flags.11?int linked_chat_id:flags.14?long location:flags.15?ChannelLocation slowmode_seconds:flags.17?int slowmode_next_send_date:flags.18?int stats_dc:flags.12?int pts:int call:flags.21?InputGroupCall ttl_period:flags.24?int pending_suggestions:flags.25?Vector<string> groupcall_default_join_as:flags.26?Peer theme_emoticon:flags.27?string requests_pending:flags.28?int recent_requesters:flags.28?Vector<long> default_send_as:flags.29?Peer available_reactions:flags.30?ChatReactions reactions_limit:flags2.13?int stories:flags2.4?PeerStories wallpaper:flags2.7?WallPaper boosts_applied:flags2.8?int boosts_unrestrict:flags2.9?int emojiset:flags2.10?StickerSet bot_verification:flags2.17?BotVerification stargifts_count:flags2.18?int send_paid_messages_stars:flags2.21?long main_tab:flags2.22?ProfileTab guard_bot_id:flags2.23?long = ChatFull;
+// channelFull#c4c4dd40 flags:# can_view_participants:flags.3?true can_set_username:flags.6?true can_set_stickers:flags.7?true hidden_prehistory:flags.10?true can_set_location:flags.16?true has_scheduled:flags.19?true can_view_stats:flags.20?true blocked:flags.22?true flags2:# can_delete_channel:flags2.0?true antispam:flags2.1?true participants_hidden:flags2.2?true translations_disabled:flags2.3?true stories_pinned_available:flags2.5?true view_forum_as_messages:flags2.6?true restricted_sponsored:flags2.11?true can_view_revenue:flags2.12?true paid_media_allowed:flags2.14?true can_view_stars_revenue:flags2.15?true paid_reactions_available:flags2.16?true stargifts_available:flags2.19?true paid_messages_available:flags2.20?true has_welcome_messages:flags2.24?true id:long about:string participants_count:flags.0?int admins_count:flags.1?int kicked_count:flags.2?int banned_count:flags.2?int online_count:flags.13?int read_inbox_max_id:int read_outbox_max_id:int unread_count:int chat_photo:Photo notify_settings:PeerNotifySettings exported_invite:flags.23?ExportedChatInvite bot_info:Vector<BotInfo> migrated_from_chat_id:flags.4?long migrated_from_max_id:flags.4?int pinned_msg_id:flags.5?int stickerset:flags.8?StickerSet available_min_id:flags.9?int folder_id:flags.11?int linked_chat_id:flags.14?long location:flags.15?ChannelLocation slowmode_seconds:flags.17?int slowmode_next_send_date:flags.18?int stats_dc:flags.12?int pts:int call:flags.21?InputGroupCall ttl_period:flags.24?int pending_suggestions:flags.25?Vector<string> groupcall_default_join_as:flags.26?Peer theme_emoticon:flags.27?string requests_pending:flags.28?int recent_requesters:flags.28?Vector<long> default_send_as:flags.29?Peer available_reactions:flags.30?ChatReactions reactions_limit:flags2.13?int stories:flags2.4?PeerStories wallpaper:flags2.7?WallPaper boosts_applied:flags2.8?int boosts_unrestrict:flags2.9?int emojiset:flags2.10?StickerSet bot_verification:flags2.17?BotVerification stargifts_count:flags2.18?int send_paid_messages_stars:flags2.21?long main_tab:flags2.22?ProfileTab guard_bot_id:flags2.23?long share_theme:flags2.25?ShareTheme = ChatFull;
 struct channelFull : public IChatFull {
-    static constexpr uint32_t ID = 0xa04e8d3aU;
+    static constexpr uint32_t ID = 0xc4c4dd40U;
 
     uint32_t flags = 0;
     bool can_view_participants = false;
@@ -6684,6 +7163,7 @@ struct channelFull : public IChatFull {
     std::optional<int64_t> send_paid_messages_stars;
     std::optional<std::shared_ptr<IProfileTab>> main_tab;
     std::optional<int64_t> guard_bot_id;
+    std::optional<std::shared_ptr<IShareTheme>> share_theme;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -6692,15 +7172,16 @@ struct channelFull : public IChatFull {
     static std::shared_ptr<::auragram::api::channelFull> deserialize(mtproto::BinaryReader& reader);
 };
 
-// communityFull#cbb7a507 flags:# id:long about:string chat_photo:Photo linked_peers:Vector<CommunityPeer> admins_count:flags.1?int kicked_count:flags.2?int peer_link_requests_pending:flags.0?int = ChatFull;
+// communityFull#706702fb flags:# id:long about:string chat_photo:Photo linked_peers:Vector<CommunityPeer> notify_settings:flags.3?PeerNotifySettings admins_count:flags.1?int kicked_count:flags.2?int peer_link_requests_pending:flags.0?int = ChatFull;
 struct communityFull : public IChatFull {
-    static constexpr uint32_t ID = 0xcbb7a507U;
+    static constexpr uint32_t ID = 0x706702fbU;
 
     uint32_t flags = 0;
     int64_t id = 0;
     std::string about;
     std::shared_ptr<IPhoto> chat_photo;
     std::vector<std::shared_ptr<ICommunityPeer>> linked_peers;
+    std::optional<std::shared_ptr<IPeerNotifySettings>> notify_settings;
     std::optional<int32_t> admins_count;
     std::optional<int32_t> kicked_count;
     std::optional<int32_t> peer_link_requests_pending;
@@ -7249,6 +7730,29 @@ struct messageMediaVideoStream : public IMessageMedia {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::messageMediaVideoStream> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messageMediaWidget#2238f214 flags:# is_copy:flags.0?true can_query:flags.1?true background_query:flags.2?true width:int height:int payload:bytes public_data:flags.3?string public_data_hash:flags.3?long chat_data:flags.4?string widget_id:flags.5?long = MessageMedia;
+struct messageMediaWidget : public IMessageMedia {
+    static constexpr uint32_t ID = 0x2238f214U;
+
+    uint32_t flags = 0;
+    bool is_copy = false;
+    bool can_query = false;
+    bool background_query = false;
+    int32_t width = 0;
+    int32_t height = 0;
+    std::vector<uint8_t> payload;
+    std::optional<std::string> public_data;
+    std::optional<int64_t> public_data_hash;
+    std::optional<std::string> chat_data;
+    std::optional<int64_t> widget_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messageMediaWidget> deserialize(mtproto::BinaryReader& reader);
 };
 
 // messageActionEmpty#b6aef7b0 = MessageAction;
@@ -8302,7 +8806,99 @@ struct messageActionChatJoinedViaCommunity : public IMessageAction {
     static std::shared_ptr<::auragram::api::messageActionChatJoinedViaCommunity> deserialize(mtproto::BinaryReader& reader);
 };
 
-// dialog#fc89f7f3 flags:# pinned:flags.2?true unread_mark:flags.3?true view_forum_as_messages:flags.6?true peer:Peer top_message:int read_inbox_max_id:int read_outbox_max_id:int unread_count:int unread_mentions_count:int unread_reactions_count:int unread_poll_votes_count:int notify_settings:PeerNotifySettings pts:flags.0?int draft:flags.1?DraftMessage folder_id:flags.4?int ttl_period:flags.5?int = Dialog;
+// messageActionGramTransfer#34f87469 flags:# comment_encrypted:flags.1?true amount:long peer_address:string transaction_id:string comment:flags.0?string onramp_provider_name:flags.2?string = MessageAction;
+struct messageActionGramTransfer : public IMessageAction {
+    static constexpr uint32_t ID = 0x34f87469U;
+
+    uint32_t flags = 0;
+    bool comment_encrypted = false;
+    int64_t amount = 0;
+    std::string peer_address;
+    std::string transaction_id;
+    std::optional<std::string> comment;
+    std::optional<std::string> onramp_provider_name;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messageActionGramTransfer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messageActionWalletTonConnectRequest#69b8c4bf flags:# accepted:flags.2?true declined:flags.3?true session_id:long expires:int topic:flags.0?string trace_id:flags.1?string dapp_name:flags.4?string = MessageAction;
+struct messageActionWalletTonConnectRequest : public IMessageAction {
+    static constexpr uint32_t ID = 0x69b8c4bfU;
+
+    uint32_t flags = 0;
+    bool accepted = false;
+    bool declined = false;
+    int64_t session_id = 0;
+    int32_t expires = 0;
+    std::optional<std::string> topic;
+    std::optional<std::string> trace_id;
+    std::optional<std::string> dapp_name;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messageActionWalletTonConnectRequest> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messageActionNoPaidMessagesTokenUsed#c1d2f1c6 = MessageAction;
+struct messageActionNoPaidMessagesTokenUsed : public IMessageAction {
+    static constexpr uint32_t ID = 0xc1d2f1c6U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messageActionNoPaidMessagesTokenUsed> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messageActionStarGiftOnchainOffer#444a6568 flags:# accepted:flags.0?true declined:flags.1?true cancelled:flags.2?true expired:flags.3?true settled:flags.6?true buyer:flags.7?true cancelling:flags.8?true offer_id:long gift:StarGift amount:long fee_bps:int expires_at:int offer_address:string buyer_refund:flags.4?long fine:flags.5?long = MessageAction;
+struct messageActionStarGiftOnchainOffer : public IMessageAction {
+    static constexpr uint32_t ID = 0x444a6568U;
+
+    uint32_t flags = 0;
+    bool accepted = false;
+    bool declined = false;
+    bool cancelled = false;
+    bool expired = false;
+    bool settled = false;
+    bool buyer = false;
+    bool cancelling = false;
+    int64_t offer_id = 0;
+    std::shared_ptr<IStarGift> gift;
+    int64_t amount = 0;
+    int32_t fee_bps = 0;
+    int32_t expires_at = 0;
+    std::string offer_address;
+    std::optional<int64_t> buyer_refund;
+    std::optional<int64_t> fine;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messageActionStarGiftOnchainOffer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messageActionBotInvite#e509b17b inviter_id:long = MessageAction;
+struct messageActionBotInvite : public IMessageAction {
+    static constexpr uint32_t ID = 0xe509b17bU;
+
+    int64_t inviter_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messageActionBotInvite> deserialize(mtproto::BinaryReader& reader);
+};
+
+// dialog#fc89f7f3 flags:# pinned:flags.2?true unread_mark:flags.3?true view_forum_as_messages:flags.6?true spam:flags.7?true peer:Peer top_message:int read_inbox_max_id:int read_outbox_max_id:int unread_count:int unread_mentions_count:int unread_reactions_count:int unread_poll_votes_count:int notify_settings:PeerNotifySettings pts:flags.0?int draft:flags.1?DraftMessage folder_id:flags.4?int ttl_period:flags.5?int = Dialog;
 struct dialog : public IDialog {
     static constexpr uint32_t ID = 0xfc89f7f3U;
 
@@ -8310,6 +8906,7 @@ struct dialog : public IDialog {
     bool pinned = false;
     bool unread_mark = false;
     bool view_forum_as_messages = false;
+    bool spam = false;
     std::shared_ptr<IPeer> peer;
     int32_t top_message = 0;
     int32_t read_inbox_max_id = 0;
@@ -8735,9 +9332,9 @@ struct peerNotifySettings : public IPeerNotifySettings {
     static std::shared_ptr<::auragram::api::peerNotifySettings> deserialize(mtproto::BinaryReader& reader);
 };
 
-// peerSettings#f47741f7 flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int = PeerSettings;
+// peerSettings#2441c84b flags:# report_spam:flags.0?true add_contact:flags.1?true block_contact:flags.2?true share_contact:flags.3?true need_contacts_exception:flags.4?true report_geo:flags.5?true autoarchived:flags.7?true invite_members:flags.8?true request_chat_broadcast:flags.10?true business_bot_paused:flags.11?true business_bot_can_reply:flags.12?true spam:flags.21?true geo_distance:flags.6?int request_chat_title:flags.9?string request_chat_date:flags.9?int business_bot_id:flags.13?long business_bot_manage_url:flags.13?string charge_paid_message_stars:flags.14?long registration_month:flags.15?string phone_country:flags.16?string name_change_date:flags.17?int photo_change_date:flags.18?int bot_inviter_id:flags.19?long bot_owner_id:flags.20?long = PeerSettings;
 struct peerSettings : public IPeerSettings {
-    static constexpr uint32_t ID = 0xf47741f7U;
+    static constexpr uint32_t ID = 0x2441c84bU;
 
     uint32_t flags = 0;
     bool report_spam = false;
@@ -8751,6 +9348,7 @@ struct peerSettings : public IPeerSettings {
     bool request_chat_broadcast = false;
     bool business_bot_paused = false;
     bool business_bot_can_reply = false;
+    bool spam = false;
     std::optional<int32_t> geo_distance;
     std::optional<std::string> request_chat_title;
     std::optional<int32_t> request_chat_date;
@@ -8761,6 +9359,8 @@ struct peerSettings : public IPeerSettings {
     std::optional<std::string> phone_country;
     std::optional<int32_t> name_change_date;
     std::optional<int32_t> photo_change_date;
+    std::optional<int64_t> bot_inviter_id;
+    std::optional<int64_t> bot_owner_id;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -8928,9 +9528,9 @@ struct inputReportReasonPersonalDetails : public IReportReason {
     static std::shared_ptr<::auragram::api::inputReportReasonPersonalDetails> deserialize(mtproto::BinaryReader& reader);
 };
 
-// userFull#6cbe645 flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true stories_pinned_available:flags.26?true blocked_my_stories_from:flags.27?true wallpaper_overridden:flags.28?true contact_require_premium:flags.29?true read_dates_private:flags.30?true flags2:# sponsored_enabled:flags2.7?true can_view_revenue:flags2.9?true bot_can_manage_emoji_status:flags2.10?true display_gifts_button:flags2.16?true noforwards_my_enabled:flags2.23?true noforwards_peer_enabled:flags2.24?true unofficial_security_risk:flags2.26?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme:flags.15?ChatTheme private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights wallpaper:flags.24?WallPaper stories:flags.25?PeerStories business_work_hours:flags2.0?BusinessWorkHours business_location:flags2.1?BusinessLocation business_greeting_message:flags2.2?BusinessGreetingMessage business_away_message:flags2.3?BusinessAwayMessage business_intro:flags2.4?BusinessIntro birthday:flags2.5?Birthday personal_channel_id:flags2.6?long personal_channel_message:flags2.6?int stargifts_count:flags2.8?int starref_program:flags2.11?StarRefProgram bot_verification:flags2.12?BotVerification send_paid_messages_stars:flags2.14?long disallowed_gifts:flags2.15?DisallowedGiftsSettings stars_rating:flags2.17?StarsRating stars_my_pending_rating:flags2.18?StarsRating stars_my_pending_rating_date:flags2.18?int main_tab:flags2.20?ProfileTab saved_music:flags2.21?Document note:flags2.22?TextWithEntities bot_manager_id:flags2.25?long = UserFull;
+// userFull#12c774ad flags:# blocked:flags.0?true phone_calls_available:flags.4?true phone_calls_private:flags.5?true can_pin_message:flags.7?true has_scheduled:flags.12?true video_calls_available:flags.13?true voice_messages_forbidden:flags.20?true translations_disabled:flags.23?true stories_pinned_available:flags.26?true blocked_my_stories_from:flags.27?true wallpaper_overridden:flags.28?true contact_require_premium:flags.29?true read_dates_private:flags.30?true flags2:# sponsored_enabled:flags2.7?true can_view_revenue:flags2.9?true bot_can_manage_emoji_status:flags2.10?true display_gifts_button:flags2.16?true noforwards_my_enabled:flags2.23?true noforwards_peer_enabled:flags2.24?true unofficial_security_risk:flags2.26?true id:long about:flags.1?string settings:PeerSettings personal_photo:flags.21?Photo profile_photo:flags.2?Photo fallback_photo:flags.22?Photo notify_settings:PeerNotifySettings bot_info:flags.3?BotInfo pinned_msg_id:flags.6?int common_chats_count:int folder_id:flags.11?int ttl_period:flags.14?int theme:flags.15?ChatTheme private_forward_name:flags.16?string bot_group_admin_rights:flags.17?ChatAdminRights bot_broadcast_admin_rights:flags.18?ChatAdminRights wallpaper:flags.24?WallPaper stories:flags.25?PeerStories business_work_hours:flags2.0?BusinessWorkHours business_location:flags2.1?BusinessLocation business_greeting_message:flags2.2?BusinessGreetingMessage business_away_message:flags2.3?BusinessAwayMessage business_intro:flags2.4?BusinessIntro birthday:flags2.5?Birthday personal_channel_id:flags2.6?long personal_channel_message:flags2.6?int stargifts_count:flags2.8?int starref_program:flags2.11?StarRefProgram bot_verification:flags2.12?BotVerification send_paid_messages_stars:flags2.14?long disallowed_gifts:flags2.15?DisallowedGiftsSettings stars_rating:flags2.17?StarsRating stars_my_pending_rating:flags2.18?StarsRating stars_my_pending_rating_date:flags2.18?int main_tab:flags2.20?ProfileTab saved_music:flags2.21?Document note:flags2.22?TextWithEntities bot_manager_id:flags2.25?long wallet_card:flags2.19?wallet.Card share_theme:flags2.27?ShareTheme bot_profile_widget:flags2.28?BotProfileWidget = UserFull;
 struct userFull : public IUserFull {
-    static constexpr uint32_t ID = 0x6cbe645U;
+    static constexpr uint32_t ID = 0x12c774adU;
 
     uint32_t flags = 0;
     bool blocked = false;
@@ -8992,6 +9592,9 @@ struct userFull : public IUserFull {
     std::optional<std::shared_ptr<IDocument>> saved_music;
     std::optional<std::shared_ptr<ITextWithEntities>> note;
     std::optional<int64_t> bot_manager_id;
+    std::optional<std::shared_ptr<Iwallet_Card>> wallet_card;
+    std::optional<std::shared_ptr<IShareTheme>> share_theme;
+    std::optional<std::shared_ptr<IBotProfileWidget>> bot_profile_widget;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -9116,10 +9719,12 @@ struct contacts_blockedSlice : public Icontacts_Blocked {
     static std::shared_ptr<::auragram::api::contacts_blockedSlice> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messages.dialogs#15ba6c40 dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs;
+// messages.dialogs#2dfdd993 flags:# topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs;
 struct messages_dialogs : public Imessages_Dialogs {
-    static constexpr uint32_t ID = 0x15ba6c40U;
+    static constexpr uint32_t ID = 0x2dfdd993U;
 
+    uint32_t flags = 0;
+    std::optional<std::vector<std::shared_ptr<IForumTopic>>> topics;
     std::vector<std::shared_ptr<IDialog>> dialogs;
     std::vector<std::shared_ptr<IMessage>> messages;
     std::vector<std::shared_ptr<IChat>> chats;
@@ -9132,11 +9737,13 @@ struct messages_dialogs : public Imessages_Dialogs {
     static std::shared_ptr<::auragram::api::messages_dialogs> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messages.dialogsSlice#71e094f3 count:int dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs;
+// messages.dialogsSlice#d1747044 flags:# count:int topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = messages.Dialogs;
 struct messages_dialogsSlice : public Imessages_Dialogs {
-    static constexpr uint32_t ID = 0x71e094f3U;
+    static constexpr uint32_t ID = 0xd1747044U;
 
+    uint32_t flags = 0;
     int32_t count = 0;
+    std::optional<std::vector<std::shared_ptr<IForumTopic>>> topics;
     std::vector<std::shared_ptr<IDialog>> dialogs;
     std::vector<std::shared_ptr<IMessage>> messages;
     std::vector<std::shared_ptr<IChat>> chats;
@@ -9876,13 +10483,15 @@ struct updateReadMessagesContents : public IUpdate {
     static std::shared_ptr<::auragram::api::updateReadMessagesContents> deserialize(mtproto::BinaryReader& reader);
 };
 
-// updateChannelTooLong#108d941f flags:# channel_id:long pts:flags.0?int = Update;
+// updateChannelTooLong#f4e4e5a flags:# channel_id:long pts:flags.0?int last_msg_id:flags.1?int last_msg_date:flags.1?int = Update;
 struct updateChannelTooLong : public IUpdate {
-    static constexpr uint32_t ID = 0x108d941fU;
+    static constexpr uint32_t ID = 0xf4e4e5aU;
 
     uint32_t flags = 0;
     int64_t channel_id = 0;
     std::optional<int32_t> pts;
+    std::optional<int32_t> last_msg_id;
+    std::optional<int32_t> last_msg_date;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -11984,6 +12593,288 @@ struct updateBotStarsSubscription : public IUpdate {
     static std::shared_ptr<::auragram::api::updateBotStarsSubscription> deserialize(mtproto::BinaryReader& reader);
 };
 
+// updateWalletState#6ac3f2aa state:WalletState = Update;
+struct updateWalletState : public IUpdate {
+    static constexpr uint32_t ID = 0x6ac3f2aaU;
+
+    std::shared_ptr<IWalletState> state;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateWalletState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateSentWalletTransaction#b1434d4a flags:# gasless:flags.0?true msg_hash:string transaction:flags.1?WalletTransaction = Update;
+struct updateSentWalletTransaction : public IUpdate {
+    static constexpr uint32_t ID = 0xb1434d4aU;
+
+    uint32_t flags = 0;
+    bool gasless = false;
+    std::string msg_hash;
+    std::optional<std::shared_ptr<IWalletTransaction>> transaction;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateSentWalletTransaction> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateWalletGaslessInfo#a8ae1cac flags:# available:flags.0?true left:int reset_at:int min_amount:long relayer_address:string = Update;
+struct updateWalletGaslessInfo : public IUpdate {
+    static constexpr uint32_t ID = 0xa8ae1cacU;
+
+    uint32_t flags = 0;
+    bool available = false;
+    int32_t left = 0;
+    int32_t reset_at = 0;
+    int64_t min_amount = 0;
+    std::string relayer_address;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateWalletGaslessInfo> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateWalletTonConnectSession#50a38e0e session:TonConnectSession = Update;
+struct updateWalletTonConnectSession : public IUpdate {
+    static constexpr uint32_t ID = 0x50a38e0eU;
+
+    std::shared_ptr<ITonConnectSession> session;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateWalletTonConnectSession> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateWalletTonConnectPendingDisconnect#d1ee8199 session_ids:Vector<long> = Update;
+struct updateWalletTonConnectPendingDisconnect : public IUpdate {
+    static constexpr uint32_t ID = 0xd1ee8199U;
+
+    std::vector<int64_t> session_ids;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateWalletTonConnectPendingDisconnect> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateEditForumTopic#2366665c flags:# peer:Peer topic_id:int title:flags.0?string icon_emoji_id:flags.1?long closed:flags.2?Bool hidden:flags.3?Bool = Update;
+struct updateEditForumTopic : public IUpdate {
+    static constexpr uint32_t ID = 0x2366665cU;
+
+    uint32_t flags = 0;
+    std::shared_ptr<IPeer> peer;
+    int32_t topic_id = 0;
+    std::optional<std::string> title;
+    std::optional<int64_t> icon_emoji_id;
+    std::optional<bool> closed;
+    std::optional<bool> hidden;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateEditForumTopic> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateBotWidgetQuery#b373fe68 flags:# query_id:long query_type:WidgetQueryType user_id:long peer:Peer msg_id:int chat_instance:long chat_type:string data:bytes widget_id:flags.0?long wallet_card:flags.1?wallet.Card = Update;
+struct updateBotWidgetQuery : public IUpdate {
+    static constexpr uint32_t ID = 0xb373fe68U;
+
+    uint32_t flags = 0;
+    int64_t query_id = 0;
+    std::shared_ptr<IWidgetQueryType> query_type;
+    int64_t user_id = 0;
+    std::shared_ptr<IPeer> peer;
+    int32_t msg_id = 0;
+    int64_t chat_instance = 0;
+    std::string chat_type;
+    std::vector<uint8_t> data;
+    std::optional<int64_t> widget_id;
+    std::optional<std::shared_ptr<Iwallet_Card>> wallet_card;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateBotWidgetQuery> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateInlineBotWidgetQuery#a5f07e08 flags:# query_id:long query_type:WidgetQueryType user_id:long inline_message_id:InputBotInlineMessageID chat_instance:long chat_type:string data:bytes widget_id:flags.0?long wallet_card:flags.1?wallet.Card = Update;
+struct updateInlineBotWidgetQuery : public IUpdate {
+    static constexpr uint32_t ID = 0xa5f07e08U;
+
+    uint32_t flags = 0;
+    int64_t query_id = 0;
+    std::shared_ptr<IWidgetQueryType> query_type;
+    int64_t user_id = 0;
+    std::shared_ptr<IInputBotInlineMessageID> inline_message_id;
+    int64_t chat_instance = 0;
+    std::string chat_type;
+    std::vector<uint8_t> data;
+    std::optional<int64_t> widget_id;
+    std::optional<std::shared_ptr<Iwallet_Card>> wallet_card;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateInlineBotWidgetQuery> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateBotWidgetCopyQuery#fa89bef7 flags:# query_id:long query_type:WidgetQueryType user_id:long data:bytes widget_id:long wallet_card:flags.1?wallet.Card = Update;
+struct updateBotWidgetCopyQuery : public IUpdate {
+    static constexpr uint32_t ID = 0xfa89bef7U;
+
+    uint32_t flags = 0;
+    int64_t query_id = 0;
+    std::shared_ptr<IWidgetQueryType> query_type;
+    int64_t user_id = 0;
+    std::vector<uint8_t> data;
+    int64_t widget_id = 0;
+    std::optional<std::shared_ptr<Iwallet_Card>> wallet_card;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateBotWidgetCopyQuery> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateMessageWidgetData#bbb078dd flags:# peer:Peer msg_id:int public_data:flags.0?string public_data_hash:flags.0?long chat_data:flags.1?string pts:int pts_count:int = Update;
+struct updateMessageWidgetData : public IUpdate {
+    static constexpr uint32_t ID = 0xbbb078ddU;
+
+    uint32_t flags = 0;
+    std::shared_ptr<IPeer> peer;
+    int32_t msg_id = 0;
+    std::optional<std::string> public_data;
+    std::optional<int64_t> public_data_hash;
+    std::optional<std::string> chat_data;
+    int32_t pts = 0;
+    int32_t pts_count = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateMessageWidgetData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateTranscribedAudioFile#734c2e7b flags:# pending:flags.0?true transcription_id:long text:string = Update;
+struct updateTranscribedAudioFile : public IUpdate {
+    static constexpr uint32_t ID = 0x734c2e7bU;
+
+    uint32_t flags = 0;
+    bool pending = false;
+    int64_t transcription_id = 0;
+    std::string text;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateTranscribedAudioFile> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateBotProfileWidgetQuery#a9e0f526 flags:# query_id:long query_type:WidgetQueryType user_id:long data:bytes wallet_card:flags.0?wallet.Card = Update;
+struct updateBotProfileWidgetQuery : public IUpdate {
+    static constexpr uint32_t ID = 0xa9e0f526U;
+
+    uint32_t flags = 0;
+    int64_t query_id = 0;
+    std::shared_ptr<IWidgetQueryType> query_type;
+    int64_t user_id = 0;
+    std::vector<uint8_t> data;
+    std::optional<std::shared_ptr<Iwallet_Card>> wallet_card;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateBotProfileWidgetQuery> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateBotProfileWidgetData#e8c61aa8 bot_id:long chat_data:string = Update;
+struct updateBotProfileWidgetData : public IUpdate {
+    static constexpr uint32_t ID = 0xe8c61aa8U;
+
+    int64_t bot_id = 0;
+    std::string chat_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateBotProfileWidgetData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateBotProfileWidget#8ecbfbed flags:# bot_id:long widget:flags.0?BotProfileWidget = Update;
+struct updateBotProfileWidget : public IUpdate {
+    static constexpr uint32_t ID = 0x8ecbfbedU;
+
+    uint32_t flags = 0;
+    int64_t bot_id = 0;
+    std::optional<std::shared_ptr<IBotProfileWidget>> widget;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateBotProfileWidget> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateReadFeed#74585fb1 flags:# filter_id:int max_position:FeedPosition unread_count:flags.0?int unread_muted_count:flags.0?int = Update;
+struct updateReadFeed : public IUpdate {
+    static constexpr uint32_t ID = 0x74585fb1U;
+
+    uint32_t flags = 0;
+    int32_t filter_id = 0;
+    std::shared_ptr<IFeedPosition> max_position;
+    std::optional<int32_t> unread_count;
+    std::optional<int32_t> unread_muted_count;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateReadFeed> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateSimBindState#c5adbac5 state:account.SimBindState = Update;
+struct updateSimBindState : public IUpdate {
+    static constexpr uint32_t ID = 0xc5adbac5U;
+
+    std::shared_ptr<Iaccount_SimBindState> state;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateSimBindState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// updateForYouSettings#b61725ae settings:FeedSettings = Update;
+struct updateForYouSettings : public IUpdate {
+    static constexpr uint32_t ID = 0xb61725aeU;
+
+    std::shared_ptr<IFeedSettings> settings;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::updateForYouSettings> deserialize(mtproto::BinaryReader& reader);
+};
+
 // updates.state#a56c2a3e pts:int qts:int date:int seq:int unread_count:int = updates.State;
 struct updates_state : public Iupdates_State {
     static constexpr uint32_t ID = 0xa56c2a3eU;
@@ -12015,10 +12906,12 @@ struct updates_differenceEmpty : public Iupdates_Difference {
     static std::shared_ptr<::auragram::api::updates_differenceEmpty> deserialize(mtproto::BinaryReader& reader);
 };
 
-// updates.difference#f49ca0 new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> state:updates.State = updates.Difference;
+// updates.difference#b78fca40 flags:# topics:flags.0?Vector<ForumTopic> new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> state:updates.State = updates.Difference;
 struct updates_difference : public Iupdates_Difference {
-    static constexpr uint32_t ID = 0xf49ca0U;
+    static constexpr uint32_t ID = 0xb78fca40U;
 
+    uint32_t flags = 0;
+    std::optional<std::vector<std::shared_ptr<IForumTopic>>> topics;
     std::vector<std::shared_ptr<IMessage>> new_messages;
     std::vector<std::shared_ptr<IEncryptedMessage>> new_encrypted_messages;
     std::vector<std::shared_ptr<IUpdate>> other_updates;
@@ -12033,10 +12926,12 @@ struct updates_difference : public Iupdates_Difference {
     static std::shared_ptr<::auragram::api::updates_difference> deserialize(mtproto::BinaryReader& reader);
 };
 
-// updates.differenceSlice#a8fb1981 new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> intermediate_state:updates.State = updates.Difference;
+// updates.differenceSlice#7c52f53 flags:# topics:flags.0?Vector<ForumTopic> new_messages:Vector<Message> new_encrypted_messages:Vector<EncryptedMessage> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> intermediate_state:updates.State = updates.Difference;
 struct updates_differenceSlice : public Iupdates_Difference {
-    static constexpr uint32_t ID = 0xa8fb1981U;
+    static constexpr uint32_t ID = 0x7c52f53U;
 
+    uint32_t flags = 0;
+    std::optional<std::vector<std::shared_ptr<IForumTopic>>> topics;
     std::vector<std::shared_ptr<IMessage>> new_messages;
     std::vector<std::shared_ptr<IEncryptedMessage>> new_encrypted_messages;
     std::vector<std::shared_ptr<IUpdate>> other_updates;
@@ -12301,7 +13196,7 @@ struct dcOption : public IDcOption {
     static std::shared_ptr<::auragram::api::dcOption> deserialize(mtproto::BinaryReader& reader);
 };
 
-// config#cc1a241e flags:# default_p2p_contacts:flags.3?true preload_featured_stickers:flags.4?true revoke_pm_inbox:flags.6?true blocked_mode:flags.8?true force_try_ipv6:flags.14?true date:int expires:int test_mode:Bool this_dc:int dc_options:Vector<DcOption> dc_txt_domain_name:string chat_size_max:int megagroup_size_max:int forwarded_count_max:int online_update_period_ms:int offline_blur_timeout_ms:int offline_idle_timeout_ms:int online_cloud_timeout_ms:int notify_cloud_delay_ms:int notify_default_delay_ms:int push_chat_period_ms:int push_chat_limit:int edit_time_limit:int revoke_time_limit:int revoke_pm_time_limit:int rating_e_decay:int stickers_recent_limit:int channels_read_media_period:int tmp_sessions:flags.0?int call_receive_timeout_ms:int call_ring_timeout_ms:int call_connect_timeout_ms:int call_packet_timeout_ms:int me_url_prefix:string autoupdate_url_prefix:flags.7?string gif_search_username:flags.9?string venue_search_username:flags.10?string img_search_username:flags.11?string static_maps_provider:flags.12?string caption_length_max:int message_length_max:int webfile_dc_id:int suggested_lang_code:flags.2?string lang_pack_version:flags.2?int base_lang_pack_version:flags.2?int reactions_default:flags.15?Reaction autologin_token:flags.16?string = Config;
+// config#cc1a241e flags:# default_p2p_contacts:flags.3?true preload_featured_stickers:flags.4?true revoke_pm_inbox:flags.6?true blocked_mode:flags.8?true force_try_ipv6:flags.14?true fpnv_allowed:flags.17?true date:int expires:int test_mode:Bool this_dc:int dc_options:Vector<DcOption> dc_txt_domain_name:string chat_size_max:int megagroup_size_max:int forwarded_count_max:int online_update_period_ms:int offline_blur_timeout_ms:int offline_idle_timeout_ms:int online_cloud_timeout_ms:int notify_cloud_delay_ms:int notify_default_delay_ms:int push_chat_period_ms:int push_chat_limit:int edit_time_limit:int revoke_time_limit:int revoke_pm_time_limit:int rating_e_decay:int stickers_recent_limit:int channels_read_media_period:int tmp_sessions:flags.0?int call_receive_timeout_ms:int call_ring_timeout_ms:int call_connect_timeout_ms:int call_packet_timeout_ms:int me_url_prefix:string autoupdate_url_prefix:flags.7?string gif_search_username:flags.9?string venue_search_username:flags.10?string img_search_username:flags.11?string static_maps_provider:flags.12?string caption_length_max:int message_length_max:int webfile_dc_id:int suggested_lang_code:flags.2?string lang_pack_version:flags.2?int base_lang_pack_version:flags.2?int reactions_default:flags.15?Reaction autologin_token:flags.16?string = Config;
 struct config : public IConfig {
     static constexpr uint32_t ID = 0xcc1a241eU;
 
@@ -12311,6 +13206,7 @@ struct config : public IConfig {
     bool revoke_pm_inbox = false;
     bool blocked_mode = false;
     bool force_try_ipv6 = false;
+    bool fpnv_allowed = false;
     int32_t date = 0;
     int32_t expires = 0;
     bool test_mode = false;
@@ -14097,7 +14993,7 @@ struct webPageNotModified : public IWebPage {
     static std::shared_ptr<::auragram::api::webPageNotModified> deserialize(mtproto::BinaryReader& reader);
 };
 
-// authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization;
+// authorization#ad01d61d flags:# current:flags.0?true official_app:flags.1?true password_pending:flags.2?true encrypted_requests_disabled:flags.3?true call_requests_disabled:flags.4?true unconfirmed:flags.5?true sim_bind_primary:flags.6?true hash:long device_model:string platform:string system_version:string api_id:int app_name:string app_version:string date_created:int date_active:int ip:string country:string region:string = Authorization;
 struct authorization : public IAuthorization {
     static constexpr uint32_t ID = 0xad01d61dU;
 
@@ -14108,6 +15004,7 @@ struct authorization : public IAuthorization {
     bool encrypted_requests_disabled = false;
     bool call_requests_disabled = false;
     bool unconfirmed = false;
+    bool sim_bind_primary = false;
     int64_t hash = 0;
     std::string device_model;
     std::string platform;
@@ -15031,6 +15928,20 @@ struct messageEntityDiffDelete : public IMessageEntity {
     static std::shared_ptr<::auragram::api::messageEntityDiffDelete> deserialize(mtproto::BinaryReader& reader);
 };
 
+// messageEntityTonAddress#fdabbfcd offset:int length:int = MessageEntity;
+struct messageEntityTonAddress : public IMessageEntity {
+    static constexpr uint32_t ID = 0xfdabbfcdU;
+
+    int32_t offset = 0;
+    int32_t length = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messageEntityTonAddress> deserialize(mtproto::BinaryReader& reader);
+};
+
 // inputChannelEmpty#ee8c1e86 = InputChannel;
 struct inputChannelEmpty : public IInputChannel {
     static constexpr uint32_t ID = 0xee8c1e86U;
@@ -15117,13 +16028,14 @@ struct updates_channelDifferenceEmpty : public Iupdates_ChannelDifference {
     static std::shared_ptr<::auragram::api::updates_channelDifferenceEmpty> deserialize(mtproto::BinaryReader& reader);
 };
 
-// updates.channelDifferenceTooLong#a4bcc6fe flags:# final:flags.0?true timeout:flags.1?int dialog:Dialog messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference;
+// updates.channelDifferenceTooLong#15b37781 flags:# final:flags.0?true timeout:flags.1?int topics:flags.2?Vector<ForumTopic> dialog:Dialog messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference;
 struct updates_channelDifferenceTooLong : public Iupdates_ChannelDifference {
-    static constexpr uint32_t ID = 0xa4bcc6feU;
+    static constexpr uint32_t ID = 0x15b37781U;
 
     uint32_t flags = 0;
     bool final = false;
     std::optional<int32_t> timeout;
+    std::optional<std::vector<std::shared_ptr<IForumTopic>>> topics;
     std::shared_ptr<IDialog> dialog;
     std::vector<std::shared_ptr<IMessage>> messages;
     std::vector<std::shared_ptr<IChat>> chats;
@@ -15136,14 +16048,15 @@ struct updates_channelDifferenceTooLong : public Iupdates_ChannelDifference {
     static std::shared_ptr<::auragram::api::updates_channelDifferenceTooLong> deserialize(mtproto::BinaryReader& reader);
 };
 
-// updates.channelDifference#2064674e flags:# final:flags.0?true pts:int timeout:flags.1?int new_messages:Vector<Message> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference;
+// updates.channelDifference#d29de13d flags:# final:flags.0?true pts:int timeout:flags.1?int topics:flags.2?Vector<ForumTopic> new_messages:Vector<Message> other_updates:Vector<Update> chats:Vector<Chat> users:Vector<User> = updates.ChannelDifference;
 struct updates_channelDifference : public Iupdates_ChannelDifference {
-    static constexpr uint32_t ID = 0x2064674eU;
+    static constexpr uint32_t ID = 0xd29de13dU;
 
     uint32_t flags = 0;
     bool final = false;
     int32_t pts = 0;
     std::optional<int32_t> timeout;
+    std::optional<std::vector<std::shared_ptr<IForumTopic>>> topics;
     std::vector<std::shared_ptr<IMessage>> new_messages;
     std::vector<std::shared_ptr<IUpdate>> other_updates;
     std::vector<std::shared_ptr<IChat>> chats;
@@ -15640,6 +16553,49 @@ struct inputBotInlineMessageRichMessage : public IInputBotInlineMessage {
     static std::shared_ptr<::auragram::api::inputBotInlineMessageRichMessage> deserialize(mtproto::BinaryReader& reader);
 };
 
+// inputBotInlineMessageWidget#f597a3f0 flags:# allow_queries:flags.0?true shared_widget:flags.1?true invert_media:flags.6?true width:int height:int html:string public_data:flags.2?string chat_data:flags.3?string reply_markup:flags.4?ReplyMarkup message:string entities:flags.5?Vector<MessageEntity> = InputBotInlineMessage;
+struct inputBotInlineMessageWidget : public IInputBotInlineMessage {
+    static constexpr uint32_t ID = 0xf597a3f0U;
+
+    uint32_t flags = 0;
+    bool allow_queries = false;
+    bool shared_widget = false;
+    bool invert_media = false;
+    int32_t width = 0;
+    int32_t height = 0;
+    std::string html;
+    std::optional<std::string> public_data;
+    std::optional<std::string> chat_data;
+    std::optional<std::shared_ptr<IReplyMarkup>> reply_markup;
+    std::string message;
+    std::optional<std::vector<std::shared_ptr<IMessageEntity>>> entities;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputBotInlineMessageWidget> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputBotInlineMessageWidgetId#fe8b792b flags:# invert_media:flags.3?true widget_id:long chat_data:flags.0?string reply_markup:flags.1?ReplyMarkup message:string entities:flags.2?Vector<MessageEntity> = InputBotInlineMessage;
+struct inputBotInlineMessageWidgetId : public IInputBotInlineMessage {
+    static constexpr uint32_t ID = 0xfe8b792bU;
+
+    uint32_t flags = 0;
+    bool invert_media = false;
+    int64_t widget_id = 0;
+    std::optional<std::string> chat_data;
+    std::optional<std::shared_ptr<IReplyMarkup>> reply_markup;
+    std::string message;
+    std::optional<std::vector<std::shared_ptr<IMessageEntity>>> entities;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputBotInlineMessageWidgetId> deserialize(mtproto::BinaryReader& reader);
+};
+
 // inputBotInlineResult#88bf9319 flags:# id:string type:string title:flags.1?string description:flags.2?string url:flags.3?string thumb:flags.4?InputWebDocument content:flags.5?InputWebDocument send_message:InputBotInlineMessage = InputBotInlineResult;
 struct inputBotInlineResult : public IInputBotInlineResult {
     static constexpr uint32_t ID = 0x88bf9319U;
@@ -15858,6 +16814,30 @@ struct botInlineMessageRichMessage : public IBotInlineMessage {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::botInlineMessageRichMessage> deserialize(mtproto::BinaryReader& reader);
+};
+
+// botInlineMessageWidget#baa17834 flags:# invert_media:flags.5?true width:int height:int payload:bytes public_data:flags.0?string public_data_hash:flags.0?long chat_data:flags.1?string reply_markup:flags.2?ReplyMarkup widget_id:flags.3?long message:string entities:flags.4?Vector<MessageEntity> = BotInlineMessage;
+struct botInlineMessageWidget : public IBotInlineMessage {
+    static constexpr uint32_t ID = 0xbaa17834U;
+
+    uint32_t flags = 0;
+    bool invert_media = false;
+    int32_t width = 0;
+    int32_t height = 0;
+    std::vector<uint8_t> payload;
+    std::optional<std::string> public_data;
+    std::optional<int64_t> public_data_hash;
+    std::optional<std::string> chat_data;
+    std::optional<std::shared_ptr<IReplyMarkup>> reply_markup;
+    std::optional<int64_t> widget_id;
+    std::string message;
+    std::optional<std::vector<std::shared_ptr<IMessageEntity>>> entities;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::botInlineMessageWidget> deserialize(mtproto::BinaryReader& reader);
 };
 
 // botInlineResult#11965f3a flags:# id:string type:string title:flags.1?string description:flags.2?string url:flags.3?string thumb:flags.4?WebDocument content:flags.5?WebDocument send_message:BotInlineMessage = BotInlineResult;
@@ -16261,10 +17241,12 @@ struct inlineBotSwitchPM : public IInlineBotSwitchPM {
     static std::shared_ptr<::auragram::api::inlineBotSwitchPM> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messages.peerDialogs#3371c354 dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> state:updates.State = messages.PeerDialogs;
+// messages.peerDialogs#a749f3e5 flags:# topics:flags.0?Vector<ForumTopic> dialogs:Vector<Dialog> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> state:updates.State = messages.PeerDialogs;
 struct messages_peerDialogs : public Imessages_PeerDialogs {
-    static constexpr uint32_t ID = 0x3371c354U;
+    static constexpr uint32_t ID = 0xa749f3e5U;
 
+    uint32_t flags = 0;
+    std::optional<std::vector<std::shared_ptr<IForumTopic>>> topics;
     std::vector<std::shared_ptr<IDialog>> dialogs;
     std::vector<std::shared_ptr<IMessage>> messages;
     std::vector<std::shared_ptr<IChat>> chats;
@@ -16466,12 +17448,13 @@ struct contacts_topPeersDisabled : public Icontacts_TopPeers {
     static std::shared_ptr<::auragram::api::contacts_topPeersDisabled> deserialize(mtproto::BinaryReader& reader);
 };
 
-// draftMessageEmpty#1b0c841a flags:# date:flags.0?int = DraftMessage;
+// draftMessageEmpty#22c44bc8 flags:# date:flags.0?int ai_style:flags.1?InputAiComposeStyle = DraftMessage;
 struct draftMessageEmpty : public IDraftMessage {
-    static constexpr uint32_t ID = 0x1b0c841aU;
+    static constexpr uint32_t ID = 0x22c44bc8U;
 
     uint32_t flags = 0;
     std::optional<int32_t> date;
+    std::optional<std::shared_ptr<IInputAiComposeStyle>> ai_style;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -16480,9 +17463,9 @@ struct draftMessageEmpty : public IDraftMessage {
     static std::shared_ptr<::auragram::api::draftMessageEmpty> deserialize(mtproto::BinaryReader& reader);
 };
 
-// draftMessage#60fe3294 flags:# no_webpage:flags.1?true invert_media:flags.6?true reply_to:flags.4?InputReplyTo message:string entities:flags.3?Vector<MessageEntity> media:flags.5?InputMedia date:int effect:flags.7?long suggested_post:flags.8?SuggestedPost rich_message:flags.9?RichMessage = DraftMessage;
+// draftMessage#9cb1d4fa flags:# no_webpage:flags.1?true invert_media:flags.6?true reply_to:flags.4?InputReplyTo message:string entities:flags.3?Vector<MessageEntity> media:flags.5?InputMedia date:int effect:flags.7?long suggested_post:flags.8?SuggestedPost rich_message:flags.9?RichMessage ai_style:flags.10?InputAiComposeStyle = DraftMessage;
 struct draftMessage : public IDraftMessage {
-    static constexpr uint32_t ID = 0x60fe3294U;
+    static constexpr uint32_t ID = 0x9cb1d4faU;
 
     uint32_t flags = 0;
     bool no_webpage = false;
@@ -16495,6 +17478,7 @@ struct draftMessage : public IDraftMessage {
     std::optional<int64_t> effect;
     std::optional<std::shared_ptr<ISuggestedPost>> suggested_post;
     std::optional<std::shared_ptr<IRichMessage>> rich_message;
+    std::optional<std::shared_ptr<IInputAiComposeStyle>> ai_style;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -17200,6 +18184,19 @@ struct textButton : public IRichText {
     static std::shared_ptr<::auragram::api::textButton> deserialize(mtproto::BinaryReader& reader);
 };
 
+// textTonAddress#3cd2a36a text:RichText = RichText;
+struct textTonAddress : public IRichText {
+    static constexpr uint32_t ID = 0x3cd2a36aU;
+
+    std::shared_ptr<IRichText> text;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::textTonAddress> deserialize(mtproto::BinaryReader& reader);
+};
+
 // pageBlockUnsupported#13567e8a = PageBlock;
 struct pageBlockUnsupported : public IPageBlock {
     static constexpr uint32_t ID = 0x13567e8aU;
@@ -17746,10 +18743,12 @@ struct inputPageBlockMap : public IPageBlock {
     static std::shared_ptr<::auragram::api::inputPageBlockMap> deserialize(mtproto::BinaryReader& reader);
 };
 
-// pageBlockBlockquoteBlocks#e6e47c4 blocks:Vector<PageBlock> caption:RichText = PageBlock;
+// pageBlockBlockquoteBlocks#2613f896 flags:# collapsed:flags.0?true blocks:Vector<PageBlock> caption:RichText = PageBlock;
 struct pageBlockBlockquoteBlocks : public IPageBlock {
-    static constexpr uint32_t ID = 0xe6e47c4U;
+    static constexpr uint32_t ID = 0x2613f896U;
 
+    uint32_t flags = 0;
+    bool collapsed = false;
     std::vector<std::shared_ptr<IPageBlock>> blocks;
     std::shared_ptr<IRichText> caption;
 
@@ -21367,15 +22366,16 @@ struct messages_searchCounter : public Imessages_SearchCounter {
     static std::shared_ptr<::auragram::api::messages_searchCounter> deserialize(mtproto::BinaryReader& reader);
 };
 
-// urlAuthResultRequest#3cd623ec flags:# request_write_access:flags.0?true request_phone_number:flags.1?true match_codes_first:flags.5?true is_app:flags.6?true bot:User domain:string browser:flags.2?string platform:flags.2?string ip:flags.2?string region:flags.2?string match_codes:flags.3?Vector<string> user_id_hint:flags.4?long verified_app_name:flags.7?string = UrlAuthResult;
+// urlAuthResultRequest#bdca6167 flags:# request_write_access:flags.0?true request_phone_number:flags.1?true match_codes_first:flags.5?true is_app:flags.6?true request_wallet:flags.8?true bot:User domain:string browser:flags.2?string platform:flags.2?string ip:flags.2?string region:flags.2?string match_codes:flags.3?Vector<string> user_id_hint:flags.4?long verified_app_name:flags.7?string tc_session_id:flags.9?long tc_client_id:flags.10?string = UrlAuthResult;
 struct urlAuthResultRequest : public IUrlAuthResult {
-    static constexpr uint32_t ID = 0x3cd623ecU;
+    static constexpr uint32_t ID = 0xbdca6167U;
 
     uint32_t flags = 0;
     bool request_write_access = false;
     bool request_phone_number = false;
     bool match_codes_first = false;
     bool is_app = false;
+    bool request_wallet = false;
     std::shared_ptr<IUser> bot;
     std::string domain;
     std::optional<std::string> browser;
@@ -21385,6 +22385,8 @@ struct urlAuthResultRequest : public IUrlAuthResult {
     std::optional<std::vector<std::string>> match_codes;
     std::optional<int64_t> user_id_hint;
     std::optional<std::string> verified_app_name;
+    std::optional<int64_t> tc_session_id;
+    std::optional<std::string> tc_client_id;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -22363,9 +23365,9 @@ struct messages_discussionMessage : public Imessages_DiscussionMessage {
     static std::shared_ptr<::auragram::api::messages_discussionMessage> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messageReplyHeader#1b97dd66 flags:# reply_to_scheduled:flags.2?true forum_topic:flags.3?true quote:flags.9?true reply_to_ephemeral:flags.13?true reply_to_msg_id:flags.4?int reply_to_peer_id:flags.0?Peer reply_from:flags.5?MessageFwdHeader reply_media:flags.8?MessageMedia reply_to_top_id:flags.1?int quote_text:flags.6?string quote_entities:flags.7?Vector<MessageEntity> quote_offset:flags.10?int todo_item_id:flags.11?int poll_option:flags.12?bytes = MessageReplyHeader;
+// messageReplyHeader#ddb5ab75 flags:# reply_to_scheduled:flags.2?true forum_topic:flags.3?true quote:flags.9?true reply_to_ephemeral:flags.13?true reply_to_msg_id:flags.4?int reply_to_peer_id:flags.0?Peer reply_from:flags.5?MessageFwdHeader reply_media:flags.8?MessageMedia reply_to_top_id:flags.1?int quote_text:flags.6?string quote_entities:flags.7?Vector<MessageEntity> quote_offset:flags.10?int todo_item_id:flags.11?int poll_option:flags.12?bytes quote_rich:flags.14?Vector<RichText> = MessageReplyHeader;
 struct messageReplyHeader : public IMessageReplyHeader {
-    static constexpr uint32_t ID = 0x1b97dd66U;
+    static constexpr uint32_t ID = 0xddb5ab75U;
 
     uint32_t flags = 0;
     bool reply_to_scheduled = false;
@@ -22382,6 +23384,7 @@ struct messageReplyHeader : public IMessageReplyHeader {
     std::optional<int32_t> quote_offset;
     std::optional<int32_t> todo_item_id;
     std::optional<std::vector<uint8_t>> poll_option;
+    std::optional<std::vector<std::shared_ptr<IRichText>>> quote_rich;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -23134,14 +24137,15 @@ struct sponsoredMessage : public ISponsoredMessage {
     static std::shared_ptr<::auragram::api::sponsoredMessage> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messages.sponsoredMessages#ffda656d flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;
+// messages.sponsoredMessages#9aa4ce9f flags:# posts_between:flags.0?int start_delay:flags.1?int between_delay:flags.2?int first_after_posts:flags.3?int messages:Vector<SponsoredMessage> chats:Vector<Chat> users:Vector<User> = messages.SponsoredMessages;
 struct messages_sponsoredMessages : public Imessages_SponsoredMessages {
-    static constexpr uint32_t ID = 0xffda656dU;
+    static constexpr uint32_t ID = 0x9aa4ce9fU;
 
     uint32_t flags = 0;
     std::optional<int32_t> posts_between;
     std::optional<int32_t> start_delay;
     std::optional<int32_t> between_delay;
+    std::optional<int32_t> first_after_posts;
     std::vector<std::shared_ptr<ISponsoredMessage>> messages;
     std::vector<std::shared_ptr<IChat>> chats;
     std::vector<std::shared_ptr<IUser>> users;
@@ -24603,13 +25607,15 @@ struct stickerKeyword : public IStickerKeyword {
     static std::shared_ptr<::auragram::api::stickerKeyword> deserialize(mtproto::BinaryReader& reader);
 };
 
-// username#b4073647 flags:# editable:flags.0?true active:flags.1?true username:string = Username;
+// username#b4073647 flags:# editable:flags.0?true active:flags.1?true deletable:flags.2?true expired:flags.3?true username:string = Username;
 struct username : public IUsername {
     static constexpr uint32_t ID = 0xb4073647U;
 
     uint32_t flags = 0;
     bool editable = false;
     bool active = false;
+    bool deletable = false;
+    bool expired = false;
     std::string username;
 
     uint32_t constructor_id() const override { return ID; }
@@ -24667,12 +25673,13 @@ struct forumTopic : public IForumTopic {
     static std::shared_ptr<::auragram::api::forumTopic> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messages.forumTopics#367617d3 flags:# order_by_create_date:flags.0?true count:int topics:Vector<ForumTopic> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> pts:int = messages.ForumTopics;
+// messages.forumTopics#a9ce6e95 flags:# order_by_create_date:flags.0?true top_icons:flags.1?Vector<long> count:int topics:Vector<ForumTopic> messages:Vector<Message> chats:Vector<Chat> users:Vector<User> pts:int = messages.ForumTopics;
 struct messages_forumTopics : public Imessages_ForumTopics {
-    static constexpr uint32_t ID = 0x367617d3U;
+    static constexpr uint32_t ID = 0xa9ce6e95U;
 
     uint32_t flags = 0;
     bool order_by_create_date = false;
+    std::optional<std::vector<int64_t>> top_icons;
     int32_t count = 0;
     std::vector<std::shared_ptr<IForumTopic>> topics;
     std::vector<std::shared_ptr<IMessage>> messages;
@@ -25477,9 +26484,9 @@ struct stories_storyViews : public Istories_StoryViews {
     static std::shared_ptr<::auragram::api::stories_storyViews> deserialize(mtproto::BinaryReader& reader);
 };
 
-// inputReplyToMessage#3bd4b7c2 flags:# reply_to_msg_id:int top_msg_id:flags.0?int reply_to_peer_id:flags.1?InputPeer quote_text:flags.2?string quote_entities:flags.3?Vector<MessageEntity> quote_offset:flags.4?int monoforum_peer_id:flags.5?InputPeer todo_item_id:flags.6?int poll_option:flags.7?bytes = InputReplyTo;
+// inputReplyToMessage#75c1ad70 flags:# reply_to_msg_id:int top_msg_id:flags.0?int reply_to_peer_id:flags.1?InputPeer quote_text:flags.2?string quote_entities:flags.3?Vector<MessageEntity> quote_offset:flags.4?int monoforum_peer_id:flags.5?InputPeer todo_item_id:flags.6?int poll_option:flags.7?bytes quote_rich:flags.8?Vector<RichText> = InputReplyTo;
 struct inputReplyToMessage : public IInputReplyTo {
-    static constexpr uint32_t ID = 0x3bd4b7c2U;
+    static constexpr uint32_t ID = 0x75c1ad70U;
 
     uint32_t flags = 0;
     int32_t reply_to_msg_id = 0;
@@ -25491,6 +26498,7 @@ struct inputReplyToMessage : public IInputReplyTo {
     std::optional<std::shared_ptr<IInputPeer>> monoforum_peer_id;
     std::optional<int32_t> todo_item_id;
     std::optional<std::vector<uint8_t>> poll_option;
+    std::optional<std::vector<std::shared_ptr<IRichText>>> quote_rich;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -27770,7 +28778,7 @@ struct starsGiveawayWinnersOption : public IStarsGiveawayWinnersOption {
     static std::shared_ptr<::auragram::api::starsGiveawayWinnersOption> deserialize(mtproto::BinaryReader& reader);
 };
 
-// starGift#313a9547 flags:# limited:flags.0?true sold_out:flags.1?true birthday:flags.2?true require_premium:flags.7?true limited_per_user:flags.8?true peer_color_available:flags.10?true auction:flags.11?true id:long sticker:Document stars:long availability_remains:flags.0?int availability_total:flags.0?int availability_resale:flags.4?long convert_stars:long first_sale_date:flags.1?int last_sale_date:flags.1?int upgrade_stars:flags.3?long resell_min_stars:flags.4?long title:flags.5?string released_by:flags.6?Peer per_user_total:flags.8?int per_user_remains:flags.8?int locked_until_date:flags.9?int auction_slug:flags.11?string gifts_per_round:flags.11?int auction_start_date:flags.11?int upgrade_variants:flags.12?int background:flags.13?StarGiftBackground = StarGift;
+// starGift#313a9547 flags:# limited:flags.0?true sold_out:flags.1?true birthday:flags.2?true require_premium:flags.7?true limited_per_user:flags.8?true peer_color_available:flags.10?true auction:flags.11?true new:flags.14?true id:long sticker:Document stars:long availability_remains:flags.0?int availability_total:flags.0?int availability_resale:flags.4?long convert_stars:long first_sale_date:flags.1?int last_sale_date:flags.1?int upgrade_stars:flags.3?long resell_min_stars:flags.4?long title:flags.5?string released_by:flags.6?Peer per_user_total:flags.8?int per_user_remains:flags.8?int locked_until_date:flags.9?int auction_slug:flags.11?string gifts_per_round:flags.11?int auction_start_date:flags.11?int upgrade_variants:flags.12?int background:flags.13?StarGiftBackground = StarGift;
 struct starGift : public IStarGift {
     static constexpr uint32_t ID = 0x313a9547U;
 
@@ -27782,6 +28790,7 @@ struct starGift : public IStarGift {
     bool limited_per_user = false;
     bool peer_color_available = false;
     bool auction = false;
+    bool new_ = false;
     int64_t id = 0;
     std::shared_ptr<IDocument> sticker;
     int64_t stars = 0;
@@ -27811,9 +28820,9 @@ struct starGift : public IStarGift {
     static std::shared_ptr<::auragram::api::starGift> deserialize(mtproto::BinaryReader& reader);
 };
 
-// starGiftUnique#85f0a9cd flags:# require_premium:flags.6?true resale_ton_only:flags.7?true theme_available:flags.9?true burned:flags.14?true crafted:flags.15?true id:long gift_id:long title:string slug:string num:int owner_id:flags.0?Peer owner_name:flags.1?string owner_address:flags.2?string attributes:Vector<StarGiftAttribute> availability_issued:int availability_total:int gift_address:flags.3?string resell_amount:flags.4?Vector<StarsAmount> released_by:flags.5?Peer value_amount:flags.8?long value_currency:flags.8?string value_usd_amount:flags.8?long theme_peer:flags.10?Peer peer_color:flags.11?PeerColor host_id:flags.12?Peer offer_min_stars:flags.13?int craft_chance_permille:flags.16?int = StarGift;
+// starGiftUnique#87214192 flags:# require_premium:flags.6?true resale_ton_only:flags.7?true theme_available:flags.9?true burned:flags.14?true crafted:flags.15?true onchain_sale:flags.17?true fixed_sale:flags.19?true my_sale:flags.21?true offer_min_amount:flags.18?long fee_bps:flags.20?int id:long gift_id:long title:string slug:string num:int owner_id:flags.0?Peer owner_name:flags.1?string owner_address:flags.2?string attributes:Vector<StarGiftAttribute> availability_issued:int availability_total:int gift_address:flags.3?string resell_amount:flags.4?Vector<StarsAmount> released_by:flags.5?Peer value_amount:flags.8?long value_currency:flags.8?string value_usd_amount:flags.8?long theme_peer:flags.10?Peer peer_color:flags.11?PeerColor host_id:flags.12?Peer offer_min_stars:flags.13?int craft_chance_permille:flags.16?int = StarGift;
 struct starGiftUnique : public IStarGift {
-    static constexpr uint32_t ID = 0x85f0a9cdU;
+    static constexpr uint32_t ID = 0x87214192U;
 
     uint32_t flags = 0;
     bool require_premium = false;
@@ -27821,6 +28830,11 @@ struct starGiftUnique : public IStarGift {
     bool theme_available = false;
     bool burned = false;
     bool crafted = false;
+    bool onchain_sale = false;
+    bool fixed_sale = false;
+    bool my_sale = false;
+    std::optional<int64_t> offer_min_amount;
+    std::optional<int32_t> fee_bps;
     int64_t id = 0;
     int64_t gift_id = 0;
     std::string title;
@@ -28111,15 +29125,15 @@ struct messages_foundStickers : public Imessages_FoundStickers {
     static std::shared_ptr<::auragram::api::messages_foundStickers> deserialize(mtproto::BinaryReader& reader);
 };
 
-// botVerifierSettings#b0cd6617 flags:# can_modify_custom_description:flags.1?true icon:long company:string custom_description:flags.0?string = BotVerifierSettings;
+// botVerifierSettings#a12aefff flags:# can_modify_custom_description:flags.1?true icon:long company:string custom_description:flags.0?TextWithEntities = BotVerifierSettings;
 struct botVerifierSettings : public IBotVerifierSettings {
-    static constexpr uint32_t ID = 0xb0cd6617U;
+    static constexpr uint32_t ID = 0xa12aefffU;
 
     uint32_t flags = 0;
     bool can_modify_custom_description = false;
     int64_t icon = 0;
     std::string company;
-    std::optional<std::string> custom_description;
+    std::optional<std::shared_ptr<ITextWithEntities>> custom_description;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -28128,13 +29142,13 @@ struct botVerifierSettings : public IBotVerifierSettings {
     static std::shared_ptr<::auragram::api::botVerifierSettings> deserialize(mtproto::BinaryReader& reader);
 };
 
-// botVerification#f93cd45c bot_id:long icon:long description:string = BotVerification;
+// botVerification#f72e0ed9 bot_id:long icon:long description:TextWithEntities = BotVerification;
 struct botVerification : public IBotVerification {
-    static constexpr uint32_t ID = 0xf93cd45cU;
+    static constexpr uint32_t ID = 0xf72e0ed9U;
 
     int64_t bot_id = 0;
     int64_t icon = 0;
-    std::string description;
+    std::shared_ptr<ITextWithEntities> description;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -29486,19 +30500,6 @@ struct inputPasskeyCredentialPublicKey : public IInputPasskeyCredential {
     static std::shared_ptr<::auragram::api::inputPasskeyCredentialPublicKey> deserialize(mtproto::BinaryReader& reader);
 };
 
-// inputPasskeyCredentialFirebasePNV#5b1ccb28 pnv_token:string = InputPasskeyCredential;
-struct inputPasskeyCredentialFirebasePNV : public IInputPasskeyCredential {
-    static constexpr uint32_t ID = 0x5b1ccb28U;
-
-    std::string pnv_token;
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::inputPasskeyCredentialFirebasePNV> deserialize(mtproto::BinaryReader& reader);
-};
-
 // starGiftBackground#aff56398 center_color:int edge_color:int text_color:int = StarGiftBackground;
 struct starGiftBackground : public IStarGiftBackground {
     static constexpr uint32_t ID = 0xaff56398U;
@@ -29680,9 +30681,9 @@ struct keyboardButtonStyle : public IKeyboardButtonStyle {
     static std::shared_ptr<::auragram::api::keyboardButtonStyle> deserialize(mtproto::BinaryReader& reader);
 };
 
-// inputMessageReadMetric#402b4495 msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int = InputMessageReadMetric;
+// inputMessageReadMetric#ea8fc40d msg_id:int view_id:long time_in_view_ms:int active_time_in_view_ms:int height_to_viewport_ratio_permille:int seen_range_ratio_permille:int flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string surface:flags.3?string event_time:flags.4?int = InputMessageReadMetric;
 struct inputMessageReadMetric : public IInputMessageReadMetric {
-    static constexpr uint32_t ID = 0x402b4495U;
+    static constexpr uint32_t ID = 0xea8fc40dU;
 
     int32_t msg_id = 0;
     int64_t view_id = 0;
@@ -29690,6 +30691,12 @@ struct inputMessageReadMetric : public IInputMessageReadMetric {
     int32_t active_time_in_view_ms = 0;
     int32_t height_to_viewport_ratio_permille = 0;
     int32_t seen_range_ratio_permille = 0;
+    uint32_t flags = 0;
+    std::optional<int64_t> recommendation_id;
+    std::optional<int32_t> recommendation_rank;
+    std::optional<std::string> recommendation_role;
+    std::optional<std::string> surface;
+    std::optional<int32_t> event_time;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -30597,6 +31604,672 @@ struct ephemeral_welcomeMessages : public Iephemeral_WelcomeMessages {
     static std::shared_ptr<::auragram::api::ephemeral_welcomeMessages> deserialize(mtproto::BinaryReader& reader);
 };
 
+// currencyRate#30d9743c currency:string rate:double = CurrencyRate;
+struct currencyRate : public ICurrencyRate {
+    static constexpr uint32_t ID = 0x30d9743cU;
+
+    std::string currency;
+    double rate = 0.0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::currencyRate> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.currencyRates#bbcce4c2 rates:Vector<CurrencyRate> = payments.CurrencyRates;
+struct payments_currencyRates : public Ipayments_CurrencyRates {
+    static constexpr uint32_t ID = 0xbbcce4c2U;
+
+    std::vector<std::shared_ptr<ICurrencyRate>> rates;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_currencyRates> deserialize(mtproto::BinaryReader& reader);
+};
+
+// toncenter.apiResponse#ac8dfe19 response:DataJSON = toncenter.ApiResponse;
+struct toncenter_apiResponse : public Itoncenter_ApiResponse {
+    static constexpr uint32_t ID = 0xac8dfe19U;
+
+    std::shared_ptr<IDataJSON> response;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::toncenter_apiResponse> deserialize(mtproto::BinaryReader& reader);
+};
+
+// toncenter.streamingUrl#19887601 url:string expires:int = toncenter.StreamingUrl;
+struct toncenter_streamingUrl : public Itoncenter_StreamingUrl {
+    static constexpr uint32_t ID = 0x19887601U;
+
+    std::string url;
+    int32_t expires = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::toncenter_streamingUrl> deserialize(mtproto::BinaryReader& reader);
+};
+
+// onrampMethodAvailability#9ec8c6a8 flags:# available:flags.0?true payment_method:string = OnrampMethodAvailability;
+struct onrampMethodAvailability : public IOnrampMethodAvailability {
+    static constexpr uint32_t ID = 0x9ec8c6a8U;
+
+    uint32_t flags = 0;
+    bool available = false;
+    std::string payment_method;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::onrampMethodAvailability> deserialize(mtproto::BinaryReader& reader);
+};
+
+// onrampProviderInfo#dc27582 flags:# supports_base_currencies:flags.0?true supports_limits:flags.1?true supports_quote:flags.2?true id:string name:string crypto_currencies:Vector<string> = OnrampProviderInfo;
+struct onrampProviderInfo : public IOnrampProviderInfo {
+    static constexpr uint32_t ID = 0xdc27582U;
+
+    uint32_t flags = 0;
+    bool supports_base_currencies = false;
+    bool supports_limits = false;
+    bool supports_quote = false;
+    std::string id;
+    std::string name;
+    std::vector<std::string> crypto_currencies;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::onrampProviderInfo> deserialize(mtproto::BinaryReader& reader);
+};
+
+// onrampAvailability#f9c84973 flags:# allowed:flags.0?true buy_allowed:flags.1?true country_code:string state:flags.2?string methods:Vector<OnrampMethodAvailability> = OnrampAvailability;
+struct onrampAvailability : public IOnrampAvailability {
+    static constexpr uint32_t ID = 0xf9c84973U;
+
+    uint32_t flags = 0;
+    bool allowed = false;
+    bool buy_allowed = false;
+    std::string country_code;
+    std::optional<std::string> state;
+    std::vector<std::shared_ptr<IOnrampMethodAvailability>> methods;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::onrampAvailability> deserialize(mtproto::BinaryReader& reader);
+};
+
+// onrampLimits#7be2677e base_currency:string base_min_amount:string base_max_amount:string crypto_min_amount:string crypto_max_amount:string payment_method:string = OnrampLimits;
+struct onrampLimits : public IOnrampLimits {
+    static constexpr uint32_t ID = 0x7be2677eU;
+
+    std::string base_currency;
+    std::string base_min_amount;
+    std::string base_max_amount;
+    std::string crypto_min_amount;
+    std::string crypto_max_amount;
+    std::string payment_method;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::onrampLimits> deserialize(mtproto::BinaryReader& reader);
+};
+
+// onrampQuote#7a8011e9 base_currency:string base_amount:string crypto_currency:string crypto_amount:string crypto_price:string fee_amount:string extra_fee_amount:string network_fee_amount:string total_amount:string payment_method:string expires_date:int = OnrampQuote;
+struct onrampQuote : public IOnrampQuote {
+    static constexpr uint32_t ID = 0x7a8011e9U;
+
+    std::string base_currency;
+    std::string base_amount;
+    std::string crypto_currency;
+    std::string crypto_amount;
+    std::string crypto_price;
+    std::string fee_amount;
+    std::string extra_fee_amount;
+    std::string network_fee_amount;
+    std::string total_amount;
+    std::string payment_method;
+    int32_t expires_date = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::onrampQuote> deserialize(mtproto::BinaryReader& reader);
+};
+
+// onrampSession#d1e42e24 provider:string session_id:string url:string expires_date:int = OnrampSession;
+struct onrampSession : public IOnrampSession {
+    static constexpr uint32_t ID = 0xd1e42e24U;
+
+    std::string provider;
+    std::string session_id;
+    std::string url;
+    int32_t expires_date = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::onrampSession> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletStateEmpty#9cb9b2ec flags:# creating:flags.0?true = WalletState;
+struct walletStateEmpty : public IWalletState {
+    static constexpr uint32_t ID = 0x9cb9b2ecU;
+
+    uint32_t flags = 0;
+    bool creating = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletStateEmpty> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletState#95c5346b flags:# backup_enabled:flags.0?true can_export_phrase:flags.1?true can_enable_backup:flags.2?true address:string public_key:bytes balance:long = WalletState;
+struct walletState : public IWalletState {
+    static constexpr uint32_t ID = 0x95c5346bU;
+
+    uint32_t flags = 0;
+    bool backup_enabled = false;
+    bool can_export_phrase = false;
+    bool can_enable_backup = false;
+    std::string address;
+    std::vector<uint8_t> public_key;
+    int64_t balance = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletUserAddress#fe78eecc flags:# user_id:flags.0?long address:string public_key:bytes = WalletUserAddress;
+struct walletUserAddress : public IWalletUserAddress {
+    static constexpr uint32_t ID = 0xfe78eeccU;
+
+    uint32_t flags = 0;
+    std::optional<int64_t> user_id;
+    std::string address;
+    std::vector<uint8_t> public_key;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletUserAddress> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.userAddresses#928e7b55 addresses:Vector<WalletUserAddress> users:Vector<User> = wallet.UserAddresses;
+struct wallet_userAddresses : public Iwallet_UserAddresses {
+    static constexpr uint32_t ID = 0x928e7b55U;
+
+    std::vector<std::shared_ptr<IWalletUserAddress>> addresses;
+    std::vector<std::shared_ptr<IUser>> users;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_userAddresses> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerUser#d4ea706d flags:# user_id:long address:string domain:flags.0?string = WalletTransactionPeer;
+struct walletTransactionPeerUser : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0xd4ea706dU;
+
+    uint32_t flags = 0;
+    int64_t user_id = 0;
+    std::string address;
+    std::optional<std::string> domain;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerUser> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerAddress#62cc1bc flags:# address:string domain:flags.0?string = WalletTransactionPeer;
+struct walletTransactionPeerAddress : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0x62cc1bcU;
+
+    uint32_t flags = 0;
+    std::string address;
+    std::optional<std::string> domain;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerAddress> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerOnramp#e595186e flags:# address:string domain:flags.0?string provider_name:string = WalletTransactionPeer;
+struct walletTransactionPeerOnramp : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0xe595186eU;
+
+    uint32_t flags = 0;
+    std::string address;
+    std::optional<std::string> domain;
+    std::string provider_name;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerOnramp> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerUnsupported#728bed5a = WalletTransactionPeer;
+struct walletTransactionPeerUnsupported : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0x728bed5aU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerUnsupported> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerChannel#54e70c31 flags:# channel_id:long address:string domain:flags.0?string = WalletTransactionPeer;
+struct walletTransactionPeerChannel : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0x54e70c31U;
+
+    uint32_t flags = 0;
+    int64_t channel_id = 0;
+    std::string address;
+    std::optional<std::string> domain;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerChannel> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerTelegramGift#f4729499 flags:# own_profile:flags.0?true = WalletTransactionPeer;
+struct walletTransactionPeerTelegramGift : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0xf4729499U;
+
+    uint32_t flags = 0;
+    bool own_profile = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerTelegramGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerOnchainGift#4af4aff8 action:WalletOnchainGiftAction = WalletTransactionPeer;
+struct walletTransactionPeerOnchainGift : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0x4af4aff8U;
+
+    std::shared_ptr<IWalletOnchainGiftAction> action;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerOnchainGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransactionPeerStaking#9f7783f7 action:WalletStakingAction = WalletTransactionPeer;
+struct walletTransactionPeerStaking : public IWalletTransactionPeer {
+    static constexpr uint32_t ID = 0x9f7783f7U;
+
+    std::shared_ptr<IWalletStakingAction> action;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransactionPeerStaking> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletTransaction#952dc143 flags:# incoming:flags.0?true gasless:flags.1?true failed:flags.2?true key_change:flags.5?true comment_encrypted:flags.6?true suspected_spam:flags.8?true id:string amount:long fee:long date:int peer:WalletTransactionPeer comment:flags.3?string tx_hash:flags.4?string nft:flags.7?wallet.NftItem = WalletTransaction;
+struct walletTransaction : public IWalletTransaction {
+    static constexpr uint32_t ID = 0x952dc143U;
+
+    uint32_t flags = 0;
+    bool incoming = false;
+    bool gasless = false;
+    bool failed = false;
+    bool key_change = false;
+    bool comment_encrypted = false;
+    bool suspected_spam = false;
+    std::string id;
+    int64_t amount = 0;
+    int64_t fee = 0;
+    int32_t date = 0;
+    std::shared_ptr<IWalletTransactionPeer> peer;
+    std::optional<std::string> comment;
+    std::optional<std::string> tx_hash;
+    std::optional<std::shared_ptr<Iwallet_NftItem>> nft;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletTransaction> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.transactions#4322d5a5 flags:# balance:long transactions:Vector<WalletTransaction> next_offset:flags.0?string chats:Vector<Chat> users:Vector<User> = wallet.Transactions;
+struct wallet_transactions : public Iwallet_Transactions {
+    static constexpr uint32_t ID = 0x4322d5a5U;
+
+    uint32_t flags = 0;
+    int64_t balance = 0;
+    std::vector<std::shared_ptr<IWalletTransaction>> transactions;
+    std::optional<std::string> next_offset;
+    std::vector<std::shared_ptr<IChat>> chats;
+    std::vector<std::shared_ptr<IUser>> users;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_transactions> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.secretPhraseParts#e6d0ef01 token:string dcs:Vector<int> = wallet.SecretPhraseParts;
+struct wallet_secretPhraseParts : public Iwallet_SecretPhraseParts {
+    static constexpr uint32_t ID = 0xe6d0ef01U;
+
+    std::string token;
+    std::vector<int32_t> dcs;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_secretPhraseParts> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.encryptedSecretPhrasePart#18e82537 data:bytes = wallet.EncryptedSecretPhrasePart;
+struct wallet_encryptedSecretPhrasePart : public Iwallet_EncryptedSecretPhrasePart {
+    static constexpr uint32_t ID = 0x18e82537U;
+
+    std::vector<uint8_t> data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_encryptedSecretPhrasePart> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.holderDc#f9d612ef dc:int public_key:bytes = wallet.HolderDc;
+struct wallet_holderDc : public Iwallet_HolderDc {
+    static constexpr uint32_t ID = 0xf9d612efU;
+
+    int32_t dc = 0;
+    std::vector<uint8_t> public_key;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_holderDc> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.proofChallenge#99e41707 payload:string expires:int domain:string = wallet.ProofChallenge;
+struct wallet_proofChallenge : public Iwallet_ProofChallenge {
+    static constexpr uint32_t ID = 0x99e41707U;
+
+    std::string payload;
+    int32_t expires = 0;
+    std::string domain;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_proofChallenge> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOwnershipProof#60bccb0d timestamp:int signature:bytes = WalletOwnershipProof;
+struct walletOwnershipProof : public IWalletOwnershipProof {
+    static constexpr uint32_t ID = 0x60bccb0dU;
+
+    int32_t timestamp = 0;
+    std::vector<uint8_t> signature;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOwnershipProof> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputWalletNew#63a440dc = InputWalletReplacement;
+struct inputWalletNew : public IInputWalletReplacement {
+    static constexpr uint32_t ID = 0x63a440dcU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputWalletNew> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputWalletImported#66a66a3b flags:# public_key:bytes anchor_public_key:flags.0?bytes proof:WalletOwnershipProof = InputWalletReplacement;
+struct inputWalletImported : public IInputWalletReplacement {
+    static constexpr uint32_t ID = 0x66a66a3bU;
+
+    uint32_t flags = 0;
+    std::vector<uint8_t> public_key;
+    std::optional<std::vector<uint8_t>> anchor_public_key;
+    std::shared_ptr<IWalletOwnershipProof> proof;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputWalletImported> deserialize(mtproto::BinaryReader& reader);
+};
+
+// tonConnectManifest#12229264 flags:# url:string name:string icon:flags.0?WebDocument = TonConnectManifest;
+struct tonConnectManifest : public ITonConnectManifest {
+    static constexpr uint32_t ID = 0x12229264U;
+
+    uint32_t flags = 0;
+    std::string url;
+    std::string name;
+    std::optional<std::shared_ptr<IWebDocument>> icon;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::tonConnectManifest> deserialize(mtproto::BinaryReader& reader);
+};
+
+// tonConnectSession#126556c6 flags:# pending:flags.0?true closing:flags.1?true closed:flags.2?true id:long dapp_client_id:string client_id:flags.3?string nonce:bytes manifest:flags.4?TonConnectManifest manifest_error:flags.5?int date:int = TonConnectSession;
+struct tonConnectSession : public ITonConnectSession {
+    static constexpr uint32_t ID = 0x126556c6U;
+
+    uint32_t flags = 0;
+    bool pending = false;
+    bool closing = false;
+    bool closed = false;
+    int64_t id = 0;
+    std::string dapp_client_id;
+    std::optional<std::string> client_id;
+    std::vector<uint8_t> nonce;
+    std::optional<std::shared_ptr<ITonConnectManifest>> manifest;
+    std::optional<int32_t> manifest_error;
+    int32_t date = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::tonConnectSession> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectChallenge#4bc89693 challenge:bytes event_id:long = wallet.TonConnectChallenge;
+struct wallet_tonConnectChallenge : public Iwallet_TonConnectChallenge {
+    static constexpr uint32_t ID = 0x4bc89693U;
+
+    std::vector<uint8_t> challenge;
+    int64_t event_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectChallenge> deserialize(mtproto::BinaryReader& reader);
+};
+
+// tonConnectNextEventId#582464e3 event_id:long = TonConnectNextEventId;
+struct tonConnectNextEventId : public ITonConnectNextEventId {
+    static constexpr uint32_t ID = 0x582464e3U;
+
+    int64_t event_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::tonConnectNextEventId> deserialize(mtproto::BinaryReader& reader);
+};
+
+// tonConnectRequest#a15f8513 flags:# session_id:long msg_id:int body:bytes expires:int topic:flags.0?string trace_id:flags.1?string = TonConnectRequest;
+struct tonConnectRequest : public ITonConnectRequest {
+    static constexpr uint32_t ID = 0xa15f8513U;
+
+    uint32_t flags = 0;
+    int64_t session_id = 0;
+    int32_t msg_id = 0;
+    std::vector<uint8_t> body;
+    int32_t expires = 0;
+    std::optional<std::string> topic;
+    std::optional<std::string> trace_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::tonConnectRequest> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectPending#85c0f124 session:TonConnectSession requests:Vector<TonConnectRequest> = wallet.TonConnectPending;
+struct wallet_tonConnectPending : public Iwallet_TonConnectPending {
+    static constexpr uint32_t ID = 0x85c0f124U;
+
+    std::shared_ptr<ITonConnectSession> session;
+    std::vector<std::shared_ptr<ITonConnectRequest>> requests;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectPending> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectSessions#e1f6896 sessions:Vector<TonConnectSession> = wallet.TonConnectSessions;
+struct wallet_tonConnectSessions : public Iwallet_TonConnectSessions {
+    static constexpr uint32_t ID = 0xe1f6896U;
+
+    std::vector<std::shared_ptr<ITonConnectSession>> sessions;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectSessions> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.existingBalance#bde90a8d flags:# has_balance:flags.0?true url:string = wallet.ExistingBalance;
+struct wallet_existingBalance : public Iwallet_ExistingBalance {
+    static constexpr uint32_t ID = 0xbde90a8dU;
+
+    uint32_t flags = 0;
+    bool has_balance = false;
+    std::string url;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_existingBalance> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.nftAttribute#4c1ef10e trait_type:string value:string = wallet.NftAttribute;
+struct wallet_nftAttribute : public Iwallet_NftAttribute {
+    static constexpr uint32_t ID = 0x4c1ef10eU;
+
+    std::string trait_type;
+    std::string value;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_nftAttribute> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.nftItem#173dfaf3 flags:# collection_address:flags.0?string address:string owner_address:string index:string name:flags.1?string description:flags.2?string image:flags.3?WebDocument image_small:flags.4?WebDocument content_url:flags.5?WebDocument lottie:flags.6?WebDocument attributes:flags.7?Vector<wallet.NftAttribute> extra:flags.8?DataJSON gift:flags.9?StarGift = wallet.NftItem;
+struct wallet_nftItem : public Iwallet_NftItem {
+    static constexpr uint32_t ID = 0x173dfaf3U;
+
+    uint32_t flags = 0;
+    std::optional<std::string> collection_address;
+    std::string address;
+    std::string owner_address;
+    std::string index;
+    std::optional<std::string> name;
+    std::optional<std::string> description;
+    std::optional<std::shared_ptr<IWebDocument>> image;
+    std::optional<std::shared_ptr<IWebDocument>> image_small;
+    std::optional<std::shared_ptr<IWebDocument>> content_url;
+    std::optional<std::shared_ptr<IWebDocument>> lottie;
+    std::optional<std::vector<std::shared_ptr<Iwallet_NftAttribute>>> attributes;
+    std::optional<std::shared_ptr<IDataJSON>> extra;
+    std::optional<std::shared_ptr<IStarGift>> gift;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_nftItem> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.nftItems#794d486f flags:# items:Vector<wallet.NftItem> next_offset:flags.0?string = wallet.NftItems;
+struct wallet_nftItems : public Iwallet_NftItems {
+    static constexpr uint32_t ID = 0x794d486fU;
+
+    uint32_t flags = 0;
+    std::vector<std::shared_ptr<Iwallet_NftItem>> items;
+    std::optional<std::string> next_offset;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_nftItems> deserialize(mtproto::BinaryReader& reader);
+};
+
 // auth.firebasePnvIntent#df5ac00c nonce:string digital_credential_payload:string = auth.FirebasePnvIntent;
 struct auth_firebasePnvIntent : public Iauth_FirebasePnvIntent {
     static constexpr uint32_t ID = 0xdf5ac00cU;
@@ -30611,82 +32284,1008 @@ struct auth_firebasePnvIntent : public Iauth_FirebasePnvIntent {
     static std::shared_ptr<::auragram::api::auth_firebasePnvIntent> deserialize(mtproto::BinaryReader& reader);
 };
 
-// test.useConfigSimple = help.ConfigSimple;
-struct test_useConfigSimple : public Ihelp_ConfigSimple {
-    static constexpr uint32_t ID = 0x00000000U;
+// inputTonConnectOauthSession#629f66ce session_id:long challenge_answer:bytes body:bytes proof:WalletOwnershipProof = InputTonConnectOauthSession;
+struct inputTonConnectOauthSession : public IInputTonConnectOauthSession {
+    static constexpr uint32_t ID = 0x629f66ceU;
 
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::test_useConfigSimple> deserialize(mtproto::BinaryReader& reader);
-};
-
-// test.parseInputAppEvent = InputAppEvent;
-struct test_parseInputAppEvent : public IInputAppEvent {
-    static constexpr uint32_t ID = 0x00000000U;
-
+    int64_t session_id = 0;
+    std::vector<uint8_t> challenge_answer;
+    std::vector<uint8_t> body;
+    std::shared_ptr<IWalletOwnershipProof> proof;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::test_parseInputAppEvent> deserialize(mtproto::BinaryReader& reader);
+    static std::shared_ptr<::auragram::api::inputTonConnectOauthSession> deserialize(mtproto::BinaryReader& reader);
 };
 
-// invokeWithBusinessConnectionPrefix#dd289f8e connection_id:string = Error;
-struct invokeWithBusinessConnectionPrefix : public IError {
-    static constexpr uint32_t ID = 0xdd289f8eU;
+// exportedNoPaidMessagesToken#695dd042 flags:# token:string url:string expires:flags.0?int = ExportedNoPaidMessagesToken;
+struct exportedNoPaidMessagesToken : public IExportedNoPaidMessagesToken {
+    static constexpr uint32_t ID = 0x695dd042U;
 
-    std::string connection_id;
-
-    uint32_t constructor_id() const override { return ID; }
-    void serialize(mtproto::BinaryWriter& writer) const override;
-    void serialize_body(mtproto::BinaryWriter& writer) const;
-    void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::invokeWithBusinessConnectionPrefix> deserialize(mtproto::BinaryReader& reader);
-};
-
-// invokeWithGooglePlayIntegrityPrefix#1df92984 nonce:string token:string = Error;
-struct invokeWithGooglePlayIntegrityPrefix : public IError {
-    static constexpr uint32_t ID = 0x1df92984U;
-
-    std::string nonce;
+    uint32_t flags = 0;
     std::string token;
+    std::string url;
+    std::optional<int32_t> expires;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::invokeWithGooglePlayIntegrityPrefix> deserialize(mtproto::BinaryReader& reader);
+    static std::shared_ptr<::auragram::api::exportedNoPaidMessagesToken> deserialize(mtproto::BinaryReader& reader);
 };
 
-// invokeWithApnsSecretPrefix#0dae54f8 nonce:string secret:string = Error;
-struct invokeWithApnsSecretPrefix : public IError {
-    static constexpr uint32_t ID = 0x0dae54f8U;
+// shareThemeDefault#95ace84f = ShareTheme;
+struct shareThemeDefault : public IShareTheme {
+    static constexpr uint32_t ID = 0x95ace84fU;
 
-    std::string nonce;
-    std::string secret;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::invokeWithApnsSecretPrefix> deserialize(mtproto::BinaryReader& reader);
+    static std::shared_ptr<::auragram::api::shareThemeDefault> deserialize(mtproto::BinaryReader& reader);
 };
 
-// invokeWithReCaptchaPrefix#adbb0f94 token:string = Error;
-struct invokeWithReCaptchaPrefix : public IError {
-    static constexpr uint32_t ID = 0xadbb0f94U;
+// shareThemeEmojiBackdrop#64b334e1 flags:# backdrop_id:flags.0?int emojis:flags.1?Vector<Reaction> = ShareTheme;
+struct shareThemeEmojiBackdrop : public IShareTheme {
+    static constexpr uint32_t ID = 0x64b334e1U;
+
+    uint32_t flags = 0;
+    std::optional<int32_t> backdrop_id;
+    std::optional<std::vector<std::shared_ptr<IReaction>>> emojis;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::shareThemeEmojiBackdrop> deserialize(mtproto::BinaryReader& reader);
+};
+
+// shareThemeGift#ebece66d stargift:StarGift = ShareTheme;
+struct shareThemeGift : public IShareTheme {
+    static constexpr uint32_t ID = 0xebece66dU;
+
+    std::shared_ptr<IStarGift> stargift;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::shareThemeGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputShareThemeGift#3fb92b5b stargift:InputSavedStarGift = ShareTheme;
+struct inputShareThemeGift : public IShareTheme {
+    static constexpr uint32_t ID = 0x3fb92b5bU;
+
+    std::shared_ptr<IInputSavedStarGift> stargift;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputShareThemeGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// shareThemeBackdropOption#45c1d652 backdrop_id:int name:string center_color:int edge_color:int pattern_color:int text_color:int = ShareThemeBackdropOption;
+struct shareThemeBackdropOption : public IShareThemeBackdropOption {
+    static constexpr uint32_t ID = 0x45c1d652U;
+
+    int32_t backdrop_id = 0;
+    std::string name;
+    int32_t center_color = 0;
+    int32_t edge_color = 0;
+    int32_t pattern_color = 0;
+    int32_t text_color = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::shareThemeBackdropOption> deserialize(mtproto::BinaryReader& reader);
+};
+
+// shareThemeBackdropsNotModified#7a3f6dff = ShareThemeBackdrops;
+struct shareThemeBackdropsNotModified : public IShareThemeBackdrops {
+    static constexpr uint32_t ID = 0x7a3f6dffU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::shareThemeBackdropsNotModified> deserialize(mtproto::BinaryReader& reader);
+};
+
+// shareThemeBackdrops#aaeadce0 hash:int backdrops:Vector<ShareThemeBackdropOption> = ShareThemeBackdrops;
+struct shareThemeBackdrops : public IShareThemeBackdrops {
+    static constexpr uint32_t ID = 0xaaeadce0U;
+
+    int32_t hash = 0;
+    std::vector<std::shared_ptr<IShareThemeBackdropOption>> backdrops;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::shareThemeBackdrops> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputWalletCardSticker#57df45a7 coordinates:MediaAreaCoordinates nft_address:string = InputWalletCardSticker;
+struct inputWalletCardSticker : public IInputWalletCardSticker {
+    static constexpr uint32_t ID = 0x57df45a7U;
+
+    std::shared_ptr<IMediaAreaCoordinates> coordinates;
+    std::string nft_address;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputWalletCardSticker> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.cardSticker#f3010cba coordinates:MediaAreaCoordinates nft:wallet.NftItem = wallet.CardSticker;
+struct wallet_cardSticker : public Iwallet_CardSticker {
+    static constexpr uint32_t ID = 0xf3010cbaU;
+
+    std::shared_ptr<IMediaAreaCoordinates> coordinates;
+    std::shared_ptr<Iwallet_NftItem> nft;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_cardSticker> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.card#8ed043b1 flags:# stickers:flags.0?Vector<wallet.CardSticker> bg_nft_item:flags.1?wallet.NftItem address:string balance:long = wallet.Card;
+struct wallet_card : public Iwallet_Card {
+    static constexpr uint32_t ID = 0x8ed043b1U;
+
+    uint32_t flags = 0;
+    std::optional<std::vector<std::shared_ptr<Iwallet_CardSticker>>> stickers;
+    std::optional<std::shared_ptr<Iwallet_NftItem>> bg_nft_item;
+    std::string address;
+    int64_t balance = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_card> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.starGiftDepositPayload#725bb4eb nft_address:string payload:bytes amount:long = payments.StarGiftDepositPayload;
+struct payments_starGiftDepositPayload : public Ipayments_StarGiftDepositPayload {
+    static constexpr uint32_t ID = 0x725bb4ebU;
+
+    std::string nft_address;
+    std::vector<uint8_t> payload;
+    int64_t amount = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_starGiftDepositPayload> deserialize(mtproto::BinaryReader& reader);
+};
+
+// userWallet#454d2737 flags:# address:string balance:long public_key:flags.0?bytes state_init:flags.0?bytes = UserWallet;
+struct userWallet : public IUserWallet {
+    static constexpr uint32_t ID = 0x454d2737U;
+
+    uint32_t flags = 0;
+    std::string address;
+    int64_t balance = 0;
+    std::optional<std::vector<uint8_t>> public_key;
+    std::optional<std::vector<uint8_t>> state_init;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::userWallet> deserialize(mtproto::BinaryReader& reader);
+};
+
+// widgetQueryTypeData#16d8cf0b flags:# with_wallet:flags.0?true = WidgetQueryType;
+struct widgetQueryTypeData : public IWidgetQueryType {
+    static constexpr uint32_t ID = 0x16d8cf0bU;
+
+    uint32_t flags = 0;
+    bool with_wallet = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::widgetQueryTypeData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// widgetQueryTypeSignData#192047dc wallet:UserWallet sign_data:DataJSON = WidgetQueryType;
+struct widgetQueryTypeSignData : public IWidgetQueryType {
+    static constexpr uint32_t ID = 0x192047dcU;
+
+    std::shared_ptr<IUserWallet> wallet;
+    std::shared_ptr<IDataJSON> sign_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::widgetQueryTypeSignData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// widgetQueryTypeSentTransaction#ff3b33b4 wallet:UserWallet msg_hash:string = WidgetQueryType;
+struct widgetQueryTypeSentTransaction : public IWidgetQueryType {
+    static constexpr uint32_t ID = 0xff3b33b4U;
+
+    std::shared_ptr<IUserWallet> wallet;
+    std::string msg_hash;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::widgetQueryTypeSentTransaction> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.botWidgetQueryAnswer#95b73023 flags:# result:flags.0?string = messages.BotWidgetQueryAnswer;
+struct messages_botWidgetQueryAnswer : public Imessages_BotWidgetQueryAnswer {
+    static constexpr uint32_t ID = 0x95b73023U;
+
+    uint32_t flags = 0;
+    std::optional<std::string> result;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_botWidgetQueryAnswer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.widgetPublicDataNotModified#b9196e57 period:int = messages.WidgetPublicData;
+struct messages_widgetPublicDataNotModified : public Imessages_WidgetPublicData {
+    static constexpr uint32_t ID = 0xb9196e57U;
+
+    int32_t period = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_widgetPublicDataNotModified> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.widgetPublicData#4493bff hash:long data:string period:int = messages.WidgetPublicData;
+struct messages_widgetPublicData : public Imessages_WidgetPublicData {
+    static constexpr uint32_t ID = 0x4493bffU;
+
+    int64_t hash = 0;
+    std::string data;
+    int32_t period = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_widgetPublicData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionBuy#f932b52d = WalletOnchainGiftAction;
+struct walletOnchainGiftActionBuy : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0xf932b52dU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionBuy> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionDelist#9a082f8e = WalletOnchainGiftAction;
+struct walletOnchainGiftActionDelist : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0x9a082f8eU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionDelist> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionChangePrice#480a59bd flags:# old_price:flags.0?long new_price:long = WalletOnchainGiftAction;
+struct walletOnchainGiftActionChangePrice : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0x480a59bdU;
+
+    uint32_t flags = 0;
+    std::optional<int64_t> old_price;
+    int64_t new_price = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionChangePrice> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionOfferCreate#e50fd20e flags:# offer_address:string counterparty_address:flags.0?string price:long amount:long service_fee:long expires_at:flags.1?int = WalletOnchainGiftAction;
+struct walletOnchainGiftActionOfferCreate : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0xe50fd20eU;
+
+    uint32_t flags = 0;
+    std::string offer_address;
+    std::optional<std::string> counterparty_address;
+    int64_t price = 0;
+    int64_t amount = 0;
+    int64_t service_fee = 0;
+    std::optional<int32_t> expires_at;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionOfferCreate> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionOfferAccept#f4d60e48 flags:# buyer:flags.0?true offer_address:string counterparty_address:string price:long service_fee:long = WalletOnchainGiftAction;
+struct walletOnchainGiftActionOfferAccept : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0xf4d60e48U;
+
+    uint32_t flags = 0;
+    bool buyer = false;
+    std::string offer_address;
+    std::string counterparty_address;
+    int64_t price = 0;
+    int64_t service_fee = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionOfferAccept> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionOfferCancel#65c8b78d flags:# offer_address:string counterparty_address:flags.0?string price:flags.1?long refund_amount:long fine:flags.2?long = WalletOnchainGiftAction;
+struct walletOnchainGiftActionOfferCancel : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0x65c8b78dU;
+
+    uint32_t flags = 0;
+    std::string offer_address;
+    std::optional<std::string> counterparty_address;
+    std::optional<int64_t> price;
+    int64_t refund_amount = 0;
+    std::optional<int64_t> fine;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionOfferCancel> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionOfferDecline#c5a854ec flags:# offer_address:string counterparty_address:flags.0?string price:flags.1?long refund_amount:long = WalletOnchainGiftAction;
+struct walletOnchainGiftActionOfferDecline : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0xc5a854ecU;
+
+    uint32_t flags = 0;
+    std::string offer_address;
+    std::optional<std::string> counterparty_address;
+    std::optional<int64_t> price;
+    int64_t refund_amount = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionOfferDecline> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletOnchainGiftActionOfferExpire#da858ed0 flags:# offer_address:string counterparty_address:flags.0?string price:flags.1?long refund_amount:long = WalletOnchainGiftAction;
+struct walletOnchainGiftActionOfferExpire : public IWalletOnchainGiftAction {
+    static constexpr uint32_t ID = 0xda858ed0U;
+
+    uint32_t flags = 0;
+    std::string offer_address;
+    std::optional<std::string> counterparty_address;
+    std::optional<int64_t> price;
+    int64_t refund_amount = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletOnchainGiftActionOfferExpire> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.starGiftOnchainSalePayload#3d1356f0 flags:# gasless_available:flags.0?true nft_address:string amount:long payload:bytes = payments.StarGiftOnchainSalePayload;
+struct payments_starGiftOnchainSalePayload : public Ipayments_StarGiftOnchainSalePayload {
+    static constexpr uint32_t ID = 0x3d1356f0U;
+
+    uint32_t flags = 0;
+    bool gasless_available = false;
+    std::string nft_address;
+    int64_t amount = 0;
+    std::vector<uint8_t> payload;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_starGiftOnchainSalePayload> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.starGiftOnchainFixedSalePayload#82f9c2b7 flags:# sale_address:string messages:Vector<payments.StarGiftOnchainOfferTxMessage> gasless_messages:flags.0?Vector<payments.StarGiftOnchainOfferTxMessage> = payments.StarGiftOnchainSalePayload;
+struct payments_starGiftOnchainFixedSalePayload : public Ipayments_StarGiftOnchainSalePayload {
+    static constexpr uint32_t ID = 0x82f9c2b7U;
+
+    uint32_t flags = 0;
+    std::string sale_address;
+    std::vector<std::shared_ptr<Ipayments_StarGiftOnchainOfferTxMessage>> messages;
+    std::optional<std::vector<std::shared_ptr<Ipayments_StarGiftOnchainOfferTxMessage>>> gasless_messages;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_starGiftOnchainFixedSalePayload> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.starGiftOnchainOfferTxInitState#8d6e475 code:bytes data:bytes = payments.StarGiftOnchainOfferTxInitState;
+struct payments_starGiftOnchainOfferTxInitState : public Ipayments_StarGiftOnchainOfferTxInitState {
+    static constexpr uint32_t ID = 0x8d6e475U;
+
+    std::vector<uint8_t> code;
+    std::vector<uint8_t> data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_starGiftOnchainOfferTxInitState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.starGiftOnchainOfferTxMessage#889c8615 flags:# destination:string value:long mode:int body:bytes init_state:flags.0?payments.StarGiftOnchainOfferTxInitState = payments.StarGiftOnchainOfferTxMessage;
+struct payments_starGiftOnchainOfferTxMessage : public Ipayments_StarGiftOnchainOfferTxMessage {
+    static constexpr uint32_t ID = 0x889c8615U;
+
+    uint32_t flags = 0;
+    std::string destination;
+    int64_t value = 0;
+    int32_t mode = 0;
+    std::vector<uint8_t> body;
+    std::optional<std::shared_ptr<Ipayments_StarGiftOnchainOfferTxInitState>> init_state;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_starGiftOnchainOfferTxMessage> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.starGiftOnchainOfferTx#fe5681cf flags:# offer_id:long offer_address:string expires_at:int message:payments.StarGiftOnchainOfferTxMessage gasless_message:flags.3?payments.StarGiftOnchainOfferTxMessage rent_budget:flags.0?long execution_allowance:flags.0?long forward_amount:flags.1?long fine:flags.2?long = payments.StarGiftOnchainOfferTx;
+struct payments_starGiftOnchainOfferTx : public Ipayments_StarGiftOnchainOfferTx {
+    static constexpr uint32_t ID = 0xfe5681cfU;
+
+    uint32_t flags = 0;
+    int64_t offer_id = 0;
+    std::string offer_address;
+    int32_t expires_at = 0;
+    std::shared_ptr<Ipayments_StarGiftOnchainOfferTxMessage> message;
+    std::optional<std::shared_ptr<Ipayments_StarGiftOnchainOfferTxMessage>> gasless_message;
+    std::optional<int64_t> rent_budget;
+    std::optional<int64_t> execution_allowance;
+    std::optional<int64_t> forward_amount;
+    std::optional<int64_t> fine;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_starGiftOnchainOfferTx> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputAiComposeStyle#a82101f0 flags:# emojify:flags.2?true proofread:flags.3?true tone:flags.0?InputAiComposeTone to_lang:flags.1?string = InputAiComposeStyle;
+struct inputAiComposeStyle : public IInputAiComposeStyle {
+    static constexpr uint32_t ID = 0xa82101f0U;
+
+    uint32_t flags = 0;
+    bool emojify = false;
+    bool proofread = false;
+    std::optional<std::shared_ptr<IInputAiComposeTone>> tone;
+    std::optional<std::string> to_lang;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputAiComposeStyle> deserialize(mtproto::BinaryReader& reader);
+};
+
+// transcriptionModel#c16f15 document:Document languages:Vector<string> version:int = TranscriptionModel;
+struct transcriptionModel : public ITranscriptionModel {
+    static constexpr uint32_t ID = 0xc16f15U;
+
+    std::shared_ptr<IDocument> document;
+    std::vector<std::string> languages;
+    int32_t version = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::transcriptionModel> deserialize(mtproto::BinaryReader& reader);
+};
+
+// botProfileWidget#7c1a8022 flags:# can_query:flags.0?true background_query:flags.1?true payload:bytes public_data:flags.2?string public_data_hash:flags.2?long chat_data:flags.3?string = BotProfileWidget;
+struct botProfileWidget : public IBotProfileWidget {
+    static constexpr uint32_t ID = 0x7c1a8022U;
+
+    uint32_t flags = 0;
+    bool can_query = false;
+    bool background_query = false;
+    std::vector<uint8_t> payload;
+    std::optional<std::string> public_data;
+    std::optional<int64_t> public_data_hash;
+    std::optional<std::string> chat_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::botProfileWidget> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feedPosition#5059dc73 date:int peer:Peer id:int = FeedPosition;
+struct feedPosition : public IFeedPosition {
+    static constexpr uint32_t ID = 0x5059dc73U;
+
+    int32_t date = 0;
+    std::shared_ptr<IPeer> peer;
+    int32_t id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feedPosition> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.feedMessagesNotModified#c7a196e2 settings:FeedSettings = feed.FeedMessages;
+struct feed_feedMessagesNotModified : public Ifeed_FeedMessages {
+    static constexpr uint32_t ID = 0xc7a196e2U;
+
+    std::shared_ptr<IFeedSettings> settings;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_feedMessagesNotModified> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.feedMessages#b5704d14 flags:# settings:FeedSettings max_position:flags.0?FeedPosition min_position:flags.1?FeedPosition read_max_position:flags.2?FeedPosition messages:Vector<Message> chats:Vector<Chat> users:Vector<User> = feed.FeedMessages;
+struct feed_feedMessages : public Ifeed_FeedMessages {
+    static constexpr uint32_t ID = 0xb5704d14U;
+
+    uint32_t flags = 0;
+    std::shared_ptr<IFeedSettings> settings;
+    std::optional<std::shared_ptr<IFeedPosition>> max_position;
+    std::optional<std::shared_ptr<IFeedPosition>> min_position;
+    std::optional<std::shared_ptr<IFeedPosition>> read_max_position;
+    std::vector<std::shared_ptr<IMessage>> messages;
+    std::vector<std::shared_ptr<IChat>> chats;
+    std::vector<std::shared_ptr<IUser>> users;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_feedMessages> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feedItemMessage#7e73b3a5 message:Message = FeedItem;
+struct feedItemMessage : public IFeedItem {
+    static constexpr uint32_t ID = 0x7e73b3a5U;
+
+    std::shared_ptr<IMessage> message;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feedItemMessage> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feedItemMessageGroup#652f4c71 messages:Vector<Message> = FeedItem;
+struct feedItemMessageGroup : public IFeedItem {
+    static constexpr uint32_t ID = 0x652f4c71U;
+
+    std::vector<std::shared_ptr<IMessage>> messages;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feedItemMessageGroup> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feedItemInterestCategories#6be7187b = FeedItem;
+struct feedItemInterestCategories : public IFeedItem {
+    static constexpr uint32_t ID = 0x6be7187bU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feedItemInterestCategories> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.forYouFeed#bea16ebd flags:# items:Vector<FeedItem> chats:Vector<Chat> users:Vector<User> recommendation_id:flags.0?long = feed.ForYouFeed;
+struct feed_forYouFeed : public Ifeed_ForYouFeed {
+    static constexpr uint32_t ID = 0xbea16ebdU;
+
+    uint32_t flags = 0;
+    std::vector<std::shared_ptr<IFeedItem>> items;
+    std::vector<std::shared_ptr<IChat>> chats;
+    std::vector<std::shared_ptr<IUser>> users;
+    std::optional<int64_t> recommendation_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_forYouFeed> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.interestCategory#6c4666e3 flags:# id:int title:string emoji:flags.0?string emoji_document_id:flags.1?long = feed.InterestCategory;
+struct feed_interestCategory : public Ifeed_InterestCategory {
+    static constexpr uint32_t ID = 0x6c4666e3U;
+
+    uint32_t flags = 0;
+    int32_t id = 0;
+    std::string title;
+    std::optional<std::string> emoji;
+    std::optional<int64_t> emoji_document_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_interestCategory> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.interestCategoriesNotModified#79cf2195 = feed.InterestCategories;
+struct feed_interestCategoriesNotModified : public Ifeed_InterestCategories {
+    static constexpr uint32_t ID = 0x79cf2195U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_interestCategoriesNotModified> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.interestCategories#ecb62fa0 categories:Vector<feed.InterestCategory> selected:Vector<int> = feed.InterestCategories;
+struct feed_interestCategories : public Ifeed_InterestCategories {
+    static constexpr uint32_t ID = 0xecb62fa0U;
+
+    std::vector<std::shared_ptr<Ifeed_InterestCategory>> categories;
+    std::vector<int32_t> selected;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_interestCategories> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputFeedEvent#6f89170e peer:InputPeer msg_id:int action:string surface:string flags:# recommendation_id:flags.0?long recommendation_rank:flags.1?int recommendation_role:flags.2?string kind:flags.3?string duration_ms:flags.4?int event_time:flags.5?int random_id:flags.6?long = InputFeedEvent;
+struct inputFeedEvent : public IInputFeedEvent {
+    static constexpr uint32_t ID = 0x6f89170eU;
+
+    std::shared_ptr<IInputPeer> peer;
+    int32_t msg_id = 0;
+    std::string action;
+    std::string surface;
+    uint32_t flags = 0;
+    std::optional<int64_t> recommendation_id;
+    std::optional<int32_t> recommendation_rank;
+    std::optional<std::string> recommendation_role;
+    std::optional<std::string> kind;
+    std::optional<int32_t> duration_ms;
+    std::optional<int32_t> event_time;
+    std::optional<int64_t> random_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputFeedEvent> deserialize(mtproto::BinaryReader& reader);
+};
+
+// voipModel#1736aece document:Document version:int = VoipModel;
+struct voipModel : public IVoipModel {
+    static constexpr uint32_t ID = 0x1736aeceU;
+
+    std::shared_ptr<IDocument> document;
+    int32_t version = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::voipModel> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletStakingInfo#77f36bf3 flags:# halted:flags.0?true deposits_closed:flags.1?true apr:double staked:long available:long pending_ton:long round_closes_at:int = wallet.StakingInfo;
+struct walletStakingInfo : public Iwallet_StakingInfo {
+    static constexpr uint32_t ID = 0x77f36bf3U;
+
+    uint32_t flags = 0;
+    bool halted = false;
+    bool deposits_closed = false;
+    double apr = 0.0;
+    int64_t staked = 0;
+    int64_t available = 0;
+    int64_t pending_ton = 0;
+    int32_t round_closes_at = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletStakingInfo> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletStakingPrepared#3ea23faf destination:string value:long body:bytes = wallet.StakingPrepared;
+struct walletStakingPrepared : public Iwallet_StakingPrepared {
+    static constexpr uint32_t ID = 0x3ea23fafU;
+
+    std::string destination;
+    int64_t value = 0;
+    std::vector<uint8_t> body;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletStakingPrepared> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletStakingActionDeposit#55b9ed3b = WalletStakingAction;
+struct walletStakingActionDeposit : public IWalletStakingAction {
+    static constexpr uint32_t ID = 0x55b9ed3bU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletStakingActionDeposit> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletStakingActionWithdraw#f18bd73 = WalletStakingAction;
+struct walletStakingActionWithdraw : public IWalletStakingAction {
+    static constexpr uint32_t ID = 0xf18bd73U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletStakingActionWithdraw> deserialize(mtproto::BinaryReader& reader);
+};
+
+// walletStakingActionWithdrawPending#34e46ca8 = WalletStakingAction;
+struct walletStakingActionWithdrawPending : public IWalletStakingAction {
+    static constexpr uint32_t ID = 0x34e46ca8U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::walletStakingActionWithdrawPending> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputSimInfo#aa73cfff flags:# ambiguous:flags.1?true subscription_id:flags.0?int carrier:flags.2?string ios_token:flags.3?string = InputSimInfo;
+struct inputSimInfo : public IInputSimInfo {
+    static constexpr uint32_t ID = 0xaa73cfffU;
+
+    uint32_t flags = 0;
+    bool ambiguous = false;
+    std::optional<int32_t> subscription_id;
+    std::optional<std::string> carrier;
+    std::optional<std::string> ios_token;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputSimInfo> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputSimBindDiagnosticSubscription#24ece61c flags:# subscription_id:int slot_index:flags.0?int sim_state:flags.1?int home_mcc_mnc:flags.2?string = InputSimBindDiagnosticSubscription;
+struct inputSimBindDiagnosticSubscription : public IInputSimBindDiagnosticSubscription {
+    static constexpr uint32_t ID = 0x24ece61cU;
+
+    uint32_t flags = 0;
+    int32_t subscription_id = 0;
+    std::optional<int32_t> slot_index;
+    std::optional<int32_t> sim_state;
+    std::optional<std::string> home_mcc_mnc;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputSimBindDiagnosticSubscription> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputSimBindDiagnosticEvent#ca57b6f6 flags:# sim_present:flags.11?true sim_changed:flags.12?true event_id:string correlation_id:flags.14?string trigger:string network:string client_date:int subscriptions:flags.0?Vector<InputSimBindDiagnosticSubscription> active_subscription_count:flags.1?int background_seconds:flags.2?int check_duration_ms:flags.3?int reason:flags.4?string ui_event:flags.5?string local_bound_subscription_id:flags.6?int code_entry:flags.7?string retriever_result:flags.8?string retriever_error:flags.15?string cached_state_age_seconds:flags.9?int last_server_outcome:flags.10?string sim:flags.13?InputSimInfo = InputSimBindDiagnosticEvent;
+struct inputSimBindDiagnosticEvent : public IInputSimBindDiagnosticEvent {
+    static constexpr uint32_t ID = 0xca57b6f6U;
+
+    uint32_t flags = 0;
+    bool sim_present = false;
+    bool sim_changed = false;
+    std::string event_id;
+    std::optional<std::string> correlation_id;
+    std::string trigger;
+    std::string network;
+    int32_t client_date = 0;
+    std::optional<std::vector<std::shared_ptr<IInputSimBindDiagnosticSubscription>>> subscriptions;
+    std::optional<int32_t> active_subscription_count;
+    std::optional<int32_t> background_seconds;
+    std::optional<int32_t> check_duration_ms;
+    std::optional<std::string> reason;
+    std::optional<std::string> ui_event;
+    std::optional<int32_t> local_bound_subscription_id;
+    std::optional<std::string> code_entry;
+    std::optional<std::string> retriever_result;
+    std::optional<std::string> retriever_error;
+    std::optional<int32_t> cached_state_age_seconds;
+    std::optional<std::string> last_server_outcome;
+    std::optional<std::shared_ptr<IInputSimInfo>> sim;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputSimBindDiagnosticEvent> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.simBindState#ea80490 flags:# bound:flags.0?true primary:flags.1?true weak:flags.2?true required:flags.4?true restricted:flags.5?true until_date:flags.3?int = account.SimBindState;
+struct account_simBindState : public Iaccount_SimBindState {
+    static constexpr uint32_t ID = 0xea80490U;
+
+    uint32_t flags = 0;
+    bool bound = false;
+    bool primary = false;
+    bool weak = false;
+    bool required = false;
+    bool restricted = false;
+    std::optional<int32_t> until_date;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_simBindState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.simBindChallenge#7a0a14f5 token:string expires:int numbers:Vector<string> = account.SimBindChallenge;
+struct account_simBindChallenge : public Iaccount_SimBindChallenge {
+    static constexpr uint32_t ID = 0x7a0a14f5U;
 
     std::string token;
+    int32_t expires = 0;
+    std::vector<std::string> numbers;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
-    static std::shared_ptr<::auragram::api::invokeWithReCaptchaPrefix> deserialize(mtproto::BinaryReader& reader);
+    static std::shared_ptr<::auragram::api::account_simBindChallenge> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feedSourcesSettings#13e71cbc flags:# exclude_archive:flags.0?true filter_ids:flags.1?Vector<int> = FeedSourcesSettings;
+struct feedSourcesSettings : public IFeedSourcesSettings {
+    static constexpr uint32_t ID = 0x13e71cbcU;
+
+    uint32_t flags = 0;
+    bool exclude_archive = false;
+    std::optional<std::vector<int32_t>> filter_ids;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feedSourcesSettings> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feedSettings#721251fe flags:# exclude_archive:flags.0?true open_added:flags.1?true expanded_view:flags.4?true filter_ids:Vector<int> for_you_translate_to_lang:flags.2?string for_you_do_not_translate_langs:flags.3?Vector<string> = FeedSettings;
+struct feedSettings : public IFeedSettings {
+    static constexpr uint32_t ID = 0x721251feU;
+
+    uint32_t flags = 0;
+    bool exclude_archive = false;
+    bool open_added = false;
+    bool expanded_view = false;
+    std::vector<int32_t> filter_ids;
+    std::optional<std::string> for_you_translate_to_lang;
+    std::optional<std::vector<std::string>> for_you_do_not_translate_langs;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feedSettings> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputFeedPost#86083459 peer:InputPeer msg_id:int = InputFeedPost;
+struct inputFeedPost : public IInputFeedPost {
+    static constexpr uint32_t ID = 0x86083459U;
+
+    std::shared_ptr<IInputPeer> peer;
+    int32_t msg_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputFeedPost> deserialize(mtproto::BinaryReader& reader);
+};
+
+// inputFeedPostText#ebbccfce text:TextWithEntities = InputFeedPost;
+struct inputFeedPostText : public IInputFeedPost {
+    static constexpr uint32_t ID = 0xebbccfceU;
+
+    std::shared_ptr<ITextWithEntities> text;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::inputFeedPostText> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.hiddenChannel#b1e5b0c4 peer:Peer hidden_at:int = feed.HiddenChannel;
+struct feed_hiddenChannel : public Ifeed_HiddenChannel {
+    static constexpr uint32_t ID = 0xb1e5b0c4U;
+
+    std::shared_ptr<IPeer> peer;
+    int32_t hidden_at = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_hiddenChannel> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.hiddenChannels#a5c48fa count:int items:Vector<feed.HiddenChannel> chats:Vector<Chat> users:Vector<User> next_offset:string = feed.HiddenChannels;
+struct feed_hiddenChannels : public Ifeed_HiddenChannels {
+    static constexpr uint32_t ID = 0xa5c48faU;
+
+    int32_t count = 0;
+    std::vector<std::shared_ptr<Ifeed_HiddenChannel>> items;
+    std::vector<std::shared_ptr<IChat>> chats;
+    std::vector<std::shared_ptr<IUser>> users;
+    std::string next_offset;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_hiddenChannels> deserialize(mtproto::BinaryReader& reader);
 };
 
 // invokeAfterMsg#cb9f372d {X:Type} msg_id:long query:!X = X;
@@ -31231,10 +33830,25 @@ struct auth_finishPasskeyLogin : public Iauth_Authorization {
     static std::shared_ptr<::auragram::api::auth_finishPasskeyLogin> deserialize(mtproto::BinaryReader& reader);
 };
 
-// auth.initFirebasePnvLogin#777df37a api_id:int api_hash:string = auth.FirebasePnvIntent;
-struct auth_initFirebasePnvLogin : public Iauth_FirebasePnvIntent {
-    static constexpr uint32_t ID = 0x777df37aU;
+// auth.cancelWebTokenAuthorization#490dada1 web_auth_token:string = Bool;
+struct auth_cancelWebTokenAuthorization : public IBool {
+    static constexpr uint32_t ID = 0x490dada1U;
 
+    std::string web_auth_token;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::auth_cancelWebTokenAuthorization> deserialize(mtproto::BinaryReader& reader);
+};
+
+// auth.initFirebasePnvLogin#644f15c0 flags:# except_ids:flags.0?Vector<long> api_id:int api_hash:string = auth.FirebasePnvIntent;
+struct auth_initFirebasePnvLogin : public Iauth_FirebasePnvIntent {
+    static constexpr uint32_t ID = 0x644f15c0U;
+
+    uint32_t flags = 0;
+    std::optional<std::vector<int64_t>> except_ids;
     int32_t api_id = 0;
     std::string api_hash;
 
@@ -33039,6 +35653,101 @@ struct account_deleteWebBrowserSettingsExceptions : public Iaccount_WebBrowserSe
     static std::shared_ptr<::auragram::api::account_deleteWebBrowserSettingsExceptions> deserialize(mtproto::BinaryReader& reader);
 };
 
+// account.requestSimBind#8fc93f87 settings:CodeSettings = auth.SentCode;
+struct account_requestSimBind : public Iauth_SentCode {
+    static constexpr uint32_t ID = 0x8fc93f87U;
+
+    std::shared_ptr<ICodeSettings> settings;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_requestSimBind> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.confirmSimBind#6dbb3e3e flags:# phone_code_hash:string phone_code:string sim:flags.0?InputSimInfo = Updates;
+struct account_confirmSimBind : public IUpdates {
+    static constexpr uint32_t ID = 0x6dbb3e3eU;
+
+    uint32_t flags = 0;
+    std::string phone_code_hash;
+    std::string phone_code;
+    std::optional<std::shared_ptr<IInputSimInfo>> sim;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_confirmSimBind> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.requestSimBindOutbound#e4c9dede = account.SimBindChallenge;
+struct account_requestSimBindOutbound : public Iaccount_SimBindChallenge {
+    static constexpr uint32_t ID = 0xe4c9dedeU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_requestSimBindOutbound> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.confirmSimBindOutbound#f5e5a683 token:string = Updates;
+struct account_confirmSimBindOutbound : public IUpdates {
+    static constexpr uint32_t ID = 0xf5e5a683U;
+
+    std::string token;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_confirmSimBindOutbound> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.getSimBindState#4e8a6aad = Updates;
+struct account_getSimBindState : public IUpdates {
+    static constexpr uint32_t ID = 0x4e8a6aadU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_getSimBindState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.reportSimState#3e968b8 flags:# sim_present:flags.0?true sim_changed:flags.1?true sim:flags.2?InputSimInfo = Updates;
+struct account_reportSimState : public IUpdates {
+    static constexpr uint32_t ID = 0x3e968b8U;
+
+    uint32_t flags = 0;
+    bool sim_present = false;
+    bool sim_changed = false;
+    std::optional<std::shared_ptr<IInputSimInfo>> sim;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_reportSimState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// account.reportSimBindDiagnostics#12573e2 events:Vector<InputSimBindDiagnosticEvent> = Updates;
+struct account_reportSimBindDiagnostics : public IUpdates {
+    static constexpr uint32_t ID = 0x12573e2U;
+
+    std::vector<std::shared_ptr<IInputSimBindDiagnosticEvent>> events;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::account_reportSimBindDiagnostics> deserialize(mtproto::BinaryReader& reader);
+};
+
 // users.getUsers#d91a548 id:Vector<InputUser> = Vector<User>;
 struct users_getUsers : public IVector_User_ {
     static constexpr uint32_t ID = 0xd91a548U;
@@ -33537,6 +36246,35 @@ struct contacts_updateContactNote : public IBool {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::contacts_updateContactNote> deserialize(mtproto::BinaryReader& reader);
+};
+
+// contacts.exportNoPaidMessagesToken#83c586ae flags:# revoke:flags.0?true temporary:flags.1?true = ExportedNoPaidMessagesToken;
+struct contacts_exportNoPaidMessagesToken : public IExportedNoPaidMessagesToken {
+    static constexpr uint32_t ID = 0x83c586aeU;
+
+    uint32_t flags = 0;
+    bool revoke = false;
+    bool temporary = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::contacts_exportNoPaidMessagesToken> deserialize(mtproto::BinaryReader& reader);
+};
+
+// contacts.importNoPaidMessagesToken#35a7c6ca user_id:InputUser token:string = User;
+struct contacts_importNoPaidMessagesToken : public IUser {
+    static constexpr uint32_t ID = 0x35a7c6caU;
+
+    std::shared_ptr<IInputUser> user_id;
+    std::string token;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::contacts_importNoPaidMessagesToken> deserialize(mtproto::BinaryReader& reader);
 };
 
 // messages.getMessages#63c66506 id:Vector<InputMessage> = messages.Messages;
@@ -35283,9 +38021,9 @@ struct messages_requestUrlAuth : public IUrlAuthResult {
     static std::shared_ptr<::auragram::api::messages_requestUrlAuth> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messages.acceptUrlAuth#67a3f0de flags:# write_allowed:flags.0?true share_phone_number:flags.3?true peer:flags.1?InputPeer msg_id:flags.1?int button_id:flags.1?int url:flags.2?string match_code:flags.4?string = UrlAuthResult;
+// messages.acceptUrlAuth#18dd4e92 flags:# write_allowed:flags.0?true share_phone_number:flags.3?true peer:flags.1?InputPeer msg_id:flags.1?int button_id:flags.1?int url:flags.2?string match_code:flags.4?string tonconnect_session:flags.5?InputTonConnectOauthSession = UrlAuthResult;
 struct messages_acceptUrlAuth : public IUrlAuthResult {
-    static constexpr uint32_t ID = 0x67a3f0deU;
+    static constexpr uint32_t ID = 0x18dd4e92U;
 
     uint32_t flags = 0;
     bool write_allowed = false;
@@ -35295,6 +38033,7 @@ struct messages_acceptUrlAuth : public IUrlAuthResult {
     std::optional<int32_t> button_id;
     std::optional<std::string> url;
     std::optional<std::string> match_code;
+    std::optional<std::shared_ptr<IInputTonConnectOauthSession>> tonconnect_session;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -37148,13 +39887,15 @@ struct messages_toggleSuggestedPostApproval : public IUpdates {
     static std::shared_ptr<::auragram::api::messages_toggleSuggestedPostApproval> deserialize(mtproto::BinaryReader& reader);
 };
 
-// messages.getForumTopics#3ba47bff flags:# peer:InputPeer q:flags.0?string offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics;
+// messages.getForumTopics#c68c219a flags:# peer:InputPeer q:flags.0?string icon_emoji_id:flags.1?long closed:flags.2?Bool offset_date:int offset_id:int offset_topic:int limit:int = messages.ForumTopics;
 struct messages_getForumTopics : public Imessages_ForumTopics {
-    static constexpr uint32_t ID = 0x3ba47bffU;
+    static constexpr uint32_t ID = 0xc68c219aU;
 
     uint32_t flags = 0;
     std::shared_ptr<IInputPeer> peer;
     std::optional<std::string> q;
+    std::optional<int64_t> icon_emoji_id;
+    std::optional<bool> closed;
     int32_t offset_date = 0;
     int32_t offset_id = 0;
     int32_t offset_topic = 0;
@@ -37599,6 +40340,221 @@ struct messages_requestChatJoinWebView : public IWebViewResult {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::messages_requestChatJoinWebView> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.setShareTheme#698a9b1a peer:InputPeer theme:ShareTheme = Bool;
+struct messages_setShareTheme : public IBool {
+    static constexpr uint32_t ID = 0x698a9b1aU;
+
+    std::shared_ptr<IInputPeer> peer;
+    std::shared_ptr<IShareTheme> theme;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_setShareTheme> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.getShareThemeBackdrops#f4599ef2 hash:int = ShareThemeBackdrops;
+struct messages_getShareThemeBackdrops : public IShareThemeBackdrops {
+    static constexpr uint32_t ID = 0xf4599ef2U;
+
+    int32_t hash = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_getShareThemeBackdrops> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.getBotWidgetQueryAnswer#5c550579 peer:InputPeer msg_id:int query_type:WidgetQueryType data:bytes = messages.BotWidgetQueryAnswer;
+struct messages_getBotWidgetQueryAnswer : public Imessages_BotWidgetQueryAnswer {
+    static constexpr uint32_t ID = 0x5c550579U;
+
+    std::shared_ptr<IInputPeer> peer;
+    int32_t msg_id = 0;
+    std::shared_ptr<IWidgetQueryType> query_type;
+    std::vector<uint8_t> data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_getBotWidgetQueryAnswer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.setBotWidgetQueryAnswer#f8cdec6a flags:# query_id:long result:flags.0?string = Bool;
+struct messages_setBotWidgetQueryAnswer : public IBool {
+    static constexpr uint32_t ID = 0xf8cdec6aU;
+
+    uint32_t flags = 0;
+    int64_t query_id = 0;
+    std::optional<std::string> result;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_setBotWidgetQueryAnswer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.editMessageWidgetData#f624bc1e flags:# peer:InputPeer id:int public_data:flags.0?string chat_data:flags.1?string = Updates;
+struct messages_editMessageWidgetData : public IUpdates {
+    static constexpr uint32_t ID = 0xf624bc1eU;
+
+    uint32_t flags = 0;
+    std::shared_ptr<IInputPeer> peer;
+    int32_t id = 0;
+    std::optional<std::string> public_data;
+    std::optional<std::string> chat_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_editMessageWidgetData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.editInlineBotMessageWidgetData#6396ce2b flags:# id:InputBotInlineMessageID public_data:flags.0?string chat_data:flags.1?string = Bool;
+struct messages_editInlineBotMessageWidgetData : public IBool {
+    static constexpr uint32_t ID = 0x6396ce2bU;
+
+    uint32_t flags = 0;
+    std::shared_ptr<IInputBotInlineMessageID> id;
+    std::optional<std::string> public_data;
+    std::optional<std::string> chat_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_editInlineBotMessageWidgetData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.editWidgetData#eac343c0 flags:# widget_id:long public_data:string cache_time:flags.0?int = Bool;
+struct messages_editWidgetData : public IBool {
+    static constexpr uint32_t ID = 0xeac343c0U;
+
+    uint32_t flags = 0;
+    int64_t widget_id = 0;
+    std::string public_data;
+    std::optional<int32_t> cache_time;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_editWidgetData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.getWidgetPublicData#6fc53181 peer:InputPeer msg_id:int hash:long = messages.WidgetPublicData;
+struct messages_getWidgetPublicData : public Imessages_WidgetPublicData {
+    static constexpr uint32_t ID = 0x6fc53181U;
+
+    std::shared_ptr<IInputPeer> peer;
+    int32_t msg_id = 0;
+    int64_t hash = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_getWidgetPublicData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.transcribeAudioFile#72d2ef7 file:InputFile = messages.TranscribedAudio;
+struct messages_transcribeAudioFile : public Imessages_TranscribedAudio {
+    static constexpr uint32_t ID = 0x72d2ef7U;
+
+    std::shared_ptr<IInputFile> file;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_transcribeAudioFile> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.getTranscriptionLangs#ba6cd9aa flags:# peer:flags.0?InputPeer = Vector<string>;
+struct messages_getTranscriptionLangs : public IVector_string_ {
+    static constexpr uint32_t ID = 0xba6cd9aaU;
+
+    uint32_t flags = 0;
+    std::optional<std::shared_ptr<IInputPeer>> peer;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_getTranscriptionLangs> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.inviteUsersToBot#1db7effb bot:InputUser users:Vector<InputUser> = Bool;
+struct messages_inviteUsersToBot : public IBool {
+    static constexpr uint32_t ID = 0x1db7effbU;
+
+    std::shared_ptr<IInputUser> bot;
+    std::vector<std::shared_ptr<IInputUser>> users;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_inviteUsersToBot> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.getTranscriptionModels#81f6321 version:int = Vector<TranscriptionModel>;
+struct messages_getTranscriptionModels : public IVector_TranscriptionModel_ {
+    static constexpr uint32_t ID = 0x81f6321U;
+
+    int32_t version = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_getTranscriptionModels> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.reportFeedEvents#e4a2d5d0 events:Vector<InputFeedEvent> = Bool;
+struct messages_reportFeedEvents : public IBool {
+    static constexpr uint32_t ID = 0xe4a2d5d0U;
+
+    std::vector<std::shared_ptr<IInputFeedEvent>> events;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_reportFeedEvents> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.reportNotSpam#cbc097bb peer:InputPeer = Bool;
+struct messages_reportNotSpam : public IBool {
+    static constexpr uint32_t ID = 0xcbc097bbU;
+
+    std::shared_ptr<IInputPeer> peer;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_reportNotSpam> deserialize(mtproto::BinaryReader& reader);
+};
+
+// messages.getVoipModels#208de40b version:int = Vector<VoipModel>;
+struct messages_getVoipModels : public IVector_VoipModel_ {
+    static constexpr uint32_t ID = 0x208de40bU;
+
+    int32_t version = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::messages_getVoipModels> deserialize(mtproto::BinaryReader& reader);
 };
 
 // updates.getState#edd4882a = updates.State;
@@ -38385,10 +41341,12 @@ struct channels_updateUsername : public IBool {
     static std::shared_ptr<::auragram::api::channels_updateUsername> deserialize(mtproto::BinaryReader& reader);
 };
 
-// channels.joinChannel#7f6a1e22 channel:InputChannel = messages.ChatInviteJoinResult;
+// channels.joinChannel#416cb50c flags:# for_news:flags.0?true channel:InputChannel = messages.ChatInviteJoinResult;
 struct channels_joinChannel : public Imessages_ChatInviteJoinResult {
-    static constexpr uint32_t ID = 0x7f6a1e22U;
+    static constexpr uint32_t ID = 0x416cb50cU;
 
+    uint32_t flags = 0;
+    bool for_news = false;
     std::shared_ptr<IInputChannel> channel;
 
     uint32_t constructor_id() const override { return ID; }
@@ -38777,13 +41735,14 @@ struct channels_deactivateAllUsernames : public IBool {
     static std::shared_ptr<::auragram::api::channels_deactivateAllUsernames> deserialize(mtproto::BinaryReader& reader);
 };
 
-// channels.toggleForum#3ff75734 channel:InputChannel enabled:Bool tabs:Bool = Updates;
+// channels.toggleForum#a2952b54 channel:InputChannel enabled:Bool tabs:Bool sidebar:Bool = Updates;
 struct channels_toggleForum : public IUpdates {
-    static constexpr uint32_t ID = 0x3ff75734U;
+    static constexpr uint32_t ID = 0xa2952b54U;
 
     std::shared_ptr<IInputChannel> channel;
     bool enabled = false;
     bool tabs = false;
+    bool sidebar = false;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -39025,6 +41984,20 @@ struct channels_setMainProfileTab : public IBool {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::channels_setMainProfileTab> deserialize(mtproto::BinaryReader& reader);
+};
+
+// channels.editChannelNews#d704f985 channel:InputChannel news:Bool = Updates;
+struct channels_editChannelNews : public IUpdates {
+    static constexpr uint32_t ID = 0xd704f985U;
+
+    std::shared_ptr<IInputChannel> channel;
+    bool news = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::channels_editChannelNews> deserialize(mtproto::BinaryReader& reader);
 };
 
 // bots.sendCustomRequest#aa2769ed custom_method:string params:DataJSON = DataJSON;
@@ -39427,15 +42400,15 @@ struct bots_updateStarRefProgram : public IStarRefProgram {
     static std::shared_ptr<::auragram::api::bots_updateStarRefProgram> deserialize(mtproto::BinaryReader& reader);
 };
 
-// bots.setCustomVerification#8b89dfbd flags:# enabled:flags.1?true bot:flags.0?InputUser peer:InputPeer custom_description:flags.2?string = Bool;
+// bots.setCustomVerification#f4946757 flags:# enabled:flags.1?true bot:flags.0?InputUser peer:InputPeer custom_description:flags.2?TextWithEntities = Bool;
 struct bots_setCustomVerification : public IBool {
-    static constexpr uint32_t ID = 0x8b89dfbdU;
+    static constexpr uint32_t ID = 0xf4946757U;
 
     uint32_t flags = 0;
     bool enabled = false;
     std::optional<std::shared_ptr<IInputUser>> bot;
     std::shared_ptr<IInputPeer> peer;
-    std::optional<std::string> custom_description;
+    std::optional<std::shared_ptr<ITextWithEntities>> custom_description;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -39457,10 +42430,12 @@ struct bots_getBotRecommendations : public Iusers_Users {
     static std::shared_ptr<::auragram::api::bots_getBotRecommendations> deserialize(mtproto::BinaryReader& reader);
 };
 
-// bots.checkUsername#87f2219b username:string = Bool;
+// bots.checkUsername#e3ac4c61 flags:# additional:flags.0?true username:string = Bool;
 struct bots_checkUsername : public IBool {
-    static constexpr uint32_t ID = 0x87f2219bU;
+    static constexpr uint32_t ID = 0xe3ac4c61U;
 
+    uint32_t flags = 0;
+    bool additional = false;
     std::string username;
 
     uint32_t constructor_id() const override { return ID; }
@@ -39570,6 +42545,121 @@ struct bots_setJoinChatResults : public IBool {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::bots_setJoinChatResults> deserialize(mtproto::BinaryReader& reader);
+};
+
+// bots.addUsername#3501c08a bot:InputUser username:string = Bool;
+struct bots_addUsername : public IBool {
+    static constexpr uint32_t ID = 0x3501c08aU;
+
+    std::shared_ptr<IInputUser> bot;
+    std::string username;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::bots_addUsername> deserialize(mtproto::BinaryReader& reader);
+};
+
+// bots.removeUsername#c704147d bot:InputUser username:string = Bool;
+struct bots_removeUsername : public IBool {
+    static constexpr uint32_t ID = 0xc704147dU;
+
+    std::shared_ptr<IInputUser> bot;
+    std::string username;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::bots_removeUsername> deserialize(mtproto::BinaryReader& reader);
+};
+
+// bots.setBotSettings#7cc0c0ca flags:# bot:flags.0?InputUser inline_mode:flags.1?Bool inline_placeholder:flags.2?string inline_geo:flags.3?Bool inline_feedback:flags.4?int nochats:flags.5?Bool chat_history:flags.6?Bool business:flags.7?Bool can_manage_bots:flags.8?Bool guestchat:flags.9?Bool guard:flags.10?Bool forum_view:flags.11?Bool forum_can_manage_topics:flags.12?Bool forum_sidebar:flags.13?Bool bot_to_bot_communication_mode:flags.14?Bool callback_mode:flags.15?string = User;
+struct bots_setBotSettings : public IUser {
+    static constexpr uint32_t ID = 0x7cc0c0caU;
+
+    uint32_t flags = 0;
+    std::optional<std::shared_ptr<IInputUser>> bot;
+    std::optional<bool> inline_mode;
+    std::optional<std::string> inline_placeholder;
+    std::optional<bool> inline_geo;
+    std::optional<int32_t> inline_feedback;
+    std::optional<bool> nochats;
+    std::optional<bool> chat_history;
+    std::optional<bool> business;
+    std::optional<bool> can_manage_bots;
+    std::optional<bool> guestchat;
+    std::optional<bool> guard;
+    std::optional<bool> forum_view;
+    std::optional<bool> forum_can_manage_topics;
+    std::optional<bool> forum_sidebar;
+    std::optional<bool> bot_to_bot_communication_mode;
+    std::optional<std::string> callback_mode;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::bots_setBotSettings> deserialize(mtproto::BinaryReader& reader);
+};
+
+// bots.getProfileWidgetQueryAnswer#85748074 bot:InputUser query_type:WidgetQueryType data:bytes = messages.BotWidgetQueryAnswer;
+struct bots_getProfileWidgetQueryAnswer : public Imessages_BotWidgetQueryAnswer {
+    static constexpr uint32_t ID = 0x85748074U;
+
+    std::shared_ptr<IInputUser> bot;
+    std::shared_ptr<IWidgetQueryType> query_type;
+    std::vector<uint8_t> data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::bots_getProfileWidgetQueryAnswer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// bots.editProfileWidgetData#35ff9572 flags:# cache_time:flags.0?int public_data:string = Bool;
+struct bots_editProfileWidgetData : public IBool {
+    static constexpr uint32_t ID = 0x35ff9572U;
+
+    uint32_t flags = 0;
+    std::optional<int32_t> cache_time;
+    std::string public_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::bots_editProfileWidgetData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// bots.editProfileWidgetChatData#fcc22359 user_id:InputUser chat_data:string = Bool;
+struct bots_editProfileWidgetChatData : public IBool {
+    static constexpr uint32_t ID = 0xfcc22359U;
+
+    std::shared_ptr<IInputUser> user_id;
+    std::string chat_data;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::bots_editProfileWidgetChatData> deserialize(mtproto::BinaryReader& reader);
+};
+
+// bots.getProfileWidgetPublicData#72a0d773 bot:InputUser hash:long = messages.WidgetPublicData;
+struct bots_getProfileWidgetPublicData : public Imessages_WidgetPublicData {
+    static constexpr uint32_t ID = 0x72a0d773U;
+
+    std::shared_ptr<IInputUser> bot;
+    int64_t hash = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::bots_getProfileWidgetPublicData> deserialize(mtproto::BinaryReader& reader);
 };
 
 // payments.getPaymentForm#37148dbb flags:# invoice:InputInvoice theme_params:flags.0?DataJSON = payments.PaymentForm;
@@ -40226,12 +43316,13 @@ struct payments_getSavedStarGift : public Ipayments_SavedStarGifts {
     static std::shared_ptr<::auragram::api::payments_getSavedStarGift> deserialize(mtproto::BinaryReader& reader);
 };
 
-// payments.getStarGiftWithdrawalUrl#d06e93a8 stargift:InputSavedStarGift password:InputCheckPasswordSRP = payments.StarGiftWithdrawalUrl;
+// payments.getStarGiftWithdrawalUrl#c8ca817b flags:# stargift:InputSavedStarGift tmp_password:bytes = payments.StarGiftWithdrawalUrl;
 struct payments_getStarGiftWithdrawalUrl : public Ipayments_StarGiftWithdrawalUrl {
-    static constexpr uint32_t ID = 0xd06e93a8U;
+    static constexpr uint32_t ID = 0xc8ca817bU;
 
+    uint32_t flags = 0;
     std::shared_ptr<IInputSavedStarGift> stargift;
-    std::shared_ptr<IInputCheckPasswordSRP> password;
+    std::vector<uint8_t> tmp_password;
 
     uint32_t constructor_id() const override { return ID; }
     void serialize(mtproto::BinaryWriter& writer) const override;
@@ -40282,7 +43373,7 @@ struct payments_canPurchaseStore : public IBool {
     static std::shared_ptr<::auragram::api::payments_canPurchaseStore> deserialize(mtproto::BinaryReader& reader);
 };
 
-// payments.getResaleStarGifts#7a5fa236 flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true for_craft:flags.4?true stars_only:flags.5?true attributes_hash:flags.0?long gift_id:long attributes:flags.3?Vector<StarGiftAttributeId> offset:string limit:int = payments.ResaleStarGifts;
+// payments.getResaleStarGifts#7a5fa236 flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true for_craft:flags.4?true stars_only:flags.5?true ton_only:flags.6?true fragment_only:flags.7?true attributes_hash:flags.0?long gift_id:long attributes:flags.3?Vector<StarGiftAttributeId> offset:string limit:int = payments.ResaleStarGifts;
 struct payments_getResaleStarGifts : public Ipayments_ResaleStarGifts {
     static constexpr uint32_t ID = 0x7a5fa236U;
 
@@ -40291,6 +43382,8 @@ struct payments_getResaleStarGifts : public Ipayments_ResaleStarGifts {
     bool sort_by_num = false;
     bool for_craft = false;
     bool stars_only = false;
+    bool ton_only = false;
+    bool fragment_only = false;
     std::optional<int64_t> attributes_hash;
     int64_t gift_id = 0;
     std::optional<std::vector<std::shared_ptr<IStarGiftAttributeId>>> attributes;
@@ -40533,6 +43626,323 @@ struct payments_craftStarGift : public IUpdates {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::payments_craftStarGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.getCurrencyRates#d35983e8 = payments.CurrencyRates;
+struct payments_getCurrencyRates : public Ipayments_CurrencyRates {
+    static constexpr uint32_t ID = 0xd35983e8U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_getCurrencyRates> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.getOnrampProviders#3f3e00dc flags:# crypto_currency:flags.0?string = Vector<OnrampProviderInfo>;
+struct payments_getOnrampProviders : public IVector_OnrampProviderInfo_ {
+    static constexpr uint32_t ID = 0x3f3e00dcU;
+
+    uint32_t flags = 0;
+    std::optional<std::string> crypto_currency;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_getOnrampProviders> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.getOnrampBaseCurrencies#1c8bedf3 provider:string crypto_currency:string = Vector<string>;
+struct payments_getOnrampBaseCurrencies : public IVector_string_ {
+    static constexpr uint32_t ID = 0x1c8bedf3U;
+
+    std::string provider;
+    std::string crypto_currency;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_getOnrampBaseCurrencies> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.getOnrampAvailability#2ec29951 flags:# provider:string crypto_currency:string base_currency:flags.0?string = OnrampAvailability;
+struct payments_getOnrampAvailability : public IOnrampAvailability {
+    static constexpr uint32_t ID = 0x2ec29951U;
+
+    uint32_t flags = 0;
+    std::string provider;
+    std::string crypto_currency;
+    std::optional<std::string> base_currency;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_getOnrampAvailability> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.getOnrampLimits#80e851fd flags:# provider:string crypto_currency:string base_currency:string payment_method:flags.0?string = OnrampLimits;
+struct payments_getOnrampLimits : public IOnrampLimits {
+    static constexpr uint32_t ID = 0x80e851fdU;
+
+    uint32_t flags = 0;
+    std::string provider;
+    std::string crypto_currency;
+    std::string base_currency;
+    std::optional<std::string> payment_method;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_getOnrampLimits> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.getOnrampQuote#e06645fa flags:# provider:string crypto_currency:string base_currency:string base_amount:flags.0?string crypto_amount:flags.1?string payment_method:flags.2?string = OnrampQuote;
+struct payments_getOnrampQuote : public IOnrampQuote {
+    static constexpr uint32_t ID = 0xe06645faU;
+
+    uint32_t flags = 0;
+    std::string provider;
+    std::string crypto_currency;
+    std::string base_currency;
+    std::optional<std::string> base_amount;
+    std::optional<std::string> crypto_amount;
+    std::optional<std::string> payment_method;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_getOnrampQuote> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.createOnrampSession#a2197cf6 flags:# provider:string crypto_currency:string address:string payment_method:flags.0?string base_currency:flags.1?string base_amount:flags.2?string memo:flags.3?string theme:flags.4?string success_return_url:flags.5?string fail_return_url:flags.6?string crypto_amount:flags.7?string = OnrampSession;
+struct payments_createOnrampSession : public IOnrampSession {
+    static constexpr uint32_t ID = 0xa2197cf6U;
+
+    uint32_t flags = 0;
+    std::string provider;
+    std::string crypto_currency;
+    std::string address;
+    std::optional<std::string> payment_method;
+    std::optional<std::string> base_currency;
+    std::optional<std::string> base_amount;
+    std::optional<std::string> memo;
+    std::optional<std::string> theme;
+    std::optional<std::string> success_return_url;
+    std::optional<std::string> fail_return_url;
+    std::optional<std::string> crypto_amount;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_createOnrampSession> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.withdrawStarGift#ec2030ae flags:# keep_on_profile:flags.0?true stargift:InputSavedStarGift tmp_password:bytes = Bool;
+struct payments_withdrawStarGift : public IBool {
+    static constexpr uint32_t ID = 0xec2030aeU;
+
+    uint32_t flags = 0;
+    bool keep_on_profile = false;
+    std::shared_ptr<IInputSavedStarGift> stargift;
+    std::vector<uint8_t> tmp_password;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_withdrawStarGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.depositStarGift#c0a2ea9f flags:# hide_sender:flags.0?true peer:InputPeer slug:string = payments.StarGiftDepositPayload;
+struct payments_depositStarGift : public Ipayments_StarGiftDepositPayload {
+    static constexpr uint32_t ID = 0xc0a2ea9fU;
+
+    uint32_t flags = 0;
+    bool hide_sender = false;
+    std::shared_ptr<IInputPeer> peer;
+    std::string slug;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_depositStarGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.displayStarGift#4aa5f0fe flags:# peer:flags.0?InputPeer slug:string = Bool;
+struct payments_displayStarGift : public IBool {
+    static constexpr uint32_t ID = 0x4aa5f0feU;
+
+    uint32_t flags = 0;
+    std::optional<std::shared_ptr<IInputPeer>> peer;
+    std::string slug;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_displayStarGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.deleteStarGift#3cdaf8aa stargift:InputSavedStarGift = Bool;
+struct payments_deleteStarGift : public IBool {
+    static constexpr uint32_t ID = 0x3cdaf8aaU;
+
+    std::shared_ptr<IInputSavedStarGift> stargift;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_deleteStarGift> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.withdrawStarsRevenueToWallet#5717e709 flags:# ton:flags.0?true peer:InputPeer amount:flags.1?long tmp_password:bytes = Bool;
+struct payments_withdrawStarsRevenueToWallet : public IBool {
+    static constexpr uint32_t ID = 0x5717e709U;
+
+    uint32_t flags = 0;
+    bool ton = false;
+    std::shared_ptr<IInputPeer> peer;
+    std::optional<int64_t> amount;
+    std::vector<uint8_t> tmp_password;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_withdrawStarsRevenueToWallet> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.buyStarGiftOnchain#5c76a369 flags:# show_name:flags.2?true slug:string expected_amount:long peer:flags.0?InputPeer message:flags.1?TextWithEntities = payments.StarGiftOnchainSalePayload;
+struct payments_buyStarGiftOnchain : public Ipayments_StarGiftOnchainSalePayload {
+    static constexpr uint32_t ID = 0x5c76a369U;
+
+    uint32_t flags = 0;
+    bool show_name = false;
+    std::string slug;
+    int64_t expected_amount = 0;
+    std::optional<std::shared_ptr<IInputPeer>> peer;
+    std::optional<std::shared_ptr<ITextWithEntities>> message;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_buyStarGiftOnchain> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.updateStarGiftOnchainPrice#c240e3cf slug:string amount:long = payments.StarGiftOnchainSalePayload;
+struct payments_updateStarGiftOnchainPrice : public Ipayments_StarGiftOnchainSalePayload {
+    static constexpr uint32_t ID = 0xc240e3cfU;
+
+    std::string slug;
+    int64_t amount = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_updateStarGiftOnchainPrice> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.cancelStarGiftOnchainSale#a24f493a slug:string = payments.StarGiftOnchainSalePayload;
+struct payments_cancelStarGiftOnchainSale : public Ipayments_StarGiftOnchainSalePayload {
+    static constexpr uint32_t ID = 0xa24f493aU;
+
+    std::string slug;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_cancelStarGiftOnchainSale> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.sendStarGiftOnchainOffer#b57d903e slug:string amount:long duration:int random_id:long = payments.StarGiftOnchainOfferTx;
+struct payments_sendStarGiftOnchainOffer : public Ipayments_StarGiftOnchainOfferTx {
+    static constexpr uint32_t ID = 0xb57d903eU;
+
+    std::string slug;
+    int64_t amount = 0;
+    int32_t duration = 0;
+    int64_t random_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_sendStarGiftOnchainOffer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.acceptStarGiftOnchainOffer#fbba9ede offer_msg_id:int = payments.StarGiftOnchainOfferTx;
+struct payments_acceptStarGiftOnchainOffer : public Ipayments_StarGiftOnchainOfferTx {
+    static constexpr uint32_t ID = 0xfbba9edeU;
+
+    int32_t offer_msg_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_acceptStarGiftOnchainOffer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.declineStarGiftOnchainOffer#5a1186a6 offer_msg_id:int = Updates;
+struct payments_declineStarGiftOnchainOffer : public IUpdates {
+    static constexpr uint32_t ID = 0x5a1186a6U;
+
+    int32_t offer_msg_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_declineStarGiftOnchainOffer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.cancelStarGiftOnchainOffer#1c12babc offer_msg_id:int = payments.StarGiftOnchainOfferTx;
+struct payments_cancelStarGiftOnchainOffer : public Ipayments_StarGiftOnchainOfferTx {
+    static constexpr uint32_t ID = 0x1c12babcU;
+
+    int32_t offer_msg_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_cancelStarGiftOnchainOffer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// payments.getResaleStarGiftsMerged#6d2df2ad flags:# sort_by_price:flags.1?true sort_by_num:flags.2?true sort_desc:flags.4?true stars_only:flags.5?true ton_only:flags.6?true attributes_hash:flags.0?long gift_ids:Vector<long> attributes:flags.3?Vector<StarGiftAttributeId> query:flags.7?string offset:string limit:int = payments.ResaleStarGifts;
+struct payments_getResaleStarGiftsMerged : public Ipayments_ResaleStarGifts {
+    static constexpr uint32_t ID = 0x6d2df2adU;
+
+    uint32_t flags = 0;
+    bool sort_by_price = false;
+    bool sort_by_num = false;
+    bool sort_desc = false;
+    bool stars_only = false;
+    bool ton_only = false;
+    std::optional<int64_t> attributes_hash;
+    std::vector<int64_t> gift_ids;
+    std::optional<std::vector<std::shared_ptr<IStarGiftAttributeId>>> attributes;
+    std::optional<std::string> query;
+    std::string offset;
+    int32_t limit = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::payments_getResaleStarGiftsMerged> deserialize(mtproto::BinaryReader& reader);
 };
 
 // stickers.createStickerSet#9021ab67 flags:# masks:flags.0?true emojis:flags.5?true text_color:flags.6?true user_id:InputUser title:string short_name:string thumb:flags.2?InputDocument stickers:Vector<InputStickerSetItem> software:flags.3?string = messages.StickerSet;
@@ -42515,6 +45925,21 @@ struct aicompose_getToneExample : public IAiComposeToneExample {
     static std::shared_ptr<::auragram::api::aicompose_getToneExample> deserialize(mtproto::BinaryReader& reader);
 };
 
+// aicompose.setChatStyle#5d9939c0 flags:# peer:InputPeer style:flags.0?InputAiComposeStyle = Bool;
+struct aicompose_setChatStyle : public IBool {
+    static constexpr uint32_t ID = 0x5d9939c0U;
+
+    uint32_t flags = 0;
+    std::shared_ptr<IInputPeer> peer;
+    std::optional<std::shared_ptr<IInputAiComposeStyle>> style;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::aicompose_setChatStyle> deserialize(mtproto::BinaryReader& reader);
+};
+
 // communities.create#a63859ec flags:# hidden:flags.1?true title:string about:flags.0?string peer:InputPeer = Updates;
 struct communities_create : public IUpdates {
     static constexpr uint32_t ID = 0xa63859ecU;
@@ -42790,6 +46215,670 @@ struct ephemeral_getWelcomeMessages : public Iephemeral_WelcomeMessages {
     void serialize_body(mtproto::BinaryWriter& writer) const;
     void deserialize_body(mtproto::BinaryReader& reader) override;
     static std::shared_ptr<::auragram::api::ephemeral_getWelcomeMessages> deserialize(mtproto::BinaryReader& reader);
+};
+
+// toncenter.performApiRequest#8d7bdd61 flags:# post:flags.0?true endpoint:string query:flags.1?string payload:flags.2?string = toncenter.ApiResponse;
+struct toncenter_performApiRequest : public Itoncenter_ApiResponse {
+    static constexpr uint32_t ID = 0x8d7bdd61U;
+
+    uint32_t flags = 0;
+    bool post = false;
+    std::string endpoint;
+    std::optional<std::string> query;
+    std::optional<std::string> payload;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::toncenter_performApiRequest> deserialize(mtproto::BinaryReader& reader);
+};
+
+// toncenter.getStreamingUrl#cdaf63c7 = toncenter.StreamingUrl;
+struct toncenter_getStreamingUrl : public Itoncenter_StreamingUrl {
+    static constexpr uint32_t ID = 0xcdaf63c7U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::toncenter_getStreamingUrl> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getState#ab83b33a = WalletState;
+struct wallet_getState : public IWalletState {
+    static constexpr uint32_t ID = 0xab83b33aU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getState> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getUserAddresses#5275dfdd flags:# force:flags.0?true id:Vector<InputUser> addresses:Vector<string> = wallet.UserAddresses;
+struct wallet_getUserAddresses : public Iwallet_UserAddresses {
+    static constexpr uint32_t ID = 0x5275dfddU;
+
+    uint32_t flags = 0;
+    bool force = false;
+    std::vector<std::shared_ptr<IInputUser>> id;
+    std::vector<std::string> addresses;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getUserAddresses> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getTransactions#a8830a83 flags:# inbound:flags.0?true outbound:flags.1?true offset:string limit:int = wallet.Transactions;
+struct wallet_getTransactions : public Iwallet_Transactions {
+    static constexpr uint32_t ID = 0xa8830a83U;
+
+    uint32_t flags = 0;
+    bool inbound = false;
+    bool outbound = false;
+    std::string offset;
+    int32_t limit = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getTransactions> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getTransactionsByIDs#811ceab6 id:Vector<string> = wallet.Transactions;
+struct wallet_getTransactionsByIDs : public Iwallet_Transactions {
+    static constexpr uint32_t ID = 0x811ceab6U;
+
+    std::vector<std::string> id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getTransactionsByIDs> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getTransactionsByMsgHash#a6bb795d msg_hash:Vector<string> = wallet.Transactions;
+struct wallet_getTransactionsByMsgHash : public Iwallet_Transactions {
+    static constexpr uint32_t ID = 0xa6bb795dU;
+
+    std::vector<std::string> msg_hash;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getTransactionsByMsgHash> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.exportSecretPhrase#9077c9ac flags:# password:flags.0?InputCheckPasswordSRP = wallet.SecretPhraseParts;
+struct wallet_exportSecretPhrase : public Iwallet_SecretPhraseParts {
+    static constexpr uint32_t ID = 0x9077c9acU;
+
+    uint32_t flags = 0;
+    std::optional<std::shared_ptr<IInputCheckPasswordSRP>> password;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_exportSecretPhrase> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.fetchEncryptedSecretPhrasePart#f53925cf token:string public_key:bytes = wallet.EncryptedSecretPhrasePart;
+struct wallet_fetchEncryptedSecretPhrasePart : public Iwallet_EncryptedSecretPhrasePart {
+    static constexpr uint32_t ID = 0xf53925cfU;
+
+    std::string token;
+    std::vector<uint8_t> public_key;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_fetchEncryptedSecretPhrasePart> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.replaceWallet#d8c72eec flags:# wallet:InputWalletReplacement password:flags.0?InputCheckPasswordSRP = WalletState;
+struct wallet_replaceWallet : public IWalletState {
+    static constexpr uint32_t ID = 0xd8c72eecU;
+
+    uint32_t flags = 0;
+    std::shared_ptr<IInputWalletReplacement> wallet;
+    std::optional<std::shared_ptr<IInputCheckPasswordSRP>> password;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_replaceWallet> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.disableBackup#b0bf0da flags:# password:flags.0?InputCheckPasswordSRP new_public_key:flags.1?bytes proof:flags.2?WalletOwnershipProof = WalletState;
+struct wallet_disableBackup : public IWalletState {
+    static constexpr uint32_t ID = 0xb0bf0daU;
+
+    uint32_t flags = 0;
+    std::optional<std::shared_ptr<IInputCheckPasswordSRP>> password;
+    std::optional<std::vector<uint8_t>> new_public_key;
+    std::optional<std::shared_ptr<IWalletOwnershipProof>> proof;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_disableBackup> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getBackupHolderDcs#d179d494 = Vector<wallet.HolderDc>;
+struct wallet_getBackupHolderDcs : public IVector_wallet_HolderDc_ {
+    static constexpr uint32_t ID = 0xd179d494U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getBackupHolderDcs> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.enableBackup#4500c525 flags:# parts:Vector<bytes> new_public_key:flags.1?bytes proof:flags.2?WalletOwnershipProof = WalletState;
+struct wallet_enableBackup : public IWalletState {
+    static constexpr uint32_t ID = 0x4500c525U;
+
+    uint32_t flags = 0;
+    std::vector<std::vector<uint8_t>> parts;
+    std::optional<std::vector<uint8_t>> new_public_key;
+    std::optional<std::shared_ptr<IWalletOwnershipProof>> proof;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_enableBackup> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getProofChallenge#2025e697 = wallet.ProofChallenge;
+struct wallet_getProofChallenge : public Iwallet_ProofChallenge {
+    static constexpr uint32_t ID = 0x2025e697U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getProofChallenge> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.sendTransfer#d9e5d9e2 flags:# data_normal:bytes data_gasless:flags.0?bytes user_id:InputUser random_id:long = Updates;
+struct wallet_sendTransfer : public IUpdates {
+    static constexpr uint32_t ID = 0xd9e5d9e2U;
+
+    uint32_t flags = 0;
+    std::vector<uint8_t> data_normal;
+    std::optional<std::vector<uint8_t>> data_gasless;
+    std::shared_ptr<IInputUser> user_id;
+    int64_t random_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_sendTransfer> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getGaslessInfo#742df0a1 = Updates;
+struct wallet_getGaslessInfo : public IUpdates {
+    static constexpr uint32_t ID = 0x742df0a1U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getGaslessInfo> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getExistingWaltBalance#691f4360 = wallet.ExistingBalance;
+struct wallet_getExistingWaltBalance : public Iwallet_ExistingBalance {
+    static constexpr uint32_t ID = 0x691f4360U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getExistingWaltBalance> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getNfts#8c12f3a4 offset:string limit:int = wallet.NftItems;
+struct wallet_getNfts : public Iwallet_NftItems {
+    static constexpr uint32_t ID = 0x8c12f3a4U;
+
+    std::string offset;
+    int32_t limit = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getNfts> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectCreateSession#cc931046 dapp_client_id:string manifest_url:string = TonConnectSession;
+struct wallet_tonConnectCreateSession : public ITonConnectSession {
+    static constexpr uint32_t ID = 0xcc931046U;
+
+    std::string dapp_client_id;
+    std::string manifest_url;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectCreateSession> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectRegisterKey#338bcf1c session_id:long client_id:string = wallet.TonConnectChallenge;
+struct wallet_tonConnectRegisterKey : public Iwallet_TonConnectChallenge {
+    static constexpr uint32_t ID = 0x338bcf1cU;
+
+    int64_t session_id = 0;
+    std::string client_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectRegisterKey> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectSubmitConnectResult#c2c00779 flags:# error:flags.0?true session_id:long challenge_answer:bytes body:bytes trace_id:flags.1?string = Bool;
+struct wallet_tonConnectSubmitConnectResult : public IBool {
+    static constexpr uint32_t ID = 0xc2c00779U;
+
+    uint32_t flags = 0;
+    bool error = false;
+    int64_t session_id = 0;
+    std::vector<uint8_t> challenge_answer;
+    std::vector<uint8_t> body;
+    std::optional<std::string> trace_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectSubmitConnectResult> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectGetPending#11aee065 flags:# dapp_client_id:flags.0?string session_id:flags.1?long = wallet.TonConnectPending;
+struct wallet_tonConnectGetPending : public Iwallet_TonConnectPending {
+    static constexpr uint32_t ID = 0x11aee065U;
+
+    uint32_t flags = 0;
+    std::optional<std::string> dapp_client_id;
+    std::optional<int64_t> session_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectGetPending> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectClaimRequest#66b57b41 flags:# declined:flags.1?true session_id:long msg_id:int app_request_id:string challenge_answer:flags.0?bytes = Bool;
+struct wallet_tonConnectClaimRequest : public IBool {
+    static constexpr uint32_t ID = 0x66b57b41U;
+
+    uint32_t flags = 0;
+    bool declined = false;
+    int64_t session_id = 0;
+    int32_t msg_id = 0;
+    std::string app_request_id;
+    std::optional<std::vector<uint8_t>> challenge_answer;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectClaimRequest> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectSubmitResponse#fac67d3c flags:# session_id:long msg_id:int body:bytes trace_id:flags.0?string = Bool;
+struct wallet_tonConnectSubmitResponse : public IBool {
+    static constexpr uint32_t ID = 0xfac67d3cU;
+
+    uint32_t flags = 0;
+    int64_t session_id = 0;
+    int32_t msg_id = 0;
+    std::vector<uint8_t> body;
+    std::optional<std::string> trace_id;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectSubmitResponse> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectNextEventId#775d7244 session_id:long = TonConnectNextEventId;
+struct wallet_tonConnectNextEventId : public ITonConnectNextEventId {
+    static constexpr uint32_t ID = 0x775d7244U;
+
+    int64_t session_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectNextEventId> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectCloseSession#d63f61ce flags:# session_id:long body:flags.0?bytes = Bool;
+struct wallet_tonConnectCloseSession : public IBool {
+    static constexpr uint32_t ID = 0xd63f61ceU;
+
+    uint32_t flags = 0;
+    int64_t session_id = 0;
+    std::optional<std::vector<uint8_t>> body;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectCloseSession> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.tonConnectGetSessions#a7ffb56e = wallet.TonConnectSessions;
+struct wallet_tonConnectGetSessions : public Iwallet_TonConnectSessions {
+    static constexpr uint32_t ID = 0xa7ffb56eU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_tonConnectGetSessions> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.setCardStickers#68509ac flags:# stickers:Vector<InputWalletCardSticker> bg_nft_address:flags.0?string = wallet.Card;
+struct wallet_setCardStickers : public Iwallet_Card {
+    static constexpr uint32_t ID = 0x68509acU;
+
+    uint32_t flags = 0;
+    std::vector<std::shared_ptr<IInputWalletCardSticker>> stickers;
+    std::optional<std::string> bg_nft_address;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_setCardStickers> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.getStakingInfo#a75d90fb = wallet.StakingInfo;
+struct wallet_getStakingInfo : public Iwallet_StakingInfo {
+    static constexpr uint32_t ID = 0xa75d90fbU;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_getStakingInfo> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.stake#321d6b4f flags:# stake_all:flags.0?true amount:long = wallet.StakingPrepared;
+struct wallet_stake : public Iwallet_StakingPrepared {
+    static constexpr uint32_t ID = 0x321d6b4fU;
+
+    uint32_t flags = 0;
+    bool stake_all = false;
+    int64_t amount = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_stake> deserialize(mtproto::BinaryReader& reader);
+};
+
+// wallet.unstake#f46f432c flags:# withdraw_all:flags.0?true amount:long = wallet.StakingPrepared;
+struct wallet_unstake : public Iwallet_StakingPrepared {
+    static constexpr uint32_t ID = 0xf46f432cU;
+
+    uint32_t flags = 0;
+    bool withdraw_all = false;
+    int64_t amount = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::wallet_unstake> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.getFeed#9be28f71 flags:# offset_to_max_read:flags.3?true filter_id:int settings:flags.4?FeedSourcesSettings offset_position:flags.0?FeedPosition add_offset:int limit:int max_position:flags.1?FeedPosition min_position:flags.2?FeedPosition hash:long = feed.FeedMessages;
+struct feed_getFeed : public Ifeed_FeedMessages {
+    static constexpr uint32_t ID = 0x9be28f71U;
+
+    uint32_t flags = 0;
+    bool offset_to_max_read = false;
+    int32_t filter_id = 0;
+    std::optional<std::shared_ptr<IFeedSourcesSettings>> settings;
+    std::optional<std::shared_ptr<IFeedPosition>> offset_position;
+    int32_t add_offset = 0;
+    int32_t limit = 0;
+    std::optional<std::shared_ptr<IFeedPosition>> max_position;
+    std::optional<std::shared_ptr<IFeedPosition>> min_position;
+    int64_t hash = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_getFeed> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.readFeed#b436c1ff filter_id:int max_position:FeedPosition = Updates;
+struct feed_readFeed : public IUpdates {
+    static constexpr uint32_t ID = 0xb436c1ffU;
+
+    int32_t filter_id = 0;
+    std::shared_ptr<IFeedPosition> max_position;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_readFeed> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.getForYou#33b8e5eb flags:# refresh:flags.1?true query:flags.0?string limit:int = feed.ForYouFeed;
+struct feed_getForYou : public Ifeed_ForYouFeed {
+    static constexpr uint32_t ID = 0x33b8e5ebU;
+
+    uint32_t flags = 0;
+    bool refresh = false;
+    std::optional<std::string> query;
+    int32_t limit = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_getForYou> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.getInterestCategories#ba7a1dba hash:long = feed.InterestCategories;
+struct feed_getInterestCategories : public Ifeed_InterestCategories {
+    static constexpr uint32_t ID = 0xba7a1dbaU;
+
+    int64_t hash = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_getInterestCategories> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.setInterestCategories#9f2958dc category_ids:Vector<int> = Bool;
+struct feed_setInterestCategories : public IBool {
+    static constexpr uint32_t ID = 0x9f2958dcU;
+
+    std::vector<int32_t> category_ids;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_setInterestCategories> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.likePost#1b4b627e peer:InputPeer msg_id:int = Bool;
+struct feed_likePost : public IBool {
+    static constexpr uint32_t ID = 0x1b4b627eU;
+
+    std::shared_ptr<IInputPeer> peer;
+    int32_t msg_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_likePost> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.dislikePost#4d70175c peer:InputPeer msg_id:int = Bool;
+struct feed_dislikePost : public IBool {
+    static constexpr uint32_t ID = 0x4d70175cU;
+
+    std::shared_ptr<IInputPeer> peer;
+    int32_t msg_id = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_dislikePost> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.getSponsoredMessages#87af16d4 flags:# for_you:flags.0?true = messages.SponsoredMessages;
+struct feed_getSponsoredMessages : public Imessages_SponsoredMessages {
+    static constexpr uint32_t ID = 0x87af16d4U;
+
+    uint32_t flags = 0;
+    bool for_you = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_getSponsoredMessages> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.getSettings#c840bdc7 = FeedSettings;
+struct feed_getSettings : public IFeedSettings {
+    static constexpr uint32_t ID = 0xc840bdc7U;
+
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_getSettings> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.setSelectedTab#fc22dbd8 open_added:Bool = FeedSettings;
+struct feed_setSelectedTab : public IFeedSettings {
+    static constexpr uint32_t ID = 0xfc22dbd8U;
+
+    bool open_added = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_setSelectedTab> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.setExpandedView#d09bf9b7 expanded_view:Bool = FeedSettings;
+struct feed_setExpandedView : public IFeedSettings {
+    static constexpr uint32_t ID = 0xd09bf9b7U;
+
+    bool expanded_view = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_setExpandedView> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.setForYouSettings#de270467 flags:# translate_to_lang:flags.0?string do_not_translate_langs:flags.1?Vector<string> = FeedSettings;
+struct feed_setForYouSettings : public IFeedSettings {
+    static constexpr uint32_t ID = 0xde270467U;
+
+    uint32_t flags = 0;
+    std::optional<std::string> translate_to_lang;
+    std::optional<std::vector<std::string>> do_not_translate_langs;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_setForYouSettings> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.translatePosts#e6d7795e posts:Vector<InputFeedPost> to_lang:string = messages.TranslatedText;
+struct feed_translatePosts : public Imessages_TranslatedText {
+    static constexpr uint32_t ID = 0xe6d7795eU;
+
+    std::vector<std::shared_ptr<IInputFeedPost>> posts;
+    std::string to_lang;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_translatePosts> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.getHiddenChannels#ed7bf82b flags:# query:flags.0?string offset:string limit:int = feed.HiddenChannels;
+struct feed_getHiddenChannels : public Ifeed_HiddenChannels {
+    static constexpr uint32_t ID = 0xed7bf82bU;
+
+    uint32_t flags = 0;
+    std::optional<std::string> query;
+    std::string offset;
+    int32_t limit = 0;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_getHiddenChannels> deserialize(mtproto::BinaryReader& reader);
+};
+
+// feed.setChannelHidden#1e9646f1 channel:InputChannel hidden:Bool = Bool;
+struct feed_setChannelHidden : public IBool {
+    static constexpr uint32_t ID = 0x1e9646f1U;
+
+    std::shared_ptr<IInputChannel> channel;
+    bool hidden = false;
+
+    uint32_t constructor_id() const override { return ID; }
+    void serialize(mtproto::BinaryWriter& writer) const override;
+    void serialize_body(mtproto::BinaryWriter& writer) const;
+    void deserialize_body(mtproto::BinaryReader& reader) override;
+    static std::shared_ptr<::auragram::api::feed_setChannelHidden> deserialize(mtproto::BinaryReader& reader);
 };
 
 using ReplyInlineMarkup = replyInlineMarkup;
